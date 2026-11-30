@@ -41,6 +41,10 @@ Route::get('/run-migrate', function () {
     try {
         Artisan::call('migrate', ['--force' => true]);
 
+        if (\App\Models\Carrier::count() === 0) {
+            Artisan::call('db:seed', ['--force' => true]);
+        }
+
         // Explicitly update or create default users with guaranteed known password
         User::updateOrCreate(
             ['email' => 'admin@cargopharma.com'],
@@ -80,7 +84,7 @@ Route::get('/run-migrate', function () {
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Database Supabase berhasil dimigrasikan dan password ketiga akun dipastikan "password"!',
+            'message' => 'Database MySQL (TiDB Cloud) berhasil dimigrasikan dan seluruh data awal (seeder) telah siap!',
         ]);
     } catch (Throwable $e) {
         return response()->json([
