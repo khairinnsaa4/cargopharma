@@ -163,8 +163,8 @@ php artisan test
 ## 🚀 Local Installation & Setup
 
 ### Prerequisites
-- **PHP 8.3+** with extensions: `pdo_mysql`, `pdo_pgsql`, `curl`, `mbstring`, `zip`, `openssl`.
-- **MySQL 8.0+** (or PostgreSQL/Supabase).
+- **PHP 8.3+** with extensions: `pdo_mysql`, `curl`, `mbstring`, `zip`, `openssl`.
+- **MySQL 8.0+** (Local XAMPP or TiDB Cloud Serverless MySQL).
 - **Composer 2.x**
 - **Node.js 20+ & NPM**
 
@@ -187,7 +187,7 @@ php artisan test
    cp .env.example .env
    php artisan key:generate
    ```
-   *Configure your database credentials in `.env` (MySQL or Supabase connection string).*
+   *Configure your database credentials in `.env` (MySQL connection string).*
 
 4. **Migrate & Seed Authentic Demo Data:**
    ```bash
@@ -198,19 +198,21 @@ php artisan test
    ```bash
    php artisan serve
    ```
-   Open your browser at `http://127.0.0.1:8000` (or `http://cargopharma.test` if running on Laragon).
+   Open your browser at `http://127.0.0.1:8000` (or `http://cargopharma.test` if running on Laragon/XAMPP).
 
 ---
 
-## 🌐 Cloud Deployment (Vercel & Supabase)
+## 🌐 Cloud Deployment (Vercel & TiDB Cloud MySQL)
 
 To deploy to serverless infrastructure:
-1. **Database:** Link project to **Supabase** via PostgreSQL connection pooling (`DB_CONNECTION=pgsql`).
+1. **Database:** Link project to **TiDB Cloud Serverless** via native MySQL 8.0 wire protocol (`DB_CONNECTION=mysql`).
 2. **Web Server:** Deploy to **Vercel** with the `@vercel/php` runtime.
 3. Configure environment variables in the Vercel dashboard:
-   - `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://your-domain.vercel.app`
-   - `DB_CONNECTION=pgsql`, `DB_HOST=aws-0-ap-southeast-1.pooler.supabase.com`, `DB_PORT=6543`, `DB_DATABASE=postgres`, `DB_USERNAME=postgres.xxx`, `DB_PASSWORD=xxx`
+   - `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://cargopharma.vercel.app`
+   - `DB_CONNECTION=mysql`, `DB_HOST=gateway01.ap-southeast-1.prod.aws.tidbcloud.com`, `DB_PORT=4000`, `DB_DATABASE=cargopharma`, `DB_USERNAME=3ANFKpsQG7pbt3w.root`, `DB_PASSWORD=xxx`
    - `OPENWEATHER_API_KEY=your_key`
+4. Run the remote migration and data seeder by opening:
+   `https://cargopharma.vercel.app/run-migrate`
 
 ---
 
