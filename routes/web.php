@@ -87,10 +87,20 @@ Route::get('/run-migrate', function () {
             'message' => 'Database MySQL (TiDB Cloud) berhasil dimigrasikan dan seluruh data awal (seeder) telah siap!',
         ]);
     } catch (Throwable $e) {
+        $pwd = (string) config('database.connections.mysql.password');
         return response()->json([
             'status' => 'error',
             'message' => $e->getMessage(),
             'code' => $e->getCode(),
+            'debug' => [
+                'connection' => config('database.default'),
+                'host' => config('database.connections.mysql.host'),
+                'username' => config('database.connections.mysql.username'),
+                'password_length' => strlen($pwd),
+                'password_starts_with' => substr($pwd, 0, 1),
+                'password_ends_with' => substr($pwd, -1),
+                'ca_exists' => file_exists(base_path('cacert.pem')),
+            ],
         ], 500);
     }
 })->name('run-migrate');

@@ -47,11 +47,11 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
-            'host' => env('DB_HOST', '127.0.0.1'),
-            'port' => env('DB_PORT', '3306'),
-            'database' => (env('DB_DATABASE') === 'cargotrace' || ! env('DB_DATABASE')) ? 'cargopharma' : env('DB_DATABASE', 'cargopharma'),
-            'username' => env('DB_USERNAME', 'root'),
-            'password' => env('DB_PASSWORD', ''),
+            'host' => trim(env('DB_HOST', '127.0.0.1'), " \t\n\r\0\x0B\"'"),
+            'port' => trim((string) env('DB_PORT', '3306'), " \t\n\r\0\x0B\"'"),
+            'database' => trim((env('DB_DATABASE') === 'cargotrace' || ! env('DB_DATABASE')) ? 'cargopharma' : env('DB_DATABASE', 'cargopharma'), " \t\n\r\0\x0B\"'"),
+            'username' => trim(env('DB_USERNAME', 'root'), " \t\n\r\0\x0B\"'"),
+            'password' => trim(env('DB_PASSWORD', ''), " \t\n\r\0\x0B\"'"),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => env('DB_CHARSET', 'utf8mb4'),
             'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
@@ -60,7 +60,7 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA', file_exists('/etc/pki/tls/certs/ca-bundle.crt') ? '/etc/pki/tls/certs/ca-bundle.crt' : (file_exists('/etc/ssl/certs/ca-certificates.crt') ? '/etc/ssl/certs/ca-certificates.crt' : (file_exists('C:\\xampp2\\apache\\bin\\curl-ca-bundle.crt') ? 'C:\\xampp2\\apache\\bin\\curl-ca-bundle.crt' : null))),
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA', file_exists(base_path('cacert.pem')) ? base_path('cacert.pem') : (file_exists('/etc/pki/tls/certs/ca-bundle.crt') ? '/etc/pki/tls/certs/ca-bundle.crt' : (file_exists('/etc/ssl/certs/ca-certificates.crt') ? '/etc/ssl/certs/ca-certificates.crt' : (file_exists('C:\\xampp2\\apache\\bin\\curl-ca-bundle.crt') ? 'C:\\xampp2\\apache\\bin\\curl-ca-bundle.crt' : null)))),
             ]) : [],
         ],
 
