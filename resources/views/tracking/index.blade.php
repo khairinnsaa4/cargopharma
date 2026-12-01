@@ -45,19 +45,19 @@
                 <div class="inline-flex items-center rounded-lg bg-slate-200/70 p-0.5 text-xs font-semibold">
                     <button type="button" onclick="filterByTransportMode('ALL')" id="tab-mode-ALL"
                         class="mode-tab-btn px-2.5 py-1 rounded-md bg-teal-600 text-white shadow-xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🌐 Semua ({{ count($mapShipmentsData) }})</span>
+                        <i data-lucide="globe" class="w-3.5 h-3.5"></i><span>Semua ({{ count($mapShipmentsData) }})</span>
                     </button>
                     <button type="button" onclick="filterByTransportMode('air')" id="tab-mode-air"
                         class="mode-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1 cursor-pointer">
-                        <span>✈️ Udara ({{ $airCount }})</span>
+                        <i data-lucide="plane" class="w-3.5 h-3.5"></i><span>Udara ({{ $airCount }})</span>
                     </button>
                     <button type="button" onclick="filterByTransportMode('land')" id="tab-mode-land"
                         class="mode-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🚚 Darat ({{ $landCount }})</span>
+                        <i data-lucide="truck" class="w-3.5 h-3.5"></i><span>Darat ({{ $landCount }})</span>
                     </button>
                     <button type="button" onclick="filterByTransportMode('sea')" id="tab-mode-sea"
                         class="mode-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🚢 Laut ({{ $seaCount }})</span>
+                        <i data-lucide="ship" class="w-3.5 h-3.5"></i><span>Laut ({{ $seaCount }})</span>
                     </button>
                 </div>
             </div>
@@ -73,10 +73,10 @@
 
                 <!-- Quick Focus Dropdown -->
                 <select id="shipment-focus-selector" onchange="focusRoute(this.value)" class="pl-2.5 pr-7 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-teal-600 cursor-pointer shadow-2xs">
-                    <option value="ALL">🔍 Pilih Resi...</option>
+                    <option value="ALL">Pilih Resi...</option>
                     @foreach($mapShipmentsData as $s)
                         <option value="{{ $s['id'] }}">
-                            {{ $s['carrier']['transport_type'] === 'air' ? '✈️' : ($s['carrier']['transport_type'] === 'land' ? '🚚' : '🚢') }}
+                            [{{ strtoupper($s['carrier']['transport_type'] ?? 'air') }}]
                             {{ $s['shipment_number'] }} • {{ $s['destination']['city'] ?? '' }}
                         </option>
                     @endforeach
@@ -94,18 +94,19 @@
         <div class="px-3 py-2 bg-slate-50 border-b border-slate-100 flex items-center gap-2 overflow-x-auto text-xs">
             <button type="button" onclick="focusRoute('ALL')" id="chip-all" 
                 class="px-2.5 py-1 rounded-lg font-bold text-xs bg-teal-600 text-white shadow-2xs border border-teal-700 flex items-center gap-1 shrink-0 transition-all cursor-pointer">
-                <span>🌐 Semua</span>
+                <i data-lucide="globe" class="w-3.5 h-3.5"></i><span>Semua</span>
             </button>
             @foreach($mapShipmentsData as $idx => $s)
                 @php
                     $sMode = $s['carrier']['transport_type'] ?? 'air';
                     $modeColor = $sMode === 'air' ? '#0284c7' : ($sMode === 'sea' ? '#0d9488' : '#d97706');
-                    $modeEmoji = $sMode === 'air' ? '✈️' : ($sMode === 'sea' ? '🚢' : '🚚');
+                    $modeLucide = $sMode === 'air' ? 'plane' : ($sMode === 'sea' ? 'ship' : 'truck');
                 @endphp
                 <button type="button" onclick="focusRoute({{ $s['id'] }})" id="chip-{{ $s['id'] }}" data-mode="{{ $sMode }}"
                     class="route-chip px-2.5 py-1 rounded-lg font-medium text-xs bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs flex items-center gap-1.5 shrink-0 transition-all cursor-pointer">
                     <span class="w-2 h-2 rounded-full shrink-0" style="background-color: {{ $modeColor }}"></span>
-                    <span>{{ $modeEmoji }} {{ $s['shipment_number'] }} <span class="text-slate-400 font-normal">({{ $s['destination']['city'] ?? '' }})</span></span>
+                    <i data-lucide="{{ $modeLucide }}" class="w-3 h-3 shrink-0"></i>
+                    <span>{{ $s['shipment_number'] }} <span class="text-slate-400 font-normal">({{ $s['destination']['city'] ?? '' }})</span></span>
                 </button>
             @endforeach
         </div>
@@ -156,7 +157,7 @@
                     <tr>
                         <th class="py-3 px-4 font-semibold">Resi</th>
                         <th class="py-3 px-4 font-semibold">Kurir</th>
-                        <th class="py-3 px-4 font-semibold">Komoditas</th>
+                        <th class="py-3 px-4 font-semibold">Barang Medis</th>
                         <th class="py-3 px-4 font-semibold">Rute</th>
                         <th class="py-3 px-4 font-semibold">Status</th>
                         <th class="py-3 px-4 text-right font-semibold">Aksi</th>
@@ -171,11 +172,11 @@
                         <td class="py-3.5 px-4 font-mono font-semibold text-slate-900">
                             <div class="flex items-center gap-1.5">
                                 @if($tType === 'land')
-                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200" title="Kargo Darat">🚚 Darat</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1" title="Kargo Darat"><i data-lucide="truck" class="w-3 h-3"></i> Darat</span>
                                 @elseif($tType === 'sea')
-                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200" title="Kargo Laut">🚢 Laut</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200 inline-flex items-center gap-1" title="Kargo Laut"><i data-lucide="ship" class="w-3 h-3"></i> Laut</span>
                                 @else
-                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200" title="Kargo Udara">✈️ Udara</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200 inline-flex items-center gap-1" title="Kargo Udara"><i data-lucide="plane" class="w-3 h-3"></i> Udara</span>
                                 @endif
                                 <span class="group-hover:text-teal-700 transition-colors">{{ $shipment->shipment_number }}</span>
                             </div>
@@ -187,7 +188,7 @@
                             <span class="font-medium text-slate-900 block">{{ $shipment->items->first()?->product_name ?? $shipment->cargo_type }}</span>
                             @if($shipment->items->first())
                                 <span class="text-[10px] text-teal-700 font-mono">
-                                    {{ number_format($shipment->items->first()->quantity_vials) }} vial
+                                    {{ number_format($shipment->items->first()->quantity_vials) }} botol / kemasan
                                 </span>
                             @endif
                         </td>
@@ -286,7 +287,10 @@
         };
 
         const mode = shipment.carrier.transport_type;
-        const modeIcon = mode === 'air' ? '✈️' : (mode === 'land' ? '🚚' : '🚢');
+        const svgPlane = '<svg class="w-3.5 h-3.5 inline-block text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>';
+        const svgTruck = '<svg class="w-3.5 h-3.5 inline-block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>';
+        const svgShip = '<svg class="w-3.5 h-3.5 inline-block text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>';
+        const modeIcon = mode === 'air' ? svgPlane : (mode === 'land' ? svgTruck : svgShip);
 
         const statusBadge = shipment.is_delayed ? 
             `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white">TERTUNDA</span>` : 
@@ -321,7 +325,7 @@
                 <div class="p-2 rounded-lg bg-teal-50/80 border border-teal-200/80 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <div class="font-bold text-slate-900 text-[11px] truncate">${item.product_name}</div>
-                        <div class="text-[10px] text-teal-800 font-mono">${Number(item.quantity_vials).toLocaleString()} vials</div>
+                        <div class="text-[10px] text-teal-800 font-mono">${Number(item.quantity_vials).toLocaleString()} botol/kemasan</div>
                     </div>
                     <div class="text-right shrink-0">
                         <div class="font-mono font-bold text-xs text-teal-950">
@@ -571,10 +575,10 @@
         };
 
         L.control.layers({
-            "🛰️ Satelit Rapi (Hybrid)": satelliteHybrid,
-            "🌍 Satelit Murni": esriSatellite,
-            "🗺️ Peta Jalan (OSM)": osmStreet,
-            "📍 Esri Street Map": esriStreet
+            "Satelit Rapi (Hybrid)": satelliteHybrid,
+            "Satelit Murni": esriSatellite,
+            "Peta Jalan (OSM)": osmStreet,
+            "Esri Street Map": esriStreet
         }, null, { position: 'topright' }).addTo(map);
 
         setTimeout(() => { map.invalidateSize(); }, 250);
@@ -601,11 +605,15 @@
                 thisShipmentBounds.push(originPt);
                 allMapBounds.push(originPt);
 
-                const originEmoji = mode === 'air' ? '🛫' : (mode === 'sea' ? '⚓' : '🏭');
+                const originSvg = mode === 'air'
+                    ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg>'
+                    : (mode === 'sea'
+                        ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>'
+                        : '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>');
 
                 const originIconHtml = `
                     <div class="relative group cursor-pointer flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 border-2 shadow-md text-white font-bold text-xs hover:scale-115 transition-transform" style="border-color: ${routeColor};">
-                        <span>${originEmoji}</span>
+                        ${originSvg}
                     </div>
                 `;
 
@@ -631,11 +639,13 @@
                 thisShipmentBounds.push(cpPt);
                 allMapBounds.push(cpPt);
 
-                const cpEmoji = mode === 'sea' ? '⚓' : '🔄';
+                const cpSvg = mode === 'sea'
+                    ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>'
+                    : '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg>';
 
                 const cpIconHtml = `
                     <div class="relative group cursor-pointer flex items-center justify-center w-6 h-6 rounded-full bg-slate-900 border-2 shadow-sm text-white text-[9px] hover:scale-115 transition-transform" style="border-color: ${routeColor};">
-                        <span>${cpEmoji}</span>
+                        ${cpSvg}
                     </div>
                 `;
 
@@ -660,11 +670,13 @@
                 thisShipmentBounds.push(destPt);
                 allMapBounds.push(destPt);
 
-                const destEmoji = mode === 'air' ? '🛬' : (mode === 'sea' ? '⚓' : '🏥');
+                const destSvg = mode === 'sea'
+                    ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>'
+                    : '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 
                 const destIconHtml = `
                     <div class="relative group cursor-pointer flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 border-2 shadow-md text-white font-bold text-xs hover:scale-115 transition-transform" style="border-color: ${routeColor};">
-                        <span>${destEmoji}</span>
+                        ${destSvg}
                     </div>
                 `;
 
@@ -699,14 +711,14 @@
                     focusRoute(shipment.id);
                 });
 
-                const modeLabel = mode === 'air' ? '✈️ Kargo Udara (Flight Path)' : (mode === 'sea' ? '🚢 Kargo Laut (Maritime Lane)' : '🚚 Kargo Darat (Highway Tol)');
+                const modeLabel = mode === 'air' ? 'Kargo Udara (Jalur Pesawat)' : (mode === 'sea' ? 'Kargo Laut (Jalur Kapal)' : 'Kargo Darat (Jalur Tol)');
 
                 polyline.bindTooltip(`
                     <div class="text-xs font-semibold p-1">
                         <span class="font-mono text-teal-300 font-bold">${shipment.shipment_number}</span><br>
                         <span class="text-[10px] text-slate-200">${modeLabel}</span><br>
                         ${shipment.origin.city} &rarr; ${shipment.destination.city}<br>
-                        ${shipment.distance_km ? '<span class="text-[10px] text-teal-200 font-mono">📏 ' + Number(shipment.distance_km).toLocaleString('id-ID') + ' km</span><br>' : ''}
+                        ${shipment.distance_km ? '<span class="text-[10px] text-teal-200 font-mono">Jarak: ' + Number(shipment.distance_km).toLocaleString('id-ID') + ' km</span><br>' : ''}
                         <span class="text-[10px] text-slate-300">Klik untuk fokus rute ini</span>
                     </div>
                 `, { sticky: true, className: 'cargopharma-tooltip' });
@@ -714,7 +726,7 @@
                 shipmentPolylines[shipment.id] = polyline;
             }
 
-            // 5. ACTIVE VEHICLE MARKER ON THE ROUTE (Airplane ✈️ / Truck 🚚 / Ship 🚢)
+            // 5. ACTIVE VEHICLE MARKER ON THE ROUTE
             const vPos = shipment.current_vehicle_position;
             if (vPos && vPos.lat && vPos.lng) {
                 const vehiclePt = [vPos.lat, vPos.lng];
@@ -733,7 +745,7 @@
                                 </svg>
                             </div>
                             <div class="absolute -bottom-4.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded-full bg-slate-900/90 text-[9px] font-mono font-bold text-sky-300 border border-sky-400/50 shadow">
-                                ✈️ ${shipment.carrier.name}
+                                ${shipment.carrier.name}
                             </div>
                         </div>
                     `;
@@ -747,7 +759,7 @@
                                 </svg>
                             </div>
                             <div class="absolute -bottom-4.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded-full bg-slate-900/90 text-[9px] font-mono font-bold text-amber-300 border border-amber-400/50 shadow">
-                                🚚 ${shipment.carrier.name}
+                                ${shipment.carrier.name}
                             </div>
                         </div>
                     `;
@@ -761,7 +773,7 @@
                                 </svg>
                             </div>
                             <div class="absolute -bottom-4.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded-full bg-slate-900/90 text-[9px] font-mono font-bold text-teal-300 border border-teal-400/50 shadow">
-                                🚢 ${shipment.carrier.name}
+                                ${shipment.carrier.name}
                             </div>
                         </div>
                     `;

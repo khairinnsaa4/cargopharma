@@ -21,7 +21,7 @@ class NewsFeedService
      */
     public function getAdvisoriesByContinent(): array
     {
-        return Cache::remember('cargopharma_continental_news_v3', 900, function (): array {
+        return Cache::remember('cargopharma_continental_news_v4', 900, function (): array {
             $curated = $this->getCuratedDemoAdvisories();
 
             // Attempt live fetch from UN ReliefWeb API
@@ -51,6 +51,7 @@ class NewsFeedService
                                 'country' => 'Global / UN OCHA',
                                 'hub' => 'International Health Logistics',
                                 'flag' => '🌐',
+                                'country_code' => 'un',
                                 'title' => $title,
                                 'source' => $fields['source'][0]['name'] ?? 'UN ReliefWeb',
                                 'url' => $fields['url'] ?? 'https://reliefweb.int',
@@ -101,15 +102,16 @@ class NewsFeedService
                     'country' => 'Indonesia',
                     'hub' => 'Bandung (BDO) & Jakarta (CGK)',
                     'flag' => '🇮🇩',
-                    'title' => 'PT Bio Farma Menuntaskan Uji Validasi Kontainer Dingin Ekspor Vaksin nOPV2',
+                    'country_code' => 'id',
+                    'title' => 'PT Bio Farma Menuntaskan Uji Kelayakan Kotak Pendingin Vaksin Polio',
                     'source' => 'Badan Pengawas Obat dan Makanan (BPOM)',
                     'url' => 'https://www.biofarma.co.id',
                     'date' => '02 Nov 2026',
-                    'category' => 'Health & Pharmaceutical',
+                    'category' => 'Kesehatan & Farmasi',
                     'feed_type' => 'DEMO ADVISORY',
                     'badge_color' => 'bg-teal-50 text-teal-800 border-teal-200',
-                    'summary' => 'Sertifikat Lot Release Resmi telah terbit untuk batch ekspor 150.000 vial nOPV2. Seluruh unit kontainer aktif Envirotainer telah lulus pre-conditioning suhu -20°C di fasilitas Bio Farma Pasteur.',
-                    'operational_impact' => 'Kargo telah siap diberangkatkan menuju Bandara Soekarno-Hatta (CGK) via konvoi berpendingin.',
+                    'summary' => 'Izin edar resmi telah terbit untuk pengiriman ekspor 150.000 botol vaksin polio. Seluruh kotak pendingin listrik telah lulus pengecekan suhu beku -20°C di pabrik Bio Farma Pasteur.',
+                    'operational_impact' => 'Barang medis telah siap diberangkatkan menuju Bandara Soekarno-Hatta (CGK) melalui iring-iringan mobil pendingin.',
                 ],
                 [
                     'id' => 'DEMO-ASIA-02',
@@ -117,6 +119,7 @@ class NewsFeedService
                     'country' => 'Singapura',
                     'hub' => 'Singapore Changi (SIN)',
                     'flag' => '🇸🇬',
+                    'country_code' => 'sg',
                     'title' => 'Changi Airport Memperluas Fasilitas Penanganan Dingin Farmasi CEIV',
                     'source' => 'Civil Aviation Authority of Singapore',
                     'url' => 'https://www.changiairport.com',
@@ -124,7 +127,7 @@ class NewsFeedService
                     'category' => 'Logistics & Supply Chain',
                     'feed_type' => 'DEMO ADVISORY',
                     'badge_color' => 'bg-teal-50 text-teal-800 border-teal-200',
-                    'summary' => 'Jalur cepat (Pharma Green Corridor) dibuka bagi konsinyasi vaksin transit Asia Tenggara dengan waktu transfer kargo antar-pesawat di bawah 45 menit.',
+                    'summary' => 'Jalur cepat dibuka bagi pengiriman vaksin & obat-obatan transit Asia Tenggara dengan waktu pemindahan barang antar-pesawat di bawah 45 menit.',
                     'operational_impact' => 'Rute alternatif yang aman untuk meminimalkan risiko keterlambatan perpindahan pesawat.',
                 ],
             ],
@@ -136,6 +139,7 @@ class NewsFeedService
                     'country' => 'Uni Emirat Arab',
                     'hub' => 'Dubai International (DXB)',
                     'flag' => '🇦🇪',
+                    'country_code' => 'ae',
                     'title' => 'Peringatan Gelombang Panas Tarmac Bandara Dubai: Suhu Landasan Mencapai 43°C',
                     'source' => 'UAE National Center of Meteorology',
                     'url' => 'https://www.emirates.com/skypharma',
@@ -155,6 +159,7 @@ class NewsFeedService
                     'country' => 'Nigeria',
                     'hub' => 'Abuja Nnamdi Azikiwe (ABV)',
                     'flag' => '🇳🇬',
+                    'country_code' => 'ng',
                     'title' => 'NPHCDA Nigeria Siapkan Distribusi Nasional Vaksin Polio Outbreak Response',
                     'source' => 'Federal Ministry of Health & UNICEF',
                     'url' => 'https://www.unicef.org/nigeria',
@@ -162,8 +167,8 @@ class NewsFeedService
                     'category' => 'Health & Pharmaceutical',
                     'feed_type' => 'DEMO ADVISORY',
                     'badge_color' => 'bg-teal-50 text-teal-800 border-teal-200',
-                    'summary' => 'Gudang Cold Store Nasional Abuja telah menyiapkan fasilitas walk-in freezer -20°C untuk menerima kedatangan 150.000 vial vaksin nOPV2 Bio Farma.',
-                    'operational_impact' => 'Tim penerima Consignee siap melakukan serah terima langsung di cargo apron bandara.',
+                    'summary' => 'Gudang pendingin nasional Abuja telah menyiapkan ruang beku -20°C untuk menerima kedatangan 150.000 botol vaksin polio dari Bio Farma.',
+                    'operational_impact' => 'Tim penerima barang siap melakukan serah terima langsung di area kargo bandara.',
                 ],
             ],
 
@@ -174,6 +179,7 @@ class NewsFeedService
                     'country' => 'Swiss',
                     'hub' => 'Geneva Airport (GVA)',
                     'flag' => '🇨🇭',
+                    'country_code' => 'ch',
                     'title' => 'WHO Perbarui Pedoman WHO PQS E003 untuk Distribusi Vaksin Rentan Panas',
                     'source' => 'World Health Organization (WHO Headquarters)',
                     'url' => 'https://www.who.int',
@@ -193,6 +199,7 @@ class NewsFeedService
                     'country' => 'Amerika Serikat',
                     'hub' => 'Miami International (MIA)',
                     'flag' => '🇺🇸',
+                    'country_code' => 'us',
                     'title' => 'FDA Perketat Protokol Importasi Produk Biologis dan Rantai Pasok Dingin',
                     'source' => 'U.S. Food and Drug Administration',
                     'url' => 'https://www.fda.gov',

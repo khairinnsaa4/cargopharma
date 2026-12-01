@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\Carrier;
 use App\Models\Shipment;
 use App\Models\ShipmentException;
+use App\Models\ShipmentItem;
 use App\Models\TrackingEvent;
+use App\Models\User;
 use App\Services\CurrencyApiService;
 use App\Services\NewsFeedService;
 use App\Services\WeatherApiService;
@@ -59,8 +62,8 @@ class DashboardController extends Controller
         if ($isCustomer) {
             // Consignee (UNICEF): Cold-Chain Quality & Temperature Integrity
             // Formula: (Readings within safe range / Total valid readings) * 100%
-            $carrierChartTitle = 'Integritas Suhu Rantai Dingin';
-            $carrierChartSubtitle = 'Tingkat kepatuhan telemetri suhu vaksin terhadap standar WHO';
+            $carrierChartTitle = 'Keamanan Suhu Barang Medis';
+            $carrierChartSubtitle = 'Tingkat keamanan suhu pengiriman vaksin & obat sesuai standar WHO';
 
             $events = TrackingEvent::whereHas('shipment', function ($q) use ($user) {
                 $q->where('customer_id', $user->id);
@@ -107,7 +110,7 @@ class DashboardController extends Controller
             }
         } elseif ($user->isOperator()) {
             // Operator: Operational Fleet Reliability & Active Delay Monitoring
-            $carrierChartTitle = 'Keandalan Armada Mitra (Carrier Reliability)';
+            $carrierChartTitle = 'Keandalan Armada Kurir';
             $carrierChartSubtitle = 'Distribusi keterlambatan pengiriman kargo udara dan darat pada rute aktif';
             $carrierMetricValue = $delayedCount.' / '.$totalShipments;
             $carrierMetricLabel = 'Tertunda';
@@ -145,7 +148,7 @@ class DashboardController extends Controller
             }
         } else {
             // Administrator: Global Delay Rate by Carrier & SLA Governance
-            $carrierChartTitle = 'Tingkat Keterlambatan per Kurir (Delay Rate by Carrier)';
+            $carrierChartTitle = 'Tingkat Keterlambatan per Kurir';
             $carrierChartSubtitle = 'Distribusi insiden keterlambatan pengiriman antar mitra logistik';
             $carrierMetricValue = $averageDelayRate.'%';
             $carrierMetricLabel = 'Rata-rata Delay';
@@ -244,7 +247,7 @@ class DashboardController extends Controller
         // 8. Role-Specific Data Hydration
         $recentAuditLogs = collect();
         $totalCarriersCount = Carrier::count();
-        $totalUsersCount = \App\Models\User::count();
+        $totalUsersCount = User::count();
         $manifestPendingCount = 0;
         $activeDispatchQueue = collect();
         $customerVials = 0;
@@ -252,7 +255,7 @@ class DashboardController extends Controller
         $incomingShipments = collect();
 
         if ($user->isAdmin()) {
-            $recentAuditLogs = \App\Models\AuditLog::with('user')->latest()->take(6)->get();
+            $recentAuditLogs = AuditLog::with('user')->latest()->take(6)->get();
         } elseif ($user->isOperator()) {
             $manifestPendingCount = Shipment::whereIn('current_status', ['ORDER_CREATED', 'MANIFEST_CREATED'])->count();
             $activeDispatchQueue = Shipment::with(['origin', 'destination', 'carrier', 'latestTrackingEvent', 'items'])
@@ -261,11 +264,11 @@ class DashboardController extends Controller
                 ->take(6)
                 ->get();
         } elseif ($isCustomer) {
-            $customerVials = (int) \App\Models\ShipmentItem::whereHas('shipment', function ($q) use ($user) {
+            $customerVials = (int) ShipmentItem::whereHas('shipment', function ($q) use ($user) {
                 $q->where('customer_id', $user->id);
             })->sum('quantity_vials');
 
-            $rawDoses = \App\Models\ShipmentItem::whereHas('shipment', function ($q) use ($user) {
+            $rawDoses = ShipmentItem::whereHas('shipment', function ($q) use ($user) {
                 $q->where('customer_id', $user->id);
             })->selectRaw('SUM(quantity_vials * doses_per_vial) as total_doses')->value('total_doses');
 

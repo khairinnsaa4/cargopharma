@@ -19,37 +19,37 @@
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/25 text-teal-300 border border-teal-400/40 text-[10px] font-bold tracking-wide uppercase">
                             <i data-lucide="shield-check" class="w-3 h-3 text-teal-300"></i> Administrator Hub
                         </span>
-                        <span class="text-[10px] text-teal-200/90 font-mono">WHO GDP &bull; 21 CFR Part 11 &bull; SLA Governance</span>
+                        <span class="text-[10px] text-teal-200/90 font-mono">Standar Keamanan Barang Medis &bull; Audit Sistem</span>
                     @elseif(Auth::user()->isOperator())
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/40 text-[10px] font-bold tracking-wide uppercase">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Dispatch & Operations Center
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Pusat Operasi Pengiriman
                         </span>
-                        <span class="text-[10px] text-emerald-200/90 font-mono">Telemetri Aktif: +2°C s/d +8°C &bull; -70°C Ultra-Cold</span>
+                        <span class="text-[10px] text-emerald-200/90 font-mono">Pemantauan Suhu Aktif: +2°C s/d +8°C &bull; -70°C Ekstra Beku</span>
                     @else
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 text-[10px] font-bold tracking-wide uppercase">
-                            <i data-lucide="building-2" class="w-3 h-3 text-cyan-300"></i> Portal Penerima Resmi (Consignee)
+                            <i data-lucide="building-2" class="w-3 h-3 text-cyan-300"></i> Portal Penerima Resmi
                         </span>
-                        <span class="text-[10px] text-cyan-200/90 font-mono">Verifikasi Vaksin Polio nOPV2 &bull; UNICEF / WHO Response</span>
+                        <span class="text-[10px] text-cyan-200/90 font-mono">Pengiriman Vaksin &amp; Barang Medis &bull; UNICEF / WHO</span>
                     @endif
                 </div>
 
                 <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">
                     @if(Auth::user()->isAdmin())
-                        CargoPharma Executive Governance
+                        CargoPharma Panel Manajemen
                     @elseif(Auth::user()->isOperator())
-                        Pusat Kendali Disposisi &amp; Telemetri Vaksin
+                        Pusat Kendali Pengiriman &amp; Suhu Barang Medis
                     @else
-                        Portal Penerimaan Vaksin &amp; Jaminan Mutu Rantai Dingin
+                        Portal Penerimaan Vaksin &amp; Barang Medis
                     @endif
                 </h1>
 
                 <p class="text-xs text-slate-300 leading-relaxed">
                     @if(Auth::user()->isAdmin())
-                        Pengawasan menyeluruh kepatuhan Good Distribution Practice (GDP), evaluasi performa SLA mitra armada darat, laut, dan udara, serta audit forensik digital.
+                        Pengawasan menyeluruh keamanan pengiriman barang medis, kinerja armada darat, laut, dan udara, serta catatan audit digital.
                     @elseif(Auth::user()->isOperator())
-                        Triage aktif manifes kargo farmasi Bio Farma, pemantauan sensor suhu cold-box IoT, validasi titik transit checkpoint, dan mitigasi darurat cuaca ekstrem.
+                        Pemantauan pengiriman barang medis, pengecekan suhu kotak pendingin, pelacakan titik transit, dan penanganan cepat saat cuaca ekstrem.
                     @else
-                        Verifikasi keaslian batch vaksin internasional, pemantauan ETA pengiriman ke fasilitas tujuan, dan sertifikasi kepatuhan termal WHO PQS secara real-time.
+                        Cek keaslian kode produksi vaksin &amp; barang medis, pantau perkiraan waktu tiba, dan pastikan suhu barang tetap aman selama perjalanan.
                     @endif
                 </p>
             </div>
@@ -138,7 +138,7 @@
                     <i data-lucide="globe" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <span class="text-xs text-slate-500 font-medium block">Total Konsinyasi</span>
+                    <span class="text-xs text-slate-500 font-medium block">Total Pengiriman</span>
                     <span class="text-xl font-bold text-slate-900 leading-tight">{{ $totalShipments }}</span>
                 </div>
             </div>
@@ -194,7 +194,7 @@
                     <i data-lucide="navigation-2" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <span class="text-xs text-slate-500 font-medium block">Kargo Bergerak</span>
+                    <span class="text-xs text-slate-500 font-medium block">Sedang Dikirim</span>
                     <span class="text-xl font-bold text-teal-900 leading-tight">{{ $inTransitCount }}</span>
                 </div>
             </div>
@@ -205,7 +205,7 @@
                     <i data-lucide="clipboard-list" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <span class="text-xs text-slate-500 font-medium block">Perlu Disposisi</span>
+                    <span class="text-xs text-slate-500 font-medium block">Menunggu Diproses</span>
                     <span class="text-xl font-bold text-amber-700 leading-tight">{{ $manifestPendingCount }}</span>
                 </div>
             </div>
@@ -227,7 +227,7 @@
                     <i data-lucide="alert-triangle" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <span class="text-xs text-slate-500 font-medium block">Triage Insiden</span>
+                    <span class="text-xs text-slate-500 font-medium block">Laporan Kendala</span>
                     <span class="text-xl font-bold text-rose-600 leading-tight">{{ $openExceptionsCount }}</span>
                 </div>
             </div>
@@ -250,7 +250,7 @@
                     <i data-lucide="package-check" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <span class="text-xs text-slate-500 font-medium block">Pesanan Vaksin</span>
+                    <span class="text-xs text-slate-500 font-medium block">Pesanan Barang Medis</span>
                     <span class="text-xl font-bold text-slate-900 leading-tight">{{ $totalShipments }}</span>
                 </div>
             </div>
@@ -283,7 +283,7 @@
                     <i data-lucide="thermometer" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <span class="text-xs text-slate-500 font-medium block">Integritas Suhu</span>
+                    <span class="text-xs text-slate-500 font-medium block">Keamanan Suhu</span>
                     <span class="text-xl font-bold text-cyan-800 leading-tight">{{ $carrierMetricValue }}</span>
                 </div>
             </div>
@@ -294,7 +294,7 @@
                     <i data-lucide="sparkles" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <span class="text-xs text-slate-500 font-medium block">Total Dosis</span>
+                    <span class="text-xs text-slate-500 font-medium block">Total Dosis / Kemasan</span>
                     <span class="text-xl font-bold text-slate-900 leading-tight">{{ number_format($customerDoses > 0 ? $customerDoses : 1000000) }}</span>
                 </div>
             </div>
@@ -309,7 +309,7 @@
             <div class="flex items-center justify-between pb-1 border-b border-slate-100">
                 <div class="flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-teal-500"></span>
-                    <h3 class="text-sm font-bold text-slate-900">Status Konsinyasi</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Status Pengiriman</h3>
                 </div>
                 <span class="text-[11px] text-slate-400 font-mono">Real-Time</span>
             </div>
@@ -497,8 +497,8 @@
                         <i data-lucide="radio" class="w-4 h-4 text-emerald-600"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900">Antrean Disposisi &amp; Telemetri Kargo Aktif</h3>
-                        <p class="text-[11px] text-slate-500">Triage pengiriman aktif yang membutuhkan pemantauan suhu sensor sensor berkala dan pelaporan waypoint.</p>
+                        <h3 class="text-sm font-bold text-slate-900">Daftar Pengiriman &amp; Pemantauan Suhu Aktif</h3>
+                        <p class="text-[11px] text-slate-500">Daftar barang medis yang sedang dikirim dan membutuhkan pemantauan suhu serta lokasi transit.</p>
                     </div>
                 </div>
 
@@ -513,9 +513,9 @@
                     <thead class="bg-slate-50 border-b border-slate-200/80 text-slate-500 font-medium">
                         <tr>
                             <th class="py-3 px-4 font-semibold">Resi / AWB</th>
-                            <th class="py-3 px-4 font-semibold">Produk Vaksin</th>
+                            <th class="py-3 px-4 font-semibold">Barang Medis</th>
                             <th class="py-3 px-4 font-semibold">Rute &amp; Moda</th>
-                            <th class="py-3 px-4 font-semibold">Suhu Sensor Terakhir</th>
+                            <th class="py-3 px-4 font-semibold">Suhu Kotak Terakhir</th>
                             <th class="py-3 px-4 font-semibold">Status Operasional</th>
                             <th class="py-3 px-4 text-right font-semibold">Tindakan Cepat</th>
                         </tr>
@@ -531,8 +531,8 @@
                                 {{ $shp->shipment_number }}
                             </td>
                             <td class="py-3 px-4">
-                                <span class="font-semibold text-slate-800">{{ $shp->items->first()?->product_name ?? 'Polio nOPV2 Vaccine' }}</span>
-                                <span class="text-[10px] text-slate-400 block font-mono">Lot: {{ $shp->items->first()?->batch_number ?? 'BF-2024-X1' }}</span>
+                                <span class="font-semibold text-slate-800">{{ $shp->items->first()?->product_name ?? 'Vaksin Polio Anak (Simpan Beku)' }}</span>
+                                <span class="text-[10px] text-slate-400 block font-mono">Kode: {{ $shp->items->first()?->batch_number ?? 'BF-2024-X1' }}</span>
                             </td>
                             <td class="py-3 px-4">
                                 <span class="font-medium text-slate-700">{{ $shp->origin->city }} &rarr; {{ $shp->destination->city }}</span>
@@ -583,7 +583,7 @@
                     </div>
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">Jadwal Kedatangan Konsinyasi Vaksin Saya</h3>
-                        <p class="text-[11px] text-slate-500">Daftar pasokan vaksin yang dialokasikan untuk fasilitas Anda dengan verifikasi integritas rantai dingin WHO.</p>
+                        <p class="text-[11px] text-slate-500">Daftar pengiriman vaksin dan barang medis untuk fasilitas Anda dengan pemantauan suhu aman.</p>
                     </div>
                 </div>
 
@@ -598,10 +598,10 @@
                     <thead class="bg-slate-50 border-b border-slate-200/80 text-slate-500 font-medium">
                         <tr>
                             <th class="py-3 px-4 font-semibold">Nomor Resi / AWB</th>
-                            <th class="py-3 px-4 font-semibold">Vaksin &amp; Nomor Batch</th>
-                            <th class="py-3 px-4 font-semibold">Alokasi Dosis</th>
+                            <th class="py-3 px-4 font-semibold">Barang Medis &amp; Kode Produksi</th>
+                            <th class="py-3 px-4 font-semibold">Jumlah Kemasan / Dosis</th>
                             <th class="py-3 px-4 font-semibold">Estimasi Tiba (ETA)</th>
-                            <th class="py-3 px-4 font-semibold">Suhu Sensor Real-Time</th>
+                            <th class="py-3 px-4 font-semibold">Suhu Kotak Saat Ini</th>
                             <th class="py-3 px-4 text-right font-semibold">Status Penerimaan</th>
                         </tr>
                     </thead>
@@ -616,11 +616,11 @@
                                 {{ $inc->shipment_number }}
                             </td>
                             <td class="py-3 px-4">
-                                <span class="font-semibold text-slate-900">{{ $inc->items->first()?->product_name ?? 'Novel Oral Polio Vaccine Type 2 (nOPV2)' }}</span>
-                                <span class="text-[10px] text-slate-500 block font-mono">Batch: {{ $inc->items->first()?->batch_number ?? 'BF-nOPV2-2024' }}</span>
+                                <span class="font-semibold text-slate-900">{{ $inc->items->first()?->product_name ?? 'Vaksin Polio Tetes Anak' }}</span>
+                                <span class="text-[10px] text-slate-500 block font-mono">Kode Produksi: {{ $inc->items->first()?->batch_number ?? 'BF-nOPV2-2024' }}</span>
                             </td>
                             <td class="py-3 px-4 font-mono">
-                                <strong>{{ number_format($inc->items->first()?->quantity_vials ?? 25000) }}</strong> Vial
+                                <strong>{{ number_format($inc->items->first()?->quantity_vials ?? 25000) }}</strong> Botol
                                 <span class="text-[10px] text-slate-500 block">({{ number_format(($inc->items->first()?->quantity_vials ?? 25000) * ($inc->items->first()?->doses_per_vial ?? 20)) }} Dosis)</span>
                             </td>
                             <td class="py-3 px-4 font-mono text-slate-700">
@@ -659,13 +659,13 @@
                     <i data-lucide="shield-check" class="w-4 h-4"></i>
                 </div>
                 <div class="space-y-1 text-xs">
-                    <h4 class="font-bold text-teal-950 text-sm">Panduan Prosedur Penerimaan Vaksin (WHO Receiving SOP)</h4>
+                    <h4 class="font-bold text-teal-950 text-sm">Panduan Penerimaan Barang Medis (Cek Suhu &amp; Kemasan)</h4>
                     <p class="text-slate-600 leading-relaxed">
-                        Saat kargo vaksin mendarat di bandara atau tiba di cold room fasilitas Anda:
-                        <strong>(1)</strong> Periksa keutuhan segel kontainer pasif PCM/dry-ice.
-                        <strong>(2)</strong> Cek indikator fisik Vaccine Vial Monitor (VVM) pada botol vaksin.
-                        <strong>(3)</strong> Konfirmasi bahwa suhu telemetri berada dalam rentang izin (+2°C s/d +8°C atau -20°C).
-                        <strong>(4)</strong> Klik <em>"Lapor Masalah Kargo"</em> bila terdapat kerusakan kemasan atau kenaikan suhu transit.
+                        Saat barang medis mendarat di bandara atau tiba di fasilitas Anda:
+                        <strong>(1)</strong> Periksa keutuhan segel kotak pendingin / es kering.
+                        <strong>(2)</strong> Cek kondisi kemasan dan penanda suhu pada botol vaksin atau obat.
+                        <strong>(3)</strong> Pastikan suhu tetap berada di batas aman (+2°C s/d +8°C atau -20°C).
+                        <strong>(4)</strong> Klik <em>"Lapor Masalah"</em> bila kemasan rusak atau suhu terlalu panas.
                     </p>
                 </div>
             </div>
@@ -974,7 +974,7 @@
 
             const mode = r.transport_type || 'air';
             const modeColor = mode === 'air' ? '#0284c7' : (mode === 'sea' ? '#0d9488' : '#d97706');
-            const modeIcon = mode === 'air' ? '✈️' : (mode === 'sea' ? '🚢' : '🚚');
+            const modeLabel = mode === 'air' ? 'UDARA' : (mode === 'sea' ? 'LAUT' : 'DARAT');
 
             // Origin marker
             L.circleMarker(originPt, {
@@ -1000,7 +1000,7 @@
                 dashArray: mode === 'air' ? '4, 4' : 'none'
             }).addTo(miniMap);
 
-            poly.bindTooltip(`<b>${modeIcon} ${r.number}</b><br>${origin.name} &rarr; ${dest.name}`, { sticky: true });
+            poly.bindTooltip(`<b>[${modeLabel}] ${r.number}</b><br>${origin.name} &rarr; ${dest.name}`, { sticky: true });
         });
 
         if (latLngs.length > 0) {

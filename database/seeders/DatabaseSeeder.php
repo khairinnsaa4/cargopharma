@@ -156,7 +156,7 @@ class DatabaseSeeder extends Seeder
             'carrier_id' => $emirates->id,
             'origin_location_id' => $bdoPlant->id,
             'destination_location_id' => $abvColdStore->id,
-            'cargo_type' => 'Biological Vaccine - Cold Chain (nOPV2)',
+            'cargo_type' => 'Vaksin Polio Anak (Simpan Beku)',
             'target_temp_min' => -25.00,
             'target_temp_max' => -15.00,
             'total_weight_kg' => 1850.00,
@@ -169,19 +169,19 @@ class DatabaseSeeder extends Seeder
             'delay_duration_hours' => 14,
             'delay_severity' => 'MEDIUM',
             'created_by' => $operator->id,
-            'notes' => 'UNICEF Global Polio Eradication Initiative priority shipment. Keep under -20C.',
+            'notes' => 'Pengiriman prioritas bantuan vaksin polio UNICEF. Jaga suhu tetap beku di bawah -20°C.',
         ]);
 
         // Item 1
         ShipmentItem::create([
             'shipment_id' => $shipment1->id,
             'item_code' => 'BF-NOPV2-10D',
-            'product_name' => 'nOPV2 Novel Oral Polio Vaccine (10-Dose Vial)',
+            'product_name' => 'Vaksin Polio Tetes Anak (Isi 10 Dosis/Botol)',
             'batch_number' => 'BF-2024-LOT089',
             'expiry_date' => Carbon::now()->addYears(2),
             'quantity_vials' => 150000,
             'doses_per_vial' => 10,
-            'container_type' => 'Envirotainer RKN e1 (Active Electric + Dry Ice Backup)',
+            'container_type' => 'Kontainer Pendingin Listrik -20°C + Es Kering',
         ]);
 
         // Tracking Events for Shipment 1
@@ -261,7 +261,7 @@ class DatabaseSeeder extends Seeder
             'carrier_id' => $garuda->id,
             'origin_location_id' => $bdoPlant->id,
             'destination_location_id' => $abvColdStore->id,
-            'cargo_type' => 'Biological Vaccine - Cold Chain (bOPV)',
+            'cargo_type' => 'Vaksin Polio Imunisasi Rutin (Simpan Beku)',
             'target_temp_min' => -25.00,
             'target_temp_max' => -15.00,
             'total_weight_kg' => 2400.00,
@@ -275,18 +275,18 @@ class DatabaseSeeder extends Seeder
             'delay_duration_hours' => 0,
             'delay_severity' => 'NONE',
             'created_by' => $operator->id,
-            'notes' => 'Batch delivered intact without any temperature excursions.',
+            'notes' => 'Barang diterima lengkap dalam kondisi suhu aman tanpa gangguan.',
         ]);
 
         ShipmentItem::create([
             'shipment_id' => $shipment2->id,
             'item_code' => 'BF-BOPV-20D',
-            'product_name' => 'bOPV Bivalent Oral Polio Vaccine (20-Dose Vial)',
+            'product_name' => 'Vaksin Polio Tetes Kemasan Besar (Isi 20 Dosis/Botol)',
             'batch_number' => 'BF-2024-LOT042',
             'expiry_date' => Carbon::now()->addMonths(18),
             'quantity_vials' => 200000,
             'doses_per_vial' => 20,
-            'container_type' => 'Envirotainer RAP e2 High-Capacity Active Unit',
+            'container_type' => 'Kontainer Pendingin Listrik Kapasitas Besar',
         ]);
 
         TrackingEvent::create([
@@ -310,7 +310,7 @@ class DatabaseSeeder extends Seeder
             'carrier_id' => $qatar->id,
             'origin_location_id' => $bdoPlant->id,
             'destination_location_id' => $abvAirport->id,
-            'cargo_type' => 'Biological Vaccine - Cold Chain (MR Vaccine)',
+            'cargo_type' => 'Vaksin Campak & Rubella (Simpan Dingin 2°C - 8°C)',
             'target_temp_min' => 2.00,
             'target_temp_max' => 8.00,
             'total_weight_kg' => 950.00,
@@ -322,18 +322,18 @@ class DatabaseSeeder extends Seeder
             'delay_duration_hours' => 0,
             'delay_severity' => 'NONE',
             'created_by' => $operator->id,
-            'notes' => 'Measles Rubella vaccine schedule for West Africa routine immunization.',
+            'notes' => 'Jadwal pengiriman vaksin campak dan rubella untuk imunisasi rutin.',
         ]);
 
         ShipmentItem::create([
             'shipment_id' => $shipment3->id,
             'item_code' => 'BF-MR-10D',
-            'product_name' => 'Measles & Rubella Vaccine Lyophilized (10-Dose)',
+            'product_name' => 'Vaksin Campak & Rubella Anak (Isi 10 Dosis/Botol)',
             'batch_number' => 'BF-2024-MR011',
             'expiry_date' => Carbon::now()->addYears(3),
             'quantity_vials' => 50000,
             'doses_per_vial' => 10,
-            'container_type' => 'Credo Cube Passive Chilled Shipper (+2C to +8C)',
+            'container_type' => 'Kotak Pendingin Khusus 2°C - 8°C (Cool Box Medis)',
         ]);
 
         // 7. SEED SHIPMENT 4: IN_TRANSIT LAND CONVOY (Refrigerated Truck Convoy)
@@ -343,7 +343,7 @@ class DatabaseSeeder extends Seeder
             'carrier_id' => $landFleet->id,
             'origin_location_id' => $bdoPlant->id,
             'destination_location_id' => $cgkAirport->id,
-            'cargo_type' => 'Biological Vaccine - Cold Chain (Pentabio DTP-HB-Hib)',
+            'cargo_type' => 'Vaksin Dasar Bayi 5-in-1 / Pentabio (Simpan Dingin)',
             'target_temp_min' => 2.00,
             'target_temp_max' => 8.00,
             'total_weight_kg' => 1250.00,
@@ -356,18 +356,18 @@ class DatabaseSeeder extends Seeder
             'delay_duration_hours' => 0,
             'delay_severity' => 'NONE',
             'created_by' => $operator->id,
-            'notes' => 'Bandung to CGK cold truck convoy. Active ThermoKing refrigeration unit.',
+            'notes' => 'Pengiriman darat Bandung ke Bandara Soekarno-Hatta menggunakan truk berpendingin.',
         ]);
 
         ShipmentItem::create([
             'shipment_id' => $shipment4->id,
             'item_code' => 'BF-PNT-05D',
-            'product_name' => 'Pentabio DTP-HB-Hib Combined Vaccine (5-Dose)',
+            'product_name' => 'Vaksin Imunisasi Dasar Bayi Pentabio (Isi 5 Dosis/Botol)',
             'batch_number' => 'BF-2024-PNT44',
             'expiry_date' => Carbon::now()->addYears(2),
             'quantity_vials' => 85000,
             'doses_per_vial' => 5,
-            'container_type' => 'ThermoKing V-500 Cold-Reefer Truck #FL-04',
+            'container_type' => 'Truk Boks Berpendingin Aktif #FL-04',
         ]);
 
         TrackingEvent::create([

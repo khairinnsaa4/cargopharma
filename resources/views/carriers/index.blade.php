@@ -7,7 +7,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
             <h1 class="text-xl font-bold text-slate-900 tracking-tight">Armada Mitra Logistik</h1>
-            <p class="text-xs text-slate-500">Mitra transportasi rantai dingin multimoda (Udara, Laut, dan Darat)</p>
+            <p class="text-xs text-slate-500">Mitra transportasi berpendingin jalur udara, laut, dan darat</p>
         </div>
 
         <div class="flex items-center gap-2">
@@ -16,14 +16,14 @@
                 <button type="button" onclick="filterCarriers('ALL')" id="carrier-tab-ALL" class="carrier-tab-btn px-2.5 py-1 rounded-md bg-teal-600 text-white shadow-xs transition-all cursor-pointer">
                     Semua ({{ count($carriers) }})
                 </button>
-                <button type="button" onclick="filterCarriers('air')" id="carrier-tab-air" class="carrier-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer">
-                    ✈️ Udara ({{ $carriers->where('transport_type', 'air')->count() }})
+                <button type="button" onclick="filterCarriers('air')" id="carrier-tab-air" class="carrier-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer inline-flex items-center gap-1">
+                    <i data-lucide="plane" class="w-3.5 h-3.5"></i> Udara ({{ $carriers->where('transport_type', 'air')->count() }})
                 </button>
-                <button type="button" onclick="filterCarriers('sea')" id="carrier-tab-sea" class="carrier-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer">
-                    🚢 Laut ({{ $carriers->where('transport_type', 'sea')->count() }})
+                <button type="button" onclick="filterCarriers('sea')" id="carrier-tab-sea" class="carrier-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer inline-flex items-center gap-1">
+                    <i data-lucide="ship" class="w-3.5 h-3.5"></i> Laut ({{ $carriers->where('transport_type', 'sea')->count() }})
                 </button>
-                <button type="button" onclick="filterCarriers('land')" id="carrier-tab-land" class="carrier-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer">
-                    🚚 Darat ({{ $carriers->where('transport_type', 'land')->count() }})
+                <button type="button" onclick="filterCarriers('land')" id="carrier-tab-land" class="carrier-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer inline-flex items-center gap-1">
+                    <i data-lucide="truck" class="w-3.5 h-3.5"></i> Darat ({{ $carriers->where('transport_type', 'land')->count() }})
                 </button>
             </div>
 
@@ -41,7 +41,8 @@
         @php
             $mode = $carrier->transport_type;
             $modeBadgeBg = $mode === 'air' ? 'bg-sky-50 text-sky-800 border-sky-200' : ($mode === 'sea' ? 'bg-teal-50 text-teal-800 border-teal-200' : 'bg-amber-50 text-amber-800 border-amber-200');
-            $modeLabel = $mode === 'air' ? '✈️ Udara' : ($mode === 'sea' ? '🚢 Laut' : '🚚 Darat');
+            $modeLabel = $mode === 'air' ? 'Udara' : ($mode === 'sea' ? 'Laut' : 'Darat');
+            $modeIconName = $mode === 'air' ? 'plane' : ($mode === 'sea' ? 'ship' : 'truck');
             $iconBg = $mode === 'air' ? 'bg-sky-50 text-sky-700 border-sky-100' : ($mode === 'sea' ? 'bg-teal-50 text-teal-700 border-teal-100' : 'bg-amber-50 text-amber-700 border-amber-100');
         @endphp
         <div class="carrier-card p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs space-y-3 transition-all" data-mode="{{ $mode }}">
@@ -56,8 +57,8 @@
                             <span class="text-[10px] font-mono text-slate-500 uppercase font-bold">
                                 {{ $carrier->code }}
                             </span>
-                            <span class="px-1.5 py-0.2 rounded text-[9px] font-bold border {{ $modeBadgeBg }}">
-                                {{ $modeLabel }}
+                            <span class="px-1.5 py-0.2 rounded text-[9px] font-bold border inline-flex items-center gap-1 {{ $modeBadgeBg }}">
+                                <i data-lucide="{{ $modeIconName }}" class="w-2.5 h-2.5"></i> {{ $modeLabel }}
                             </span>
                         </div>
                     </div>

@@ -31,7 +31,7 @@
                     <option value="">Semua Armada (Udara, Laut, Darat)</option>
                     @foreach($carriers as $c)
                     <option value="{{ $c->id }}" {{ request('carrier_id') == $c->id ? 'selected' : '' }}>
-                        {{ $c->transport_type === 'land' ? '🚚' : ($c->transport_type === 'sea' ? '🚢' : '✈️') }} {{ $c->name }}
+                        [{{ strtoupper($c->transport_type) }}] {{ $c->name }}
                     </option>
                     @endforeach
                 </select>
@@ -139,11 +139,11 @@
                         <td class="py-3.5 px-4 font-semibold text-slate-900">
                             <div class="flex items-center gap-2">
                                 @if(($cs['type'] ?? '') === 'air')
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">✈️ UDARA</span>
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200 inline-flex items-center gap-1"><i data-lucide="plane" class="w-3 h-3"></i> UDARA</span>
                                 @elseif(($cs['type'] ?? '') === 'sea')
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">🚢 LAUT</span>
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 inline-flex items-center gap-1"><i data-lucide="ship" class="w-3 h-3"></i> LAUT</span>
                                 @elseif(($cs['type'] ?? '') === 'land')
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">🚚 DARAT</span>
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1"><i data-lucide="truck" class="w-3 h-3"></i> DARAT</span>
                                 @endif
                                 <span>{{ $cs['name'] }}</span>
                             </div>
@@ -211,11 +211,11 @@
                         <td class="py-3.5 px-4">
                             <div class="flex items-center gap-1.5 font-medium text-slate-800">
                                 @if(($s->carrier->transport_type ?? '') === 'air')
-                                    <span class="text-xs" title="Kargo Udara">✈️</span>
+                                    <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-400 shrink-0" title="Kargo Udara"></i>
                                 @elseif(($s->carrier->transport_type ?? '') === 'sea')
-                                    <span class="text-xs" title="Kargo Laut">🚢</span>
+                                    <i data-lucide="ship" class="w-3.5 h-3.5 text-teal-400 shrink-0" title="Kargo Laut"></i>
                                 @elseif(($s->carrier->transport_type ?? '') === 'land')
-                                    <span class="text-xs" title="Kargo Darat">🚚</span>
+                                    <i data-lucide="truck" class="w-3.5 h-3.5 text-amber-400 shrink-0" title="Kargo Darat"></i>
                                 @endif
                                 <span>{{ $s->carrier->name ?? '-' }}</span>
                             </div>

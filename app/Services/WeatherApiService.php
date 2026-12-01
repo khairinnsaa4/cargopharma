@@ -112,7 +112,7 @@ class WeatherApiService
      */
     public function getGlobalHubsWeather(bool $forceRefresh = false): array
     {
-        $cacheKey = 'global_weather_hubs_v4_multi_region';
+        $cacheKey = 'global_weather_hubs_v5_multi_region';
 
         if ($forceRefresh) {
             Cache::forget($cacheKey);
@@ -157,6 +157,7 @@ class WeatherApiService
                                 $risk = $this->assessColdChainRisk($temp);
 
                                 $chunkResults[] = array_merge($hub, [
+                                    'country_code' => $this->flagToCountryCode($hub['flag'] ?? ''),
                                     'temp' => $temp,
                                     'feels_like' => $feelsLike,
                                     'humidity' => $humidity,
@@ -192,6 +193,7 @@ class WeatherApiService
                             } else {
                                 $sim = $this->getSimulatedWeatherData($hub['lat'], $hub['lon'], $hub['city'], $hub['country'], $hub['continent']);
                                 $chunkResults[] = array_merge($hub, [
+                                    'country_code' => $this->flagToCountryCode($hub['flag'] ?? ''),
                                     'temp' => $sim['temp'],
                                     'feels_like' => $sim['feels_like'],
                                     'humidity' => $sim['humidity'],
@@ -216,6 +218,7 @@ class WeatherApiService
                     foreach ($chunk as $hub) {
                         $sim = $this->getSimulatedWeatherData($hub['lat'], $hub['lon'], $hub['city'], $hub['country'], $hub['continent']);
                         $chunkResults[] = array_merge($hub, [
+                            'country_code' => $this->flagToCountryCode($hub['flag'] ?? ''),
                             'temp' => $sim['temp'],
                             'feels_like' => $sim['feels_like'],
                             'humidity' => $sim['humidity'],
@@ -448,7 +451,7 @@ class WeatherApiService
             return [
                 'level' => 'CRITICAL_HEAT',
                 'badge' => 'bg-rose-100 text-rose-800 border-rose-300',
-                'guidance' => 'BAHAYA PANAS TARMAC: Suhu >36°C dapat merusak cool pack PCM! Wajib transfer kontainer berpendingin aktif.',
+                'guidance' => 'BAHAYA PANAS EKSTREM: Suhu luar >36°C dapat memengaruhi kemasan pendingin! Wajib segera pindahkan barang ke kotak pendingin listrik.',
             ];
         }
 
@@ -456,7 +459,7 @@ class WeatherApiService
             return [
                 'level' => 'ELEVATED_HEAT',
                 'badge' => 'bg-amber-100 text-amber-800 border-amber-300',
-                'guidance' => 'WASPADA PANAS: Paparan sinar matahari langsung di bandara dapat menaikkan suhu isolasi. Minimalisir transit di aspal.',
+                'guidance' => 'WASPADA PANAS: Paparan matahari langsung di bandara dapat menaikkan suhu kotak. Kurangi waktu tunggu di luar ruangan.',
             ];
         }
 
@@ -464,14 +467,14 @@ class WeatherApiService
             return [
                 'level' => 'FREEZE_RISK',
                 'badge' => 'bg-cyan-100 text-cyan-800 border-cyan-300',
-                'guidance' => 'RISIKO BEKU: Suhu <2°C dapat membekukan vaksin cair teradsorpsi (DTP/HepB). Aktifkan pemanas selimut kargo.',
+                'guidance' => 'RISIKO BEKU: Suhu <2°C dapat membekukan obat/vaksin cair sensitif. Gunakan pelindung penahan dingin.',
             ];
         }
 
         return [
             'level' => 'SAFE_AMBIENT',
             'badge' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
-            'guidance' => 'KONDISI NOMINAL: Suhu ambien aman untuk penanganan standar rantai dingin (+2°C s/d +8°C).',
+            'guidance' => 'KONDISI AMAN: Suhu luar wajar untuk pengiriman barang medis pendingin (+2°C s/d +8°C).',
         ];
     }
 
@@ -554,5 +557,26 @@ class WeatherApiService
             'icon' => $icon,
             'emoji' => $emoji,
         ];
+    }
+
+    /**
+     * Convert regional indicator flag emoji (e.g. "🇮🇩") into lowercase ISO 3166-1 alpha-2 code ("id").
+     */
+    protected function flagToCountryCode(string $flag): string
+    {
+        $chars = mb_str_split($flag);
+        if (count($chars) !== 2) {
+            return 'un';
+        }
+
+        $code = '';
+        foreach ($chars as $char) {
+            $ord = mb_ord($char, 'UTF-8');
+            if ($ord >= 0x1F1E6 && $ord <= 0x1F1FF) {
+                $code .= chr($ord - 0x1F1E6 + ord('a'));
+            }
+        }
+
+        return strlen($code) === 2 ? $code : 'un';
     }
 }

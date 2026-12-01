@@ -24,8 +24,8 @@
                         <i data-lucide="zap" class="w-4 h-4"></i>
                     </span>
                     <div>
-                        <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Opsi Cepat Manifes (One-Click Auto-Fill)</h4>
-                        <p class="text-[11px] text-slate-600">Admin tidak perlu mengetik manual — cukup klik salah satu opsi vaksin/obat di bawah untuk otomatis mengisi formulir:</p>
+                        <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Pilihan Cepat Contoh Barang Medis</h4>
+                        <p class="text-[11px] text-slate-600">Tidak perlu mengetik manual — cukup klik salah satu contoh barang medis di bawah untuk langsung mengisi formulir:</p>
                     </div>
                 </div>
             </div>
@@ -34,34 +34,34 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
                 <button type="button" onclick="applyPreset('nopv2')" class="p-3 rounded-lg border border-teal-300 bg-white hover:bg-teal-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-bold group-hover:text-white text-slate-900">🧊 Vaksin Polio nOPV2</span>
+                        <span class="text-xs font-bold group-hover:text-white text-slate-900 inline-flex items-center gap-1.5"><i data-lucide="snowflake" class="w-3.5 h-3.5 text-cyan-400"></i> Vaksin Polio Anak</span>
                         <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-100 text-cyan-800 group-hover:bg-white/20 group-hover:text-white">-20°C</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Vaksin Beku Bio Farma (50k Vial)</p>
+                    <p class="text-[11px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Vaksin Beku (50.000 Botol)</p>
                 </button>
 
                 <button type="button" onclick="applyPreset('hepb')" class="p-3 rounded-lg border border-emerald-300 bg-white hover:bg-emerald-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-bold group-hover:text-white text-slate-900">💉 Hepatitis B & BCG</span>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 group-hover:bg-white/20 group-hover:text-white">+2°C to +8°C</span>
+                        <span class="text-xs font-bold group-hover:text-white text-slate-900 inline-flex items-center gap-1.5"><i data-lucide="syringe" class="w-3.5 h-3.5 text-emerald-400"></i> Vaksin Hepatitis B</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 group-hover:bg-white/20 group-hover:text-white">+2°C s/d +8°C</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 group-hover:text-emerald-100 line-clamp-1">Chilled Cold-Chain (25k Vial)</p>
+                    <p class="text-[11px] text-slate-500 group-hover:text-emerald-100 line-clamp-1">Simpan Dingin Kulkas (25.000 Botol)</p>
                 </button>
 
                 <button type="button" onclick="applyPreset('insulin')" class="p-3 rounded-lg border border-blue-300 bg-white hover:bg-blue-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-bold group-hover:text-white text-slate-900">🧬 Insulin & Biologik</span>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-100 text-blue-800 group-hover:bg-white/20 group-hover:text-white">+2°C to +8°C</span>
+                        <span class="text-xs font-bold group-hover:text-white text-slate-900 inline-flex items-center gap-1.5"><i data-lucide="pill" class="w-3.5 h-3.5 text-blue-400"></i> Obat Suntik Insulin</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-100 text-blue-800 group-hover:bg-white/20 group-hover:text-white">+2°C s/d +8°C</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 group-hover:text-blue-100 line-clamp-1">Hormon & Onkologi (15k Cartridge)</p>
+                    <p class="text-[11px] text-slate-500 group-hover:text-blue-100 line-clamp-1">Obat Diabetes (15.000 Tabung)</p>
                 </button>
 
                 <button type="button" onclick="applyPreset('mrna')" class="p-3 rounded-lg border border-indigo-300 bg-white hover:bg-indigo-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-bold group-hover:text-white text-slate-900">❄️ Vaksin mRNA Ultra-Cold</span>
+                        <span class="text-xs font-bold group-hover:text-white text-slate-900 inline-flex items-center gap-1.5"><i data-lucide="thermometer-snowflake" class="w-3.5 h-3.5 text-indigo-400"></i> Vaksin Ekstra Dingin</span>
                         <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800 group-hover:bg-white/20 group-hover:text-white">-70°C</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 group-hover:text-indigo-100 line-clamp-1">Dry Ice VIP Shipper (30k Dosis)</p>
+                    <p class="text-[11px] text-slate-500 group-hover:text-indigo-100 line-clamp-1">Kotak Es Kering (30.000 Botol)</p>
                 </button>
             </div>
         </div>
@@ -123,26 +123,26 @@
             <div class="space-y-4 pt-2">
                 <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                     <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="package" class="w-4 h-4 text-teal-600"></i> Manifes &amp; Suhu
+                        <i data-lucide="package" class="w-4 h-4 text-teal-600"></i> Detail Barang Medis &amp; Suhu
                     </h3>
                     <button type="button" onclick="addItemRow()" class="px-2.5 py-1 rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-semibold flex items-center gap-1 shadow-xs transition-colors">
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Item
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Barang
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
                     <div class="sm:col-span-2">
-                        <label class="block font-medium text-slate-700 mb-1">Deskripsi Kargo *</label>
-                        <input type="text" name="cargo_type" value="Biological Vaccine - Cold Chain (nOPV2)" required 
+                        <label class="block font-medium text-slate-700 mb-1">Jenis Barang Medis *</label>
+                        <input type="text" name="cargo_type" value="Vaksin Polio Anak (Simpan Beku)" required 
                             class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800">
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Target Suhu Min (°C) *</label>
+                        <label class="block font-medium text-slate-700 mb-1">Batas Suhu Terdingin (°C) *</label>
                         <input type="number" step="0.5" name="target_temp_min" id="target_temp_min" value="-25.0" required 
                             class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Target Suhu Maks (°C) *</label>
+                        <label class="block font-medium text-slate-700 mb-1">Batas Suhu Terhangat (°C) *</label>
                         <input type="number" step="0.5" name="target_temp_max" id="target_temp_max" value="-15.0" required 
                             class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
                     </div>
@@ -151,30 +151,30 @@
                 <!-- OPSI CEPAT RENTANG SUHU STANDAR FARMASI -->
                 <div class="flex items-center gap-1.5 flex-wrap p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                     <span class="text-[10px] text-slate-600 font-bold uppercase flex items-center gap-1">
-                        <i data-lucide="thermometer-snowflake" class="w-3.5 h-3.5 text-teal-600"></i> Pilih Suhu Cepat:
+                        <i data-lucide="thermometer-snowflake" class="w-3.5 h-3.5 text-teal-600"></i> Pilih Suhu Penyimpanan:
                     </span>
-                    <button type="button" onclick="setTempRange(-25, -15)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer">
-                        🧊 Beku (-25°C s/d -15°C)
+                    <button type="button" onclick="setTempRange(-25, -15)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="snowflake" class="w-3 h-3 text-cyan-400"></i> Beku (-25°C s/d -15°C)
                     </button>
-                    <button type="button" onclick="setTempRange(2, 8)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer">
-                        💉 Dingin (+2°C s/d +8°C)
+                    <button type="button" onclick="setTempRange(2, 8)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="thermometer" class="w-3 h-3 text-emerald-400"></i> Dingin Kulkas (+2°C s/d +8°C)
                     </button>
-                    <button type="button" onclick="setTempRange(-80, -60)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer">
-                        ❄️ Ultra-Cold (-80°C s/d -60°C)
+                    <button type="button" onclick="setTempRange(-80, -60)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="thermometer-snowflake" class="w-3 h-3 text-indigo-400"></i> Ekstra Beku (-80°C s/d -60°C)
                     </button>
-                    <button type="button" onclick="setTempRange(15, 25)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer">
-                        🌡️ Terkendali (+15°C s/d +25°C)
+                    <button type="button" onclick="setTempRange(15, 25)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="sun" class="w-3 h-3 text-amber-400"></i> Suhu Ruang Sejuk (+15°C s/d +25°C)
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Total Berat Kotor (kg) *</label>
+                        <label class="block font-medium text-slate-700 mb-1">Total Berat Barang (kg) *</label>
                         <input type="number" step="0.1" name="total_weight_kg" value="850.0" required 
                             class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Total Volume (CBM)</label>
+                        <label class="block font-medium text-slate-700 mb-1">Volume Ruang / Ukuran (m³)</label>
                         <input type="number" step="0.01" name="total_volume_cbm" value="4.25" 
                             class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
                     </div>
@@ -185,23 +185,23 @@
                     <div class="item-row p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
-                                <i data-lucide="pill" class="w-3.5 h-3.5 text-teal-600"></i> Item Farmasi #1
+                                <i data-lucide="pill" class="w-3.5 h-3.5 text-teal-600"></i> Barang Medis #1
                             </span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                             <div class="sm:col-span-2">
-                                <label class="block font-medium text-slate-700 mb-1">Nama Produk *</label>
-                                <input type="text" name="items[0][product_name]" value="nOPV2 Polio Vaccine (10-dose)" required 
+                                <label class="block font-medium text-slate-700 mb-1">Nama Barang / Obat / Vaksin *</label>
+                                <input type="text" name="items[0][product_name]" value="Vaksin Polio Tetes Anak (Isi 10 Dosis/Botol)" required 
                                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800">
                             </div>
                             <div>
-                                <label class="block font-medium text-slate-700 mb-1">Nomor Batch / Lot *</label>
+                                <label class="block font-medium text-slate-700 mb-1">Kode Produksi (Batch) *</label>
                                 <input type="text" name="items[0][batch_number]" value="BF-2024-LOT{{ rand(100, 999) }}" required 
                                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
                             </div>
                             <div>
-                                <label class="block font-medium text-slate-700 mb-1">Kode Item *</label>
+                                <label class="block font-medium text-slate-700 mb-1">Kode Barang *</label>
                                 <input type="text" name="items[0][item_code]" value="BF-NOPV2-10D" required 
                                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
                             </div>
@@ -209,12 +209,12 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                             <div>
-                                <label class="block font-medium text-slate-700 mb-1">Jumlah Vial *</label>
+                                <label class="block font-medium text-slate-700 mb-1">Jumlah Botol / Kemasan *</label>
                                 <input type="number" name="items[0][quantity_vials]" value="50000" required 
                                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
                             </div>
                             <div>
-                                <label class="block font-medium text-slate-700 mb-1">Dosis per Vial</label>
+                                <label class="block font-medium text-slate-700 mb-1">Isi Dosis per Botol</label>
                                 <input type="number" name="items[0][doses_per_vial]" value="10" required 
                                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
                             </div>
@@ -224,16 +224,16 @@
                                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
                             </div>
                             <div>
-                                <label class="block font-medium text-slate-700 mb-1">Tipe Kontainer Pendingin</label>
-                                <input type="text" name="items[0][container_type]" value="Envirotainer RKN e1 Active Cold Unit" required 
+                                <label class="block font-medium text-slate-700 mb-1">Jenis Kotak Pendingin</label>
+                                <input type="text" name="items[0][container_type]" value="Kotak Pendingin Listrik -20°C (Envirotainer)" required 
                                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800">
                                 <!-- Opsi Cepat Kontainer -->
                                 <div class="flex items-center gap-1 flex-wrap mt-1">
                                     <span class="text-[9px] text-slate-500 font-semibold">Pilih Cepat:</span>
-                                    <button type="button" onclick="setContainerType(this, 'Envirotainer RKN e1 Active Cold Unit')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">Envirotainer RKN</button>
-                                    <button type="button" onclick="setContainerType(this, 'Pelican BioThermal Credo Cube')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">Pelican Credo</button>
-                                    <button type="button" onclick="setContainerType(this, 'VaxSafe Active Temp-Controlled Unit')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">VaxSafe Unit</button>
-                                    <button type="button" onclick="setContainerType(this, 'Dry Ice VIP Passive Shipper (-75°C)')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">Dry Ice Shipper</button>
+                                    <button type="button" onclick="setContainerType(this, 'Kotak Pendingin Listrik -20°C (Envirotainer)')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">Kontainer Listrik -20°C</button>
+                                    <button type="button" onclick="setContainerType(this, 'Kotak Pendingin Khusus 2°-8°C (Cool Box Medis)')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">Cool Box Medis 2°-8°C</button>
+                                    <button type="button" onclick="setContainerType(this, 'Lemari Pendingin Portabel Khusus Obat')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">Pendingin Portabel</button>
+                                    <button type="button" onclick="setContainerType(this, 'Kotak Es Kering Ekstra Dingin (-75°C)')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">Kotak Es Kering -75°C</button>
                                 </div>
                             </div>
                         </div>
@@ -265,14 +265,14 @@
                     <span class="text-[10px] text-slate-600 font-bold uppercase flex items-center gap-1">
                         <i data-lucide="timer" class="w-3.5 h-3.5 text-teal-600"></i> Pilih Durasi Tiba (ETA):
                     </span>
-                    <button type="button" onclick="setETA(1)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer">
-                        ⚡ 1 Hari (Express Air Cargo)
+                    <button type="button" onclick="setETA(1)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="zap" class="w-3 h-3 text-amber-400"></i> 1 Hari (Pesawat Kilat)
                     </button>
-                    <button type="button" onclick="setETA(3)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer">
-                        ✈️ 3 Hari (Standard Air Cargo)
+                    <button type="button" onclick="setETA(3)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="plane" class="w-3 h-3 text-sky-400"></i> 3 Hari (Pesawat Reguler)
                     </button>
-                    <button type="button" onclick="setETA(7)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer">
-                        🚢 7 Hari (Sea Freight / Overland)
+                    <button type="button" onclick="setETA(7)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="ship" class="w-3 h-3 text-teal-400"></i> 7 Hari (Kapal Laut / Jalur Darat)
                     </button>
                 </div>
 
@@ -301,63 +301,63 @@ let itemCount = 1;
 const presets = {
     nopv2: {
         shipment_number: 'CP-2026-AIR-' + Math.floor(100000 + Math.random() * 900000),
-        cargo_type: 'Biological Vaccine - Deep Cold Chain (nOPV2 Polio)',
+        cargo_type: 'Vaksin Polio Anak (Simpan Beku)',
         target_temp_min: -25.0,
         target_temp_max: -15.0,
         total_weight_kg: 850.0,
         total_volume_cbm: 4.25,
-        product_name: 'nOPV2 Polio Vaccine (10-dose)',
+        product_name: 'Vaksin Polio Tetes Anak (Isi 10 Dosis/Botol)',
         batch_number: 'BF-2026-NOPV' + Math.floor(100 + Math.random() * 900),
         item_code: 'BF-NOPV2-10D',
         quantity_vials: 50000,
         doses_per_vial: 10,
-        container_type: 'Envirotainer RKN e1 Active Cold Unit',
-        notes: 'Wajib suhu beku konstan (-20°C). Dilarang paparan suhu > -15°C melebihi 30 menit. Standar WHO PQS.'
+        container_type: 'Kotak Pendingin Listrik -20°C (Envirotainer)',
+        notes: 'Wajib disimpan beku (-20°C). Jangan sampai terkena suhu di atas -15°C lebih dari 30 menit agar vaksin tetap aman.'
     },
     hepb: {
         shipment_number: 'CP-2026-AIR-' + Math.floor(100000 + Math.random() * 900000),
-        cargo_type: 'Biological Vaccine - Chilled Cold Chain (+2°C to +8°C)',
+        cargo_type: 'Vaksin Hepatitis B (Simpan Dingin 2°C - 8°C)',
         target_temp_min: 2.0,
         target_temp_max: 8.0,
         total_weight_kg: 420.0,
         total_volume_cbm: 2.10,
-        product_name: 'Hepatitis B Recombinant Vaccine (5ml Vial)',
+        product_name: 'Vaksin Hepatitis B Dewasa & Anak (Botol 5 ml)',
         batch_number: 'BF-2026-HEPB' + Math.floor(100 + Math.random() * 900),
         item_code: 'BF-HEPB-5ML',
         quantity_vials: 25000,
         doses_per_vial: 5,
-        container_type: 'Pelican BioThermal Credo Cube passive shipper',
-        notes: 'PERINGATAN: Jangan sampai beku (Freeze-sensitive). Jaga stabilitas suhu 2°C - 8°C. Standar GDP Bio Farma.'
+        container_type: 'Kotak Pendingin Khusus 2°-8°C (Cool Box Medis)',
+        notes: 'PERINGATAN: Jangan sampai membeku! Jaga suhu tetap sejuk antara 2°C - 8°C seperti kulkas medis.'
     },
     insulin: {
         shipment_number: 'CP-2026-LAND-' + Math.floor(100000 + Math.random() * 900000),
-        cargo_type: 'Pharmaceutical Biologicals - Insulin & Oncology Monoclonal',
+        cargo_type: 'Obat Suntik Insulin & Obat Khusus (Simpan Dingin)',
         target_temp_min: 2.0,
         target_temp_max: 8.0,
         total_weight_kg: 310.0,
         total_volume_cbm: 1.80,
-        product_name: 'Human Insulin Glargine Cartridge 100 IU/ml',
+        product_name: 'Suntikan Insulin Diabetes (Tabung 100 IU/ml)',
         batch_number: 'BF-2026-INSL' + Math.floor(100 + Math.random() * 900),
         item_code: 'BF-INSL-100IU',
         quantity_vials: 15000,
         doses_per_vial: 1,
-        container_type: 'VaxSafe Active Temp-Controlled Unit',
-        notes: 'Kargo bernilai tinggi. Hindari getaran ekstrem dan guncangan mekanis selama pengangkutan darat.'
+        container_type: 'Lemari Pendingin Portabel Khusus Obat',
+        notes: 'Barang medis bernilai tinggi dan mudah pecah. Hindari guncangan keras selama perjalanan darat.'
     },
     mrna: {
         shipment_number: 'CP-2026-AIR-' + Math.floor(100000 + Math.random() * 900000),
-        cargo_type: 'mRNA Biologic Formulation - Ultra-Low Temperature (-70°C)',
+        cargo_type: 'Vaksin Ekstra Dingin / mRNA (Suhu -70°C)',
         target_temp_min: -80.0,
         target_temp_max: -60.0,
         total_weight_kg: 620.0,
         total_volume_cbm: 3.50,
-        product_name: 'mRNA Target Biologic Formulation (0.3ml)',
+        product_name: 'Vaksin Cairan Khusus Suhu Ekstra Dingin (0.3 ml)',
         batch_number: 'BF-2026-MRNA' + Math.floor(100 + Math.random() * 900),
         item_code: 'BF-MRNA-ULTRA',
         quantity_vials: 30000,
         doses_per_vial: 6,
-        container_type: 'Dry Ice VIP Passive Shipper (-75°C)',
-        notes: 'Wajib verifikasi level dry-ice setiap 48 jam. Pengisian ulang es kering di hub transit jika ada penundaan penerbangan.'
+        container_type: 'Kotak Es Kering Ekstra Dingin (-75°C)',
+        notes: 'Wajib cek jumlah es kering setiap 48 jam. Segera isi ulang es kering di tempat transit jika jadwal pesawat tertunda.'
     }
 };
 
@@ -432,7 +432,7 @@ function addItemRow() {
     row.innerHTML = `
         <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
-                <i data-lucide="pill" class="w-3.5 h-3.5 text-teal-600"></i> Item Farmasi #${idx + 1}
+                <i data-lucide="pill" class="w-3.5 h-3.5 text-teal-600"></i> Barang Medis #${idx + 1}
             </span>
             <button type="button" onclick="this.closest('.item-row').remove()" class="text-rose-600 hover:text-rose-800 text-xs font-semibold flex items-center gap-1">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
@@ -441,17 +441,17 @@ function addItemRow() {
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div class="sm:col-span-2">
-                <label class="block font-medium text-slate-700 mb-1">Nama Produk *</label>
-                <input type="text" name="items[${idx}][product_name]" placeholder="Contoh: Vaksin Polio / Rabies" required 
+                <label class="block font-medium text-slate-700 mb-1">Nama Barang / Obat / Vaksin *</label>
+                <input type="text" name="items[${idx}][product_name]" placeholder="Contoh: Vaksin Polio / Obat Insulin / Vitamin" required 
                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800">
             </div>
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Nomor Batch / Lot *</label>
+                <label class="block font-medium text-slate-700 mb-1">Kode Produksi (Batch) *</label>
                 <input type="text" name="items[${idx}][batch_number]" placeholder="BF-2024-LOT..." required 
                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
             </div>
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Kode Item *</label>
+                <label class="block font-medium text-slate-700 mb-1">Kode Barang *</label>
                 <input type="text" name="items[${idx}][item_code]" placeholder="BF-RAB-01" required 
                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
             </div>
@@ -459,12 +459,12 @@ function addItemRow() {
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Jumlah Vial *</label>
+                <label class="block font-medium text-slate-700 mb-1">Jumlah Botol / Kemasan *</label>
                 <input type="number" name="items[${idx}][quantity_vials]" value="10000" required 
                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
             </div>
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Dosis per Vial</label>
+                <label class="block font-medium text-slate-700 mb-1">Isi Dosis per Botol</label>
                 <input type="number" name="items[${idx}][doses_per_vial]" value="1" required 
                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
             </div>
@@ -474,8 +474,8 @@ function addItemRow() {
                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
             </div>
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Tipe Kontainer Pendingin</label>
-                <input type="text" name="items[${idx}][container_type]" value="Envirotainer RKN e1 Active Cold Unit" required 
+                <label class="block font-medium text-slate-700 mb-1">Jenis Kotak Pendingin</label>
+                <input type="text" name="items[${idx}][container_type]" value="Kotak Pendingin Listrik -20°C (Envirotainer)" required 
                     class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800">
             </div>
         </div>

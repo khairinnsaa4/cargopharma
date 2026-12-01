@@ -25,7 +25,7 @@
                 <label class="block font-medium text-slate-700 mb-1">Cari Resi</label>
                 <div class="relative">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari resi / komoditas..." 
+                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari resi / nama barang..." 
                         class="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-600 font-mono">
                 </div>
             </div>
@@ -35,9 +35,9 @@
                 <label class="block font-medium text-slate-700 mb-1">Moda Rute</label>
                 <select name="transport_type" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-teal-600">
                     <option value="">Semua Moda</option>
-                    <option value="air" {{ request('transport_type') === 'air' ? 'selected' : '' }}>✈️ Udara (Air)</option>
-                    <option value="land" {{ request('transport_type') === 'land' ? 'selected' : '' }}>🚚 Darat (Land)</option>
-                    <option value="sea" {{ request('transport_type') === 'sea' ? 'selected' : '' }}>🚢 Laut (Sea)</option>
+                    <option value="air" {{ request('transport_type') === 'air' ? 'selected' : '' }}>Udara (Air)</option>
+                    <option value="land" {{ request('transport_type') === 'land' ? 'selected' : '' }}>Darat (Land)</option>
+                    <option value="sea" {{ request('transport_type') === 'sea' ? 'selected' : '' }}>Laut (Sea)</option>
                 </select>
             </div>
 
@@ -69,8 +69,7 @@
                     <option value="">Semua Kurir</option>
                     @foreach($carriers as $carrier)
                         <option value="{{ $carrier->id }}" {{ request('carrier_id') == $carrier->id ? 'selected' : '' }}>
-                            {{ $carrier->transport_type === 'land' ? '🚚' : ($carrier->transport_type === 'sea' ? '🚢' : '✈️') }}
-                            {{ $carrier->name }}
+                            [{{ strtoupper($carrier->transport_type) }}] {{ $carrier->name }}
                         </option>
                     @endforeach
                 </select>
@@ -110,11 +109,11 @@
                         <td class="py-3.5 px-4 font-mono font-semibold text-slate-900">
                             <div class="flex items-center gap-1.5">
                                 @if($shipment->carrier?->transport_type === 'land')
-                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200" title="Kargo Darat">🚚 Darat</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1" title="Kargo Darat"><i data-lucide="truck" class="w-3 h-3"></i> Darat</span>
                                 @elseif($shipment->carrier?->transport_type === 'sea')
-                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200" title="Kargo Laut">🚢 Laut</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200 inline-flex items-center gap-1" title="Kargo Laut"><i data-lucide="ship" class="w-3 h-3"></i> Laut</span>
                                 @else
-                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200" title="Kargo Udara">✈️ Udara</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200 inline-flex items-center gap-1" title="Kargo Udara"><i data-lucide="plane" class="w-3 h-3"></i> Udara</span>
                                 @endif
                                 <span>{{ $shipment->shipment_number }}</span>
                             </div>

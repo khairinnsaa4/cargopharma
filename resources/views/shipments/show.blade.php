@@ -90,7 +90,7 @@
         <!-- 1. Cold-Chain Sensor Status -->
         <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
             <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
-                <span>Telemetri Suhu Inti</span>
+                <span>Suhu Dalam Kotak</span>
                 <span class="text-emerald-600 font-semibold flex items-center gap-1 text-[11px]">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Sensor Normal
                 </span>
@@ -103,7 +103,7 @@
                 <span class="text-xs text-slate-500">{{ $shipment->target_temp_min }}°C s/d {{ $shipment->target_temp_max }}°C</span>
             </div>
             <div class="mt-2 text-xs text-slate-600 truncate">
-                Unit Pendingin: <span class="font-medium text-slate-800">{{ $shipment->items->first()->container_type ?? 'Envirotainer RKN e1' }}</span>
+                Kotak Pendingin: <span class="font-medium text-slate-800">{{ $shipment->items->first()->container_type ?? 'Kotak Pendingin Standar' }}</span>
             </div>
         </div>
 
@@ -111,9 +111,9 @@
         <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
             <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
                 <span class="flex items-center gap-1 text-slate-700 font-medium">
-                    <i data-lucide="cloud-sun" class="w-3.5 h-3.5 text-teal-600"></i> Cuaca Terkini Hub
+                    <i data-lucide="cloud-sun" class="w-3.5 h-3.5 text-teal-600"></i> Cuaca Lokasi Saat Ini
                 </span>
-                <span class="text-[11px] text-slate-400">Atmosfer</span>
+                <span class="text-[11px] text-slate-400">Suhu Luar</span>
             </div>
             <div class="flex items-baseline gap-2">
                 <span class="text-2xl font-bold font-mono text-slate-900">{{ number_format($weatherData['temp'], 1) }}°C</span>
@@ -147,7 +147,7 @@
         <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
             <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
                 <span class="flex items-center gap-1 text-slate-700 font-medium">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i> Nilai Kargo &amp; Asuransi
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i> Perkiraan Nilai Barang &amp; Asuransi
                 </span>
                 <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-slate-600">Kurs ECB</span>
             </div>
@@ -173,8 +173,9 @@
                         <div class="flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
                             <h3 class="text-sm font-bold text-slate-900">Peta Rute Koridor</h3>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase font-mono bg-teal-50 text-teal-800 border border-teal-200">
-                                {{ $shipment->carrier->transport_type === 'land' ? '🚚 Jalur Darat' : ($shipment->carrier->transport_type === 'sea' ? '🚢 Jalur Laut' : '✈️ Jalur Udara') }}
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase font-mono bg-teal-50 text-teal-800 border border-teal-200 inline-flex items-center gap-1">
+                                <i data-lucide="{{ $shipment->carrier->transport_type === 'land' ? 'truck' : ($shipment->carrier->transport_type === 'sea' ? 'ship' : 'plane') }}" class="w-3 h-3"></i>
+                                {{ $shipment->carrier->transport_type === 'land' ? 'Jalur Darat' : ($shipment->carrier->transport_type === 'sea' ? 'Jalur Laut' : 'Jalur Udara') }}
                             </span>
                         </div>
                         <p class="text-[11px] text-slate-500 mt-0.5 font-mono">
@@ -187,17 +188,17 @@
                     <div class="flex items-center gap-3 text-[11px] text-slate-500">
                         <span class="inline-flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-teal-800"></span>
-                            @if($shipment->carrier->transport_type === 'sea') ⚓ Pelabuhan Asal @elseif($shipment->carrier->transport_type === 'land') 🏭 Gudang Asal @else 🛫 Asal Bandara @endif
+                            @if($shipment->carrier->transport_type === 'sea') Pelabuhan Asal @elseif($shipment->carrier->transport_type === 'land') Gudang Asal @else Bandara Asal @endif
                         </span>
                         <span class="inline-flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-teal-500"></span> 🔄 Titik Transit
+                            <span class="w-2 h-2 rounded-full bg-teal-500"></span> Titik Transit
                         </span>
                         <span class="inline-flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                            @if($shipment->carrier->transport_type === 'sea') ⚓ Pelabuhan Tujuan @elseif($shipment->carrier->transport_type === 'land') 🏥 Fasilitas Tujuan @else 🛬 Tujuan Bandara @endif
+                            @if($shipment->carrier->transport_type === 'sea') Pelabuhan Tujuan @elseif($shipment->carrier->transport_type === 'land') Fasilitas Tujuan @else Bandara Tujuan @endif
                         </span>
-                        <button type="button" onclick="window.recenterShipmentMap && window.recenterShipmentMap()" class="px-2 py-1 text-[10px] font-bold rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition-colors ml-1">
-                            🎯 Pusatkan
+                        <button type="button" onclick="window.recenterShipmentMap && window.recenterShipmentMap()" class="px-2 py-1 text-[10px] font-bold rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition-colors ml-1 inline-flex items-center gap-1">
+                            <i data-lucide="crosshair" class="w-3 h-3"></i> Pusatkan
                         </button>
                     </div>
                 </div>
@@ -230,23 +231,23 @@
 
             <!-- Manifest Specifications -->
             <div class="p-5 rounded-xl bg-white border border-slate-200/90 shadow-xs space-y-3">
-                <h3 class="text-sm font-bold text-slate-900">Rincian Manifes Farmasi</h3>
+                <h3 class="text-sm font-bold text-slate-900">Rincian Barang Medis</h3>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                        <span class="text-slate-400 text-[11px] block">Produk</span>
+                        <span class="text-slate-400 text-[11px] block">Nama Barang</span>
                         <span class="font-semibold text-slate-800 block truncate">{{ $shipment->items->first()->product_name ?? $shipment->cargo_type }}</span>
                     </div>
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                        <span class="text-slate-400 text-[11px] block">Nomor Batch / Lot</span>
+                        <span class="text-slate-400 text-[11px] block">Kode Produksi (Batch)</span>
                         <span class="font-mono font-semibold text-teal-700 block">{{ $shipment->items->first()->batch_number ?? 'BF-LOT-001' }}</span>
                     </div>
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                        <span class="text-slate-400 text-[11px] block">Jumlah Vial</span>
+                        <span class="text-slate-400 text-[11px] block">Jumlah Botol / Kemasan</span>
                         <span class="font-semibold text-slate-800 block">{{ number_format($shipment->items->first()->quantity_vials ?? 0) }}</span>
                     </div>
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                        <span class="text-slate-400 text-[11px] block">Berat Kotor</span>
+                        <span class="text-slate-400 text-[11px] block">Berat Total</span>
                         <span class="font-semibold text-slate-800 block">{{ number_format($shipment->total_weight_kg) }} kg</span>
                     </div>
                 </div>
@@ -284,30 +285,30 @@
                             <input type="hidden" name="status" value="RESOLVED">
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-700 mb-1">
-                                    Pilih Opsi Tindakan Penyelesaian Standar (SOP Farmasi):
+                                    Pilih Solusi Penanganan Masalah:
                                 </label>
                                 <select onchange="applyResolutionOption(this, 'res-input-{{ $exc->id }}')" 
                                     class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-700 focus:outline-none focus:border-teal-600">
-                                    <option value="">-- Pilih Rekomendasi Solusi Layak (Klik untuk Mengisi Otomatis) --</option>
-                                    <option value="Penggantian & penambahan es kering (dry-ice recharge) serta pemindahan kargo ke cold room 2-8°C.">
-                                        ❄️ Penambahan Dry-Ice &amp; Pemindahan ke Cold Room 2-8°C
+                                    <option value="">-- Pilih Contoh Solusi Penanganan (Klik untuk Mengisi Otomatis) --</option>
+                                    <option value="Penambahan es kering (dry-ice) dan pemindahan barang medis ke ruang pendingin 2-8°C.">
+                                        Tambah Es Kering &amp; Pindahkan ke Ruang Dingin 2-8°C
                                     </option>
-                                    <option value="Verifikasi CoA dan dokumen izin rilis selesai oleh Bea Cukai; kargo resmi dilepaskan (cleared) ke jalur hijau.">
-                                        📄 Bea Cukai Selesai &amp; Izin Rilis Jalur Hijau Diterbitkan
+                                    <option value="Pemeriksaan dokumen izin dan bea cukai selesai; barang resmi lolos untuk dikirim.">
+                                        Pemeriksaan Bea Cukai Selesai &amp; Barang Lolos
                                     </option>
-                                    <option value="Jadwal penerbangan kargo lanjutan berhasil dipesan ulang (re-booked) dengan prioritas jalur dingin berpendingin.">
-                                        ✈️ Jadwal Penerbangan Lanjutan Berhasil Dipesan Ulang (Re-booked)
+                                    <option value="Jadwal penerbangan lanjutan berhasil dipesan ulang dengan prioritas pendingin.">
+                                        Jadwal Penerbangan Lanjutan Berhasil Dipesan Ulang
                                     </option>
-                                    <option value="Inspeksi fisik integritas botol vial selesai oleh apoteker penanggung jawab; mutu vaksin dipastikan aman.">
-                                        🔬 Inspeksi Fisik Vial Selesai, Integritas Mutu Vaksin Aman
+                                    <option value="Pengecekan kondisi botol obat/vaksin selesai dilakukan petugas; mutu barang dipastikan aman.">
+                                        Cek Fisik Botol Obat/Vaksin Selesai &amp; Mutu Aman
                                     </option>
-                                    <option value="Sensor data logger cadangan diaktifkan; suhu kontainer telah kembali normal dan stabil di rentang target.">
-                                        🌡️ Sensor Cadangan Aktif, Suhu Kembali Stabil di Rentang Target
+                                    <option value="Alat pengukur suhu cadangan diaktifkan; suhu kotak kembali normal dan aman.">
+                                        Alat Pengukur Suhu Cadangan Aktif, Suhu Kembali Normal
                                     </option>
-                                    <option value="Kargo dialihkan ke armada darat berpendingin aktif berlisensi GDP untuk mengejar target ketibaan.">
-                                        🚚 Pengalihan ke Armada Darat Berpendingin Aktif Berlisensi GDP
+                                    <option value="Barang dialihkan ke mobil pendingin jalur darat agar tetap tiba tepat waktu.">
+                                        Barang Dialihkan ke Mobil Pendingin Jalur Darat
                                     </option>
-                                    <option value="MANUAL">✏️ Tindakan Kustom (Ketik Manual Sendiri)...</option>
+                                    <option value="MANUAL">Tulis Solusi Sendiri...</option>
                                 </select>
                             </div>
 
@@ -355,12 +356,12 @@
                             <div class="flex items-center gap-2 mt-1.5 text-[10px] font-mono text-slate-500">
                                 @if($event->container_temperature !== null)
                                 <span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">
-                                    Suhu Inti: {{ $event->container_temperature }}°C
+                                    Suhu Kotak: {{ $event->container_temperature }}°C
                                 </span>
                                 @endif
                                 @if($event->ambient_temperature !== null)
                                 <span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">
-                                    Suhu Lingkungan: {{ $event->ambient_temperature }}°C
+                                    Suhu Luar: {{ $event->ambient_temperature }}°C
                                 </span>
                                 @endif
                             </div>
@@ -421,42 +422,42 @@
                 <div class="flex items-center gap-1.5 flex-wrap">
                     <!-- Bandara Utama Internasional -->
                     <button type="button" onclick="selectQuickLocation('Bandara Soekarno-Hatta (CGK)', -6.1256, 106.6559)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🛫 CGK Jakarta</span>
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>CGK Jakarta</span>
                     </button>
                     <button type="button" onclick="selectQuickLocation('Bandara Internasional Dubai (DXB)', 25.2532, 55.3657)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🛫 DXB Dubai</span>
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>DXB Dubai</span>
                     </button>
                     <button type="button" onclick="selectQuickLocation('Bandara Changi (SIN)', 1.3644, 103.9915)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🛫 SIN Singapura</span>
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>SIN Singapura</span>
                     </button>
                     <button type="button" onclick="selectQuickLocation('Bandara Frankfurt Main (FRA)', 50.0379, 8.5622)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🛫 FRA Frankfurt</span>
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>FRA Frankfurt</span>
                     </button>
                     <button type="button" onclick="selectQuickLocation('Bandara Kopenhagen UNICEF Hub (CPH)', 55.6180, 12.6508)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🛫 CPH Kopenhagen</span>
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>CPH Kopenhagen</span>
                     </button>
                     <button type="button" onclick="selectQuickLocation('Bandara Tokyo Narita (NRT)', 35.7720, 140.3929)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🛫 NRT Tokyo</span>
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>NRT Tokyo</span>
                     </button>
                     <button type="button" onclick="selectQuickLocation('Bandara Hamad Doha (DOH)', 25.2731, 51.6081)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🛫 DOH Doha</span>
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>DOH Doha</span>
                     </button>
                     <button type="button" onclick="selectQuickLocation('Bandara Schiphol Amsterdam (AMS)', 52.3105, 4.7683)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🛫 AMS Amsterdam</span>
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>AMS Amsterdam</span>
                     </button>
 
                     <!-- Pelabuhan & Fasilitas Farmasi -->
                     <button type="button" onclick="selectQuickLocation('Pelabuhan Tanjung Priok (Jakarta)', -6.1017, 106.8837)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>⚓ Tanjung Priok</span>
+                        <i data-lucide="anchor" class="w-3 h-3 text-teal-400"></i><span>Tanjung Priok</span>
                     </button>
                     <button type="button" onclick="selectQuickLocation('Pelabuhan Port of Singapore', 1.2644, 103.8222)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>⚓ Port of Singapore</span>
+                        <i data-lucide="anchor" class="w-3 h-3 text-teal-400"></i><span>Port of Singapore</span>
                     </button>
                     <button type="button" onclick="selectQuickLocation('Pabrik Utama Bio Farma (Bandung)', -6.8996, 107.5997)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🏭 Bio Farma Pasteur</span>
+                        <i data-lucide="factory" class="w-3 h-3 text-amber-400"></i><span>Bio Farma Pasteur</span>
                     </button>
                     <button type="button" onclick="selectQuickLocation('RSUP Dr. Hasan Sadikin (Bandung)', -6.8943, 107.5985)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🏥 RS Hasan Sadikin</span>
+                        <i data-lucide="hospital" class="w-3 h-3 text-emerald-400"></i><span>RS Hasan Sadikin</span>
                     </button>
                 </div>
             </div>
@@ -482,38 +483,38 @@
             
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                 <button type="button" onclick="applyCheckpointPreset('takeoff')" class="p-2 rounded bg-white hover:bg-teal-600 hover:text-white text-left border border-teal-200 transition-all shadow-2xs group cursor-pointer">
-                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1">
-                        <span>🛫 Lepas Landas</span>
+                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1.5">
+                        <i data-lucide="plane-takeoff" class="w-3.5 h-3.5 text-teal-400"></i><span>Lepas Landas</span>
                     </div>
                     <p class="text-[9px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Berangkat menuju transit</p>
                 </button>
 
                 <button type="button" onclick="applyCheckpointPreset('hub_arrive')" class="p-2 rounded bg-white hover:bg-teal-600 hover:text-white text-left border border-teal-200 transition-all shadow-2xs group cursor-pointer">
-                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1">
-                        <span>📦 Tiba di Hub Transit</span>
+                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1.5">
+                        <i data-lucide="package" class="w-3.5 h-3.5 text-teal-400"></i><span>Tiba di Hub Transit</span>
                     </div>
                     <p class="text-[9px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Masuk terminal kargo transit</p>
                 </button>
 
                 <button type="button" onclick="applyCheckpointPreset('customs')" class="p-2 rounded bg-white hover:bg-teal-600 hover:text-white text-left border border-teal-200 transition-all shadow-2xs group cursor-pointer">
-                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1">
-                        <span>🔍 Cukai & Karantina</span>
+                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1.5">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-teal-400"></i><span>Lolos Pemeriksaan</span>
                     </div>
-                    <p class="text-[9px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Pemeriksaan pabean lolos</p>
+                    <p class="text-[9px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Pemeriksaan dokumen &amp; izin aman</p>
                 </button>
 
                 <button type="button" onclick="applyCheckpointPreset('temp_check')" class="p-2 rounded bg-white hover:bg-teal-600 hover:text-white text-left border border-teal-200 transition-all shadow-2xs group cursor-pointer">
-                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1">
-                        <span>❄️ Inspeksi Suhu IoT</span>
+                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1.5">
+                        <i data-lucide="snowflake" class="w-3.5 h-3.5 text-cyan-400"></i><span>Cek Suhu Rutin</span>
                     </div>
-                    <p class="text-[9px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Kalibrasi & log telemetri</p>
+                    <p class="text-[9px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Pengecekan alat pengukur suhu</p>
                 </button>
 
                 <button type="button" onclick="applyCheckpointPreset('delivered')" class="p-2 rounded bg-white hover:bg-emerald-600 hover:text-white text-left border border-emerald-300 transition-all shadow-2xs group cursor-pointer sm:col-span-2">
-                    <div class="font-bold text-[11px] text-emerald-800 group-hover:text-white flex items-center gap-1">
-                        <span>🏥 Tiba di Fasilitas Tujuan (Selesai)</span>
+                    <div class="font-bold text-[11px] text-emerald-800 group-hover:text-white flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i><span>Tiba di Tujuan (Selesai)</span>
                     </div>
-                    <p class="text-[9px] text-slate-500 group-hover:text-emerald-100 line-clamp-1">Serah terima instalasi farmasi penerima</p>
+                    <p class="text-[9px] text-slate-500 group-hover:text-emerald-100 line-clamp-1">Barang diterima oleh fasilitas kesehatan</p>
                 </button>
             </div>
         </div>
@@ -524,9 +525,9 @@
                 <label class="block font-medium text-slate-700 mb-1">Tipe Peristiwa *</label>
                 <select name="event_type" id="checkpoint-event-type" required class="w-full p-2 rounded-lg border border-slate-200 text-slate-800">
                     <option value="IN_TRANSIT">IN_TRANSIT (Dalam Perjalanan / Sedang Mengudara)</option>
-                    <option value="TRANSIT_HUB">TRANSIT_HUB (Tiba di Bandara / Terminal Hub Transit)</option>
-                    <option value="CUSTOMS_INSPECTION">CUSTOMS_INSPECTION (Pemeriksaan Bea Cukai / Rilis Lot)</option>
-                    <option value="DELIVERED">DELIVERED (Tiba di Gudang Dingin Tujuan)</option>
+                    <option value="TRANSIT_HUB">TRANSIT_HUB (Tiba di Bandara / Pelabuhan Transit)</option>
+                    <option value="CUSTOMS_INSPECTION">CUSTOMS_INSPECTION (Pemeriksaan Bea Cukai &amp; Kesehatan)</option>
+                    <option value="DELIVERED">DELIVERED (Tiba di Gudang Pendingin Tujuan)</option>
                 </select>
             </div>
 
@@ -576,7 +577,7 @@
 
             <div>
                 <label class="block font-medium text-slate-700 mb-1">Detail Observasi &amp; Catatan</label>
-                <textarea name="description" rows="2" required placeholder="Level dry-ice normal, datalogger diperiksa..." class="w-full p-2 rounded-lg border border-slate-200 text-slate-800"></textarea>
+                <textarea name="description" rows="2" required placeholder="Es kering masih aman, suhu kotak diperiksa normal..." class="w-full p-2 rounded-lg border border-slate-200 text-slate-800"></textarea>
             </div>
 
             <div class="pt-3 flex justify-end gap-2">
@@ -595,7 +596,7 @@
                 <h3 class="text-sm font-bold text-rose-700 flex items-center gap-1.5">
                     <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i> Laporkan Insiden &amp; Kendala Pengiriman
                 </h3>
-                <p class="text-[11px] text-slate-500">Pilih rekomendasi standar farmasi atau ketik detail kejadian</p>
+                <p class="text-[11px] text-slate-500">Pilih contoh kendala yang sering terjadi atau ketik detail kejadian</p>
             </div>
             <button onclick="document.getElementById('modal-exception').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
                 <i data-lucide="x" class="w-4 h-4"></i>
@@ -611,7 +612,7 @@
                     <option value="WEATHER_DELAY">Keterlambatan Cuaca (WEATHER_DELAY)</option>
                     <option value="CUSTOMS_HOLD">Tertahan Bea Cukai (CUSTOMS_HOLD)</option>
                     <option value="PORT_CONGESTION">Kepadatan Hub / Bandara (PORT_CONGESTION)</option>
-                    <option value="DOCUMENTATION_ISSUE">Kendala Dokumen Karantina (DOCUMENTATION_ISSUE)</option>
+                    <option value="DOCUMENTATION_ISSUE">Kendala Dokumen Izin / Bea Cukai (DOCUMENTATION_ISSUE)</option>
                     <option value="DAMAGED">Kerusakan Fisik Kemasan (DAMAGED)</option>
                     <option value="MISROUTED">Salah Jalur Transit (MISROUTED)</option>
                 </select>
@@ -636,9 +637,9 @@
             <div class="p-3 rounded-lg bg-rose-50/60 border border-rose-200/70 space-y-2">
                 <div class="flex items-center justify-between">
                     <label class="block text-[11px] font-bold text-rose-900">
-                        Pilih Opsi Penyebab Standar (Rekomendasi Layak):
+                        Pilih Contoh Penyebab Kendala:
                     </label>
-                    <span class="text-[10px] text-rose-700 font-mono font-medium">Standar SOP WHO / GDP</span>
+                    <span class="text-[10px] text-rose-700 font-mono font-medium">Panduan Standar</span>
                 </div>
                 <select id="quick-cause-select" onchange="applyCauseOption(this.value)" class="w-full p-2 rounded-lg border border-rose-200 bg-white text-slate-800 text-xs focus:outline-none focus:border-rose-500">
                     <!-- Populated dynamically via JS -->
@@ -726,10 +727,10 @@
         };
 
         L.control.layers({
-            "🛰️ Satelit Rapi (Hybrid)": satelliteHybrid,
-            "🌍 Satelit Murni": esriSatellite,
-            "🗺️ Peta Jalan (OSM)": osmStreet,
-            "📍 Esri Street": esriStreet
+            "Satelit Rapi (Hybrid)": satelliteHybrid,
+            "Satelit Murni": esriSatellite,
+            "Peta Jalan (OSM)": osmStreet,
+            "Esri Street": esriStreet
         }, null, { position: 'topright' }).addTo(map);
 
         // Force invalidation to avoid blank white canvas
@@ -739,11 +740,17 @@
 
         const s = shipmentData;
         const mode = s.transport_type;
-        const modeIcon = mode === 'air' ? '✈️' : (mode === 'sea' ? '🚢' : '🚚');
-        const originEmoji = mode === 'sea' ? '⚓' : (mode === 'land' ? '🏭' : '🛫');
-        const destEmoji = mode === 'sea' ? '⚓' : (mode === 'land' ? '🏥' : '🛬');
-        const originTitle = mode === 'sea' ? '⚓ Pelabuhan Muat Asal' : (mode === 'land' ? '🏭 Gudang / Titik Asal' : '🛫 Bandara / Titik Asal');
-        const destTitle = mode === 'sea' ? '⚓ Pelabuhan Bongkar Tujuan' : (mode === 'land' ? '🏥 Fasilitas / Titik Tujuan' : '🛬 Bandara / Titik Tujuan');
+        const svgPlane = '<svg class="w-4 h-4 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>';
+        const svgShip = '<svg class="w-4 h-4 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>';
+        const svgTruck = '<svg class="w-4 h-4 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>';
+        const svgAnchor = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>';
+        const svgPin = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+        const svgAlert = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+        const modeIcon = mode === 'air' ? svgPlane : (mode === 'sea' ? svgShip : svgTruck);
+        const originEmoji = mode === 'sea' ? svgAnchor : (mode === 'land' ? svgTruck : svgPlane);
+        const destEmoji = mode === 'sea' ? svgAnchor : svgPin;
+        const originTitle = mode === 'sea' ? 'Pelabuhan Muat Asal' : (mode === 'land' ? 'Gudang / Titik Asal' : 'Bandara / Titik Asal');
+        const destTitle = mode === 'sea' ? 'Pelabuhan Bongkar Tujuan' : (mode === 'land' ? 'Fasilitas / Titik Tujuan' : 'Bandara / Titik Tujuan');
         const routeColor = s.is_delayed ? '#f59e0b' : (mode === 'sea' ? '#0d9488' : (mode === 'land' ? '#d97706' : '#0284c7'));
 
         // Helper popup generator
@@ -757,7 +764,7 @@
                             <span class="text-[10px] text-teal-800 font-semibold block">Suhu Kontainer:</span>
                             <span class="font-mono font-bold text-sm text-teal-950">${temp}&deg;C</span>
                             <span class="text-[10px] font-semibold ml-1 ${isSafe ? 'text-emerald-700' : 'text-rose-600'}">
-                                ${isSafe ? '✓ Batas Aman' : '⚠️ OUT OF RANGE'}
+                                ${isSafe ? 'Batas Aman' : 'DI LUAR BATAS AMAN'}
                             </span>
                         </div>
                         <div class="text-right text-[10px] text-slate-500">
@@ -788,12 +795,12 @@
                     </div>
 
                     <div class="space-y-0.5">
-                        <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Muatan Vaksin / Farmasi</span>
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Muatan Barang Medis</span>
                         <div class="font-bold text-slate-900 text-xs">${s.product_name}</div>
                         <div class="flex items-center gap-2 text-[11px] text-slate-600">
-                            <span>Batch: <b class="font-mono text-teal-900">${s.batch_number}</b></span>
+                            <span>Kode Produksi: <b class="font-mono text-teal-900">${s.batch_number}</b></span>
                             <span>&bull;</span>
-                            <span><b class="text-slate-800">${Number(s.quantity_vials).toLocaleString()} vials</b></span>
+                            <span><b class="text-slate-800">${Number(s.quantity_vials).toLocaleString()} botol/kemasan</b></span>
                         </div>
                     </div>
 
@@ -854,14 +861,14 @@
                 const isAlert = ev.event_type === 'EXCEPTION_OCCURRED' || (ev.container_temperature !== null && (ev.container_temperature < s.target_temp_min || ev.container_temperature > s.target_temp_max));
                 const cpIcon = L.divIcon({
                     className: 'custom-map-icon',
-                    html: `<div class="w-6 h-6 rounded-full ${isAlert ? 'bg-rose-600' : 'bg-teal-600'} text-white flex items-center justify-center text-xs shadow-md border-2 border-white font-bold">${isAlert ? '⚠️' : '●'}</div>`,
+                    html: `<div class="w-6 h-6 rounded-full ${isAlert ? 'bg-rose-600' : 'bg-teal-600'} text-white flex items-center justify-center text-xs shadow-md border-2 border-white font-bold">${isAlert ? svgAlert : '<span class="w-2 h-2 rounded-full bg-white"></span>'}</div>`,
                     iconSize: [24, 24],
                     iconAnchor: [12, 12]
                 });
 
                 const cpPopup = createPointPopup(
                     'CHECKPOINT',
-                    `🔄 ${ev.status_snapshot || 'Transit Checkpoint'}`,
+                    `${ev.status_snapshot || 'Titik Transit'}`,
                     ev.location_name,
                     ev.city,
                     ev.container_temperature,
@@ -1041,32 +1048,32 @@
         const checkpointPresets = {
             takeoff: {
                 event_type: 'IN_TRANSIT',
-                headline: 'Kargo diberangkatkan dari fasilitas keberangkatan',
-                description: 'Unit pendingin aktif kontainer beroperasi normal. Segel tamper-evident utuh dan datalogger aktif merekam posisi koordinat.',
+                headline: 'Barang medis diberangkatkan dari lokasi asal',
+                description: 'Mesin pendingin kotak pengiriman bekerja normal. Segel pengaman masih utuh dan alat pencatat suhu aktif merekam lokasi.',
                 temp: {{ $idealMidTemp }}
             },
             hub_arrive: {
                 event_type: 'TRANSIT_HUB',
-                headline: 'Tiba di Terminal Kargo Hub Transit',
-                description: 'Kargo tiba di terminal transit internasional. Pemeriksaan visual oleh petugas kargo mengonfirmasi indikator pendingin dalam batas aman prima.',
+                headline: 'Tiba di Terminal Transit',
+                description: 'Barang tiba di tempat transit internasional. Petugas telah memeriksa kotak pendingin dan suhu dipastikan tetap aman.',
                 temp: {{ $idealMidTemp }}
             },
             customs: {
                 event_type: 'CUSTOMS_INSPECTION',
-                headline: 'Pemeriksaan kepabeanan & rilis karantina farmasi selesai',
-                description: 'Pemeriksaan dokumen pabean, CoA batch, dan inspeksi suhu non-invasif oleh petugas karantina kesehatan & bea cukai telah selesai tanpa kendala.',
+                headline: 'Pemeriksaan bea cukai & izin kesehatan selesai',
+                description: 'Pemeriksaan dokumen izin barang medis, surat keaslian produk, dan pengecekan suhu oleh petugas bea cukai telah selesai tanpa kendala.',
                 temp: {{ $idealMidTemp }}
             },
             temp_check: {
                 event_type: 'TRANSIT_HUB',
-                headline: 'Inspeksi berkala cold-chain & kalibrasi sensor IoT',
-                description: 'Pengecekan datalogger digital menunjukkan stabilitas suhu terjaga sempurna. Baterai logger 98%, tidak ada anomali atau deviasi termal.',
+                headline: 'Pengecekan rutin suhu kotak pendingin',
+                description: 'Pengecekan alat pencatat suhu menunjukkan suhu tetap stabil dan aman. Baterai alat penuh, tidak ada lonjakan suhu.',
                 temp: {{ $idealMidTemp }}
             },
             delivered: {
                 event_type: 'DELIVERED',
-                headline: 'Tiba di fasilitas gudang instalasi farmasi tujuan',
-                description: 'Kargo berhasil diserahterimakan kepada penanggung jawab instalasi farmasi penerima dalam kondisi dingin optimal dan segel keamanan utuh.',
+                headline: 'Tiba di gudang fasilitas kesehatan tujuan',
+                description: 'Barang medis berhasil diserahterimakan kepada petugas penerima di fasilitas kesehatan dalam kondisi suhu aman dan segel masih utuh.',
                 temp: {{ $idealMidTemp }}
             }
         };
@@ -1116,43 +1123,43 @@
             });
         }
 
-        // Standar Opsi Penyebab Insiden (WHO PQS & IATA CEIV Pharma)
+        // Standar Opsi Penyebab Insiden
         const standardCauses = {
             'TEMPERATURE_BREACH': [
-                'Kompresor pendingin aktif kontainer Envirotainer mengalami malfungsi baterai/daya.',
-                'Kargo terpapar panas ekstrem (>30°C) di apron bandara saat proses transfer bagasi.',
-                'Cadangan es kering (dry-ice) pada kemasan sekunder habis sebelum mencapai hub transit.',
-                'Pintu ruang pendingin transit (cold room) terbuka terlalu lama saat proses verifikasi muatan.',
-                'Sensor telemetri data logger mendeteksi fluktuasi suhu melebihi ambang batas toleransi aman.'
+                'Mesin pendingin pada kotak pengiriman mengalami gangguan daya atau baterai.',
+                'Barang terkena udara panas ekstrem (>30°C) saat pemindahan di area bandara.',
+                'Stok es kering (dry-ice) pada kotak pendingin menipis sebelum sampai tempat transit.',
+                'Pintu ruang pendingin transit terbuka terlalu lama saat proses pengecekan barang.',
+                'Alat pengukur suhu mendeteksi suhu kotak sempat keluar dari batas aman.'
             ],
             'WEATHER_DELAY': [
-                'Penerbangan kargo ditunda akibat badai siklon tropis dan pembekuan landasan pacu bandara.',
-                'Penutupan sementara ruang udara dan pembatasan slot pendaratan darurat akibat cuaca buruk.',
-                'Suhu ekstrem luar ruang di bandara transit melebihi batas aman operasional ground handling.'
+                'Penerbangan kargo ditunda akibat badai atau landasan pacu bandara membeku.',
+                'Penutupan sementara jalur penerbangan akibat cuaca buruk di wilayah transit.',
+                'Suhu luar ruangan di bandara transit terlalu panas sehingga proses bongkar muat ditunda.'
             ],
             'CUSTOMS_HOLD': [
-                'Pemeriksaan karantina obat biologi tambahan oleh otoritas bea cukai setempat.',
-                'Menunggu verifikasi faktur komersial dan Certificate of Analysis (CoA) resmi dari Bio Farma.',
-                'Penyelarasan kode HS (Harmonized System Code) dan dokumen pembebasan bea masuk vaksin WHO.',
-                'Perbedaan stempel sertifikasi legalisir impor antar kementerian kesehatan negara tujuan.'
+                'Pemeriksaan tambahan barang medis oleh petugas bea cukai setempat.',
+                'Menunggu pengecekan dokumen faktur dan surat keaslian resmi obat/vaksin.',
+                'Penyesuaian kode barang dan surat pembebasan bea masuk bantuan kesehatan.',
+                'Perbedaan stempel izin impor dengan pihak kementerian kesehatan negara tujuan.'
             ],
             'PORT_CONGESTION': [
-                'Antrean panjang antarmoda kargo udara internasional di terminal kargo bandara transit.',
-                'Kapasitas ruang pendingin (cold storage) di terminal bandara transit sedang terisi penuh (overcapacity).',
-                'Keterbatasan personel ground-handling bersertifikat IATA CEIV Pharma pada pergantian shift.'
+                'Antrean panjang bongkar muat kargo udara di terminal bandara transit.',
+                'Kapasitas ruang penyimpanan dingin di bandara transit sedang penuh.',
+                'Keterbatasan petugas khusus penanganan barang medis pada pergantian jam kerja.'
             ],
             'DOCUMENTATION_ISSUE': [
-                'Dokumen Air Waybill (AWB) memerlukan penerbitan ulang akibat revisi data nama consignee.',
-                'Surat Izin Edar Khusus (Emergency Use Listing / EUL) belum terverifikasi di portal logistik.',
-                'Sertifikat kalibrasi sensor suhu aktif (data logger) belum terlampir pada amplop dokumen fisik.'
+                'Surat pengiriman (AWB) perlu diperbaiki karena ada perubahan data penerima.',
+                'Surat izin edar khusus belum terverifikasi di sistem pelabuhan/bandara.',
+                'Surat bukti kelayakan alat pengukur suhu belum terlampir di amplop dokumen.'
             ],
             'DAMAGED': [
-                'Palet kemasan sekunder mengalami benturan ringan saat penanganan forklift, vial vaksin tetap aman.',
-                'Pita segel tamper-evident pada kontainer luar terkelupas selama pemindahan kontainer kargo.'
+                'Kardus/palet bagian luar penyok ringan saat diangkat forklift, namun botol vaksin di dalam tetap aman.',
+                'Segel pengaman pada kotak luar terkelupas saat pemindahan barang.'
             ],
             'MISROUTED': [
-                'Kargo tidak sengaja dipindahkan ke terminal kargo domestik oleh petugas ground-handling.',
-                'Salah penempatan jadwal penerbangan lanjutan oleh staf maskapai di hub transit penghubung.'
+                'Barang sempat salah dipindahkan ke gudang kargo lokal oleh petugas lapangan.',
+                'Kesalahan penempatan jadwal pesawat lanjutan oleh petugas maskapai di tempat transit.'
             ]
         };
 
@@ -1178,7 +1185,7 @@
                     const chip = document.createElement('button');
                     chip.type = 'button';
                     chip.className = 'px-2 py-1 rounded bg-white hover:bg-rose-100 hover:text-rose-800 text-[10px] text-slate-700 border border-rose-200 transition-colors text-left truncate max-w-full font-medium';
-                    chip.textContent = '⚡ ' + (opt.length > 40 ? opt.substring(0, 37) + '...' : opt);
+                    chip.textContent = (opt.length > 42 ? opt.substring(0, 39) + '...' : opt);
                     chip.title = opt;
                     chip.onclick = function () {
                         causeSelect.value = opt;
@@ -1190,7 +1197,7 @@
 
             const manualOption = document.createElement('option');
             manualOption.value = 'MANUAL';
-            manualOption.textContent = '✏️ Lainnya (Ketik Manual Sendiri)...';
+            manualOption.textContent = 'Lainnya (Ketik Manual Sendiri)...';
             causeSelect.appendChild(manualOption);
         };
 

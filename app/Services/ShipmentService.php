@@ -111,7 +111,7 @@ class ShipmentService
                 'shipment_id' => $shipment->id,
                 'location_id' => $locationId,
                 'event_type' => $newStatus,
-                'status_snapshot' => "Peralihan konsinyasi ke {$newStatus}",
+                'status_snapshot' => "Peralihan pengiriman ke {$newStatus}",
                 'event_time' => $now,
                 'recorded_lat' => $lat,
                 'recorded_lng' => $lng,
@@ -145,7 +145,7 @@ class ShipmentService
                 'user_id' => $shipment->customer_id,
                 'shipment_id' => $shipment->id,
                 'title' => "Pengiriman {$shipment->shipment_number}: {$newStatus}",
-                'message' => "Konsinyasi vaksin rantai dingin Anda telah beralih status ke '{$newStatus}'. Titik pemeriksaan telemetri otomatis dicatat.",
+                'message' => "Pengiriman barang medis Anda telah beralih status ke '{$newStatus}'. Titik pemeriksaan suhu dan lokasi otomatis dicatat.",
                 'type' => $newStatus === 'DELIVERED' ? 'info' : 'warning',
                 'is_read' => false,
             ]);

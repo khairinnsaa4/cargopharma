@@ -12,7 +12,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Telemetri
                 </span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">Visibilitas cuaca negara transit vaksin, valas devisa, pelabuhan reefer, dan penerbangan internasional.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Pantau cuaca negara transit barang medis, kurs mata uang, pelabuhan berpendingin, dan penerbangan internasional.</p>
         </div>
 
         <!-- Quick Section Jump Bar -->
@@ -64,27 +64,27 @@
                 <div class="inline-flex items-center rounded-lg bg-slate-200/70 p-0.5 text-xs font-semibold">
                     <button type="button" onclick="filterWeatherContinent('ALL')" id="wx-btn-ALL"
                         class="wx-tab-btn px-2.5 py-1 rounded-md bg-teal-600 text-white shadow-xs transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🌐 Semua</span>
+                        <i data-lucide="globe" class="w-3.5 h-3.5"></i><span>Semua</span>
                     </button>
                     <button type="button" onclick="filterWeatherContinent('Asia')" id="wx-btn-Asia"
                         class="wx-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🌏 Asia</span>
+                        <i data-lucide="compass" class="w-3.5 h-3.5"></i><span>Asia</span>
                     </button>
                     <button type="button" onclick="filterWeatherContinent('Middle East')" id="wx-btn-Middle-East"
                         class="wx-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🏜️ Timur Tengah</span>
+                        <i data-lucide="sun" class="w-3.5 h-3.5"></i><span>Timur Tengah</span>
                     </button>
                     <button type="button" onclick="filterWeatherContinent('Europe')" id="wx-btn-Europe"
                         class="wx-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🌍 Eropa</span>
+                        <i data-lucide="map" class="w-3.5 h-3.5"></i><span>Eropa</span>
                     </button>
                     <button type="button" onclick="filterWeatherContinent('Africa')" id="wx-btn-Africa"
                         class="wx-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🌍 Afrika</span>
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>Afrika</span>
                     </button>
                     <button type="button" onclick="filterWeatherContinent('Americas')" id="wx-btn-Americas"
                         class="wx-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🌎 Amerika</span>
+                        <i data-lucide="navigation" class="w-3.5 h-3.5"></i><span>Amerika</span>
                     </button>
                 </div>
             </div>
@@ -97,7 +97,7 @@
                         $groupedHubs = collect($globalWeatherHubs)->groupBy('country');
                     @endphp
                     @foreach($groupedHubs as $countryName => $cityList)
-                        <optgroup label="{{ $cityList->first()['flag'] }} {{ $countryName }} ({{ count($cityList) }} Daerah)" data-continent="{{ $cityList->first()['continent'] }}">
+                        <optgroup label="{{ strtoupper($cityList->first()['country_code'] ?? '') }} - {{ $countryName }} ({{ count($cityList) }} Daerah)" data-continent="{{ $cityList->first()['continent'] }}">
                             @foreach($cityList as $wh)
                                 @php
                                     $origIdx = 0;
@@ -109,7 +109,7 @@
                                     }
                                 @endphp
                                 <option value="{{ $origIdx }}" data-continent="{{ $wh['continent'] }}">
-                                    {{ $wh['city'] }} ({{ $wh['emoji'] ?? '⛅' }} {{ round($wh['temp'], 1) }}°C)
+                                    {{ $wh['city'] }} ({{ round($wh['temp'], 1) }}°C - {{ $wh['condition'] }})
                                 </option>
                             @endforeach
                         </optgroup>
@@ -166,7 +166,7 @@
                 <!-- Header with Close Button -->
                 <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                     <div class="flex items-center gap-2.5">
-                        <span id="panel-flag" class="text-3xl">🇦🇪</span>
+                        <span id="panel-flag" class="fi fi-ae fis shrink-0 rounded-xs" style="font-size: 24px;"></span>
                         <div>
                             <h4 id="panel-country" class="text-sm font-bold text-slate-900 leading-snug">Uni Emirat Arab</h4>
                             <span id="panel-city" class="text-[11px] text-slate-500 block leading-tight font-medium">Dubai Hub</span>
@@ -184,7 +184,9 @@
                 <div class="p-3.5 rounded-xl bg-gradient-to-br from-slate-50 to-teal-50/40 border border-slate-200 shadow-2xs space-y-2">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <span id="panel-weather-emoji" class="text-3xl">☀️</span>
+                            <span id="panel-weather-icon" class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-300 shrink-0">
+                                <i data-lucide="sun" class="w-5 h-5"></i>
+                            </span>
                             <div>
                                 <span class="text-2xl font-black text-slate-900 font-mono block tracking-tight" id="panel-temp">30.7°C</span>
                                 <span class="text-xs font-bold text-teal-800" id="panel-condition">Cerah</span>
@@ -206,16 +208,16 @@
                 <div class="p-3 rounded-xl border bg-white space-y-1.5 text-xs shadow-2xs" id="panel-risk-box">
                     <div class="flex items-center gap-1.5 font-bold text-[11px] text-slate-900">
                         <i data-lucide="shield-check" class="w-4 h-4 text-teal-600 shrink-0"></i>
-                        <span id="panel-risk-title">Standar Termal Cold-Chain</span>
+                        <span id="panel-risk-title">Standar Keamanan Suhu</span>
                     </div>
                     <p class="text-[11px] text-slate-700 leading-relaxed font-sans" id="panel-risk-desc">
-                        Suhu ambien dalam batas wajar penanganan standar farmasi.
+                        Suhu luar dalam batas aman untuk penanganan barang medis.
                     </p>
                 </div>
 
                 <div class="flex items-center justify-between text-[10px] text-slate-400 font-mono pt-1">
                     <span>Live Open-Meteo API</span>
-                    <button type="button" onclick="closeWeatherPanel()" class="text-teal-700 font-semibold hover:underline cursor-pointer">Tutup [✕]</button>
+                    <button type="button" onclick="closeWeatherPanel()" class="text-teal-700 font-semibold hover:underline cursor-pointer">Tutup</button>
                 </div>
             </div>
         </div>
@@ -262,32 +264,32 @@
                         </button>
 
                         <!-- Dropdown Menu -->
-                        <div id="currency-from-menu" class="hidden absolute left-0 top-full mt-1 w-72 sm:w-80 max-h-64 bg-white rounded-xl shadow-xl border border-slate-200 z-50 flex flex-col overflow-hidden animate-in fade-in duration-150">
+                        <div id="currency-from-menu" class="hidden absolute left-0 top-full mt-1 w-72 sm:w-80 max-h-64 rounded-xl shadow-2xl border border-teal-500/40 z-50 flex flex-col overflow-hidden animate-in fade-in duration-150" style="background: #051c1a;">
                             <!-- Search box -->
-                            <div class="p-2 border-b border-slate-100 bg-slate-50/80 sticky top-0 z-10">
+                            <div class="p-2 border-b border-teal-500/25 sticky top-0 z-10" style="background: #041513;">
                                 <div class="relative">
-                                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <i data-lucide="search" class="w-3.5 h-3.5 text-teal-300 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                                     <input type="text" id="currency-from-search" placeholder="Cari negara / valas..."
                                         oninput="filterCurrencyList(this, 'from')"
-                                        class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-teal-500">
+                                        class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-teal-500/30 text-xs text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-teal-400">
                                 </div>
                             </div>
                             <!-- Options List -->
-                            <div class="overflow-y-auto divide-y divide-slate-100 py-1" id="currency-from-list" style="max-height: 200px;">
+                            <div class="overflow-y-auto divide-y divide-teal-500/15 py-1" id="currency-from-list" style="max-height: 200px;">
                                 <button type="button" onclick="selectCurrencyCustom('from', 'IDR', 'id', 'IDR - Indonesia (Rupiah)', 'Rp', 1)"
-                                    class="currency-item w-full px-3 py-2 text-left hover:bg-teal-50/80 flex items-center gap-2.5 text-xs text-slate-800 transition-colors"
+                                    class="currency-item w-full px-3 py-2 text-left hover:bg-teal-50/80 flex items-center gap-2.5 text-xs text-slate-100 transition-colors"
                                     data-search="idr indonesia rupiah">
                                     <span class="fi fi-id fis shrink-0 rounded-xs" style="width: 18px; height: 13px;"></span>
-                                    <span class="font-bold font-mono text-slate-900">IDR</span>
-                                    <span class="text-slate-500 truncate text-[11px]">- Indonesia (Rupiah)</span>
+                                    <span class="font-bold font-mono text-white">IDR</span>
+                                    <span class="text-slate-300 truncate text-[11px]">- Indonesia (Rupiah)</span>
                                 </button>
                                 @foreach($currencyData['all_currencies'] as $c)
                                     <button type="button" onclick="selectCurrencyCustom('from', '{{ $c['code'] }}', '{{ $c['country_code'] }}', '{{ $c['code'] }} - {{ $c['country'] }} ({{ $c['name'] }})', '{{ $c['symbol'] }}', {{ $c['rate'] }})"
-                                        class="currency-item w-full px-3 py-2 text-left hover:bg-teal-50/80 flex items-center gap-2.5 text-xs text-slate-800 transition-colors"
+                                        class="currency-item w-full px-3 py-2 text-left hover:bg-teal-50/80 flex items-center gap-2.5 text-xs text-slate-100 transition-colors"
                                         data-search="{{ strtolower($c['code'].' '.$c['country'].' '.$c['name']) }}">
                                         <span class="fi fi-{{ $c['country_code'] }} fis shrink-0 rounded-xs" style="width: 18px; height: 13px;"></span>
-                                        <span class="font-bold font-mono text-slate-900">{{ $c['code'] }}</span>
-                                        <span class="text-slate-500 truncate text-[11px]">- {{ $c['country'] }} ({{ $c['name'] }})</span>
+                                        <span class="font-bold font-mono text-white">{{ $c['code'] }}</span>
+                                        <span class="text-slate-300 truncate text-[11px]">- {{ $c['country'] }} ({{ $c['name'] }})</span>
                                     </button>
                                 @endforeach
                             </div>
@@ -309,8 +311,8 @@
             </div>
 
             <!-- To Currency & Result -->
-            <div class="lg:col-span-5 p-3.5 rounded-xl bg-teal-50/60 border border-teal-200 space-y-2">
-                <span class="text-xs font-semibold text-teal-900 block">Ke</span>
+            <div class="lg:col-span-5 p-3.5 rounded-xl bg-slate-50 border border-teal-500/35 space-y-2">
+                <span class="text-xs font-semibold text-teal-300 block">Ke</span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
                     <!-- Custom Currency Dropdown (To) -->
                     <div class="relative" id="currency-to-container">
@@ -335,41 +337,41 @@
                         </button>
 
                         <!-- Dropdown Menu -->
-                        <div id="currency-to-menu" class="hidden absolute left-0 top-full mt-1 w-72 sm:w-80 max-h-64 bg-white rounded-xl shadow-xl border border-slate-200 z-50 flex flex-col overflow-hidden animate-in fade-in duration-150">
+                        <div id="currency-to-menu" class="hidden absolute left-0 top-full mt-1 w-72 sm:w-80 max-h-64 rounded-xl shadow-2xl border border-teal-500/40 z-50 flex flex-col overflow-hidden animate-in fade-in duration-150" style="background: #051c1a;">
                             <!-- Search box -->
-                            <div class="p-2 border-b border-slate-100 bg-slate-50/80 sticky top-0 z-10">
+                            <div class="p-2 border-b border-teal-500/25 sticky top-0 z-10" style="background: #041513;">
                                 <div class="relative">
-                                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <i data-lucide="search" class="w-3.5 h-3.5 text-teal-300 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                                     <input type="text" id="currency-to-search" placeholder="Cari negara / valas..."
                                         oninput="filterCurrencyList(this, 'to')"
-                                        class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-teal-500">
+                                        class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-teal-500/30 text-xs text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-teal-400">
                                 </div>
                             </div>
                             <!-- Options List -->
-                            <div class="overflow-y-auto divide-y divide-slate-100 py-1" id="currency-to-list" style="max-height: 200px;">
+                            <div class="overflow-y-auto divide-y divide-teal-500/15 py-1" id="currency-to-list" style="max-height: 200px;">
                                 @foreach($currencyData['all_currencies'] as $c)
                                     <button type="button" onclick="selectCurrencyCustom('to', '{{ $c['code'] }}', '{{ $c['country_code'] }}', '{{ $c['code'] }} - {{ $c['country'] }} ({{ $c['name'] }})', '{{ $c['symbol'] }}', {{ $c['rate'] }})"
-                                        class="currency-item w-full px-3 py-2 text-left hover:bg-teal-50/80 flex items-center gap-2.5 text-xs text-slate-800 transition-colors"
+                                        class="currency-item w-full px-3 py-2 text-left hover:bg-teal-50/80 flex items-center gap-2.5 text-xs text-slate-100 transition-colors"
                                         data-search="{{ strtolower($c['code'].' '.$c['country'].' '.$c['name']) }}">
                                         <span class="fi fi-{{ $c['country_code'] }} fis shrink-0 rounded-xs" style="width: 18px; height: 13px;"></span>
-                                        <span class="font-bold font-mono text-slate-900">{{ $c['code'] }}</span>
-                                        <span class="text-slate-500 truncate text-[11px]">- {{ $c['country'] }} ({{ $c['name'] }})</span>
+                                        <span class="font-bold font-mono text-white">{{ $c['code'] }}</span>
+                                        <span class="text-slate-300 truncate text-[11px]">- {{ $c['country'] }} ({{ $c['name'] }})</span>
                                     </button>
                                 @endforeach
                                 <button type="button" onclick="selectCurrencyCustom('to', 'IDR', 'id', 'IDR - Indonesia (Rupiah)', 'Rp', 1)"
-                                    class="currency-item w-full px-3 py-2 text-left hover:bg-teal-50/80 flex items-center gap-2.5 text-xs text-slate-800 transition-colors"
+                                    class="currency-item w-full px-3 py-2 text-left hover:bg-teal-50/80 flex items-center gap-2.5 text-xs text-slate-100 transition-colors"
                                     data-search="idr indonesia rupiah">
                                     <span class="fi fi-id fis shrink-0 rounded-xs" style="width: 18px; height: 13px;"></span>
-                                    <span class="font-bold font-mono text-slate-900">IDR</span>
-                                    <span class="text-slate-500 truncate text-[11px]">- Indonesia (Rupiah)</span>
+                                    <span class="font-bold font-mono text-white">IDR</span>
+                                    <span class="text-slate-300 truncate text-[11px]">- Indonesia (Rupiah)</span>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="p-2 rounded-lg bg-white border border-teal-200 flex items-center justify-between gap-2 overflow-hidden shadow-2xs">
+                    <div class="p-2 rounded-lg border border-teal-500/35 flex items-center justify-between gap-2 overflow-hidden shadow-2xs" style="background: rgba(4, 18, 17, 0.90);">
                         <span id="converted-flag" class="fi fi-ng fis shrink-0 leading-none pl-1" style="font-size: 24px; border-radius: 3px;"></span>
-                        <div id="converted-result" class="text-sm font-black font-mono text-teal-950 truncate text-right">
+                        <div id="converted-result" class="text-sm font-black font-mono text-emerald-300 truncate text-right">
                             ₦ 743.700 NGN
                         </div>
                     </div>
@@ -443,11 +445,11 @@
             <div class="flex items-center gap-2">
                 <button type="button" onclick="switchTelemetryTab('aviation')" id="tab-btn-aviation" 
                     class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white shadow-2xs border border-teal-700 transition-all flex items-center gap-1.5 cursor-pointer">
-                    <span>✈️ Penerbangan ({{ count($liveFlights) }})</span>
+                    <i data-lucide="plane" class="w-3.5 h-3.5"></i><span>Penerbangan ({{ count($liveFlights) }})</span>
                 </button>
                 <button type="button" onclick="switchTelemetryTab('seaports')" id="tab-btn-seaports" 
                     class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer">
-                    <span>⚓ Pelabuhan ({{ count($majorSeaports) }})</span>
+                    <i data-lucide="anchor" class="w-3.5 h-3.5"></i><span>Pelabuhan ({{ count($majorSeaports) }})</span>
                 </button>
             </div>
         </div>
@@ -459,7 +461,7 @@
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 hover:border-teal-400 hover:shadow-xs transition-all">
                     <div class="flex items-center justify-between pb-1.5 border-b border-slate-200/80">
                         <div class="flex items-center gap-1.5">
-                            <span class="text-sm">✈️</span>
+                            <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-400"></i>
                             <span class="font-mono font-bold text-xs text-slate-900">{{ $flight['flight_number'] }}</span>
                         </div>
                         <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300">
@@ -513,13 +515,16 @@
                         @foreach($majorSeaports as $port)
                         <tr class="hover:bg-slate-50/80 transition-colors">
                             <td class="py-2.5 px-3 font-mono font-bold text-teal-800">
-                                ⚓ {{ $port['locode'] }}
+                                <span class="inline-flex items-center gap-1.5"><i data-lucide="anchor" class="w-3.5 h-3.5 text-teal-400"></i>{{ $port['locode'] }}</span>
                             </td>
                             <td class="py-2.5 px-3 font-semibold text-slate-900">
                                 {{ $port['name'] }}
                             </td>
                             <td class="py-2.5 px-3">
-                                <span>{{ $port['flag'] }} {{ $port['country'] }}</span>
+                                <span class="inline-flex items-center gap-1.5">
+                                    <span class="fi fi-{{ strtolower($port['country_code'] ?? 'un') }} fis rounded-xs" style="width: 16px; height: 12px;"></span>
+                                    <span>{{ $port['country'] }}</span>
+                                </span>
                             </td>
                             <td class="py-2.5 px-3 text-center font-mono font-bold text-emerald-800">
                                 {{ number_format($port['reefer_plugs']) }} plugs
@@ -558,29 +563,29 @@
             <div>
                 <label class="text-xs font-semibold text-slate-700 block mb-1">Asal</label>
                 <select id="route-calc-origin" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:outline-none focus:border-teal-600">
-                    <option value="-6.9006,107.5761" selected>🇮🇩 Bio Farma Bandung</option>
-                    <option value="-6.1256,106.6558">🇮🇩 Bandara Soetta Jakarta</option>
-                    <option value="-6.1017,106.8833">🇮🇩 Pelabuhan Tanjung Priok</option>
-                    <option value="25.2532,55.3657">🇦🇪 Bandara Dubai DXB</option>
+                    <option value="-6.9006,107.5761" selected>[ID] Bio Farma Bandung</option>
+                    <option value="-6.1256,106.6558">[ID] Bandara Soetta Jakarta</option>
+                    <option value="-6.1017,106.8833">[ID] Pelabuhan Tanjung Priok</option>
+                    <option value="25.2532,55.3657">[AE] Bandara Dubai DXB</option>
                 </select>
             </div>
 
             <div>
                 <label class="text-xs font-semibold text-slate-700 block mb-1">Tujuan</label>
                 <select id="route-calc-dest" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:outline-none focus:border-teal-600">
-                    <option value="-6.1783,106.6319">🇮🇩 RSUD Tangerang</option>
-                    <option value="25.2532,55.3657" selected>🇦🇪 Bandara Dubai DXB</option>
-                    <option value="9.0068,7.2632">🇳🇬 NPHCDA Abuja</option>
-                    <option value="51.9547,4.1378">🇳🇱 Pelabuhan Rotterdam</option>
+                    <option value="-6.1783,106.6319">[ID] RSUD Tangerang</option>
+                    <option value="25.2532,55.3657" selected>[AE] Bandara Dubai DXB</option>
+                    <option value="9.0068,7.2632">[NG] NPHCDA Abuja</option>
+                    <option value="51.9547,4.1378">[NL] Pelabuhan Rotterdam</option>
                 </select>
             </div>
 
             <div>
                 <label class="text-xs font-semibold text-slate-700 block mb-1">Moda</label>
                 <select id="route-calc-mode" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs font-semibold text-slate-900 focus:outline-none focus:border-teal-600">
-                    <option value="air" selected>✈️ Udara</option>
-                    <option value="land">🚚 Darat</option>
-                    <option value="sea">🚢 Laut</option>
+                    <option value="air" selected>Udara (Pesawat)</option>
+                    <option value="land">Darat (Truk)</option>
+                    <option value="sea">Laut (Kapal)</option>
                 </select>
             </div>
 
@@ -627,11 +632,11 @@
             <div class="flex items-center gap-2">
                 <select id="continent-filter" onchange="filterNews(this.value)" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:border-teal-600">
                     <option value="all">Semua Benua (Global)</option>
-                    <option value="Asia">Asia 🇮🇩🇸🇬</option>
-                    <option value="Middle East">Timur Tengah 🇦🇪🇶🇦</option>
-                    <option value="Africa">Afrika 🇳🇬🇰🇪</option>
-                    <option value="Europe">Eropa 🇩🇰🇨🇭</option>
-                    <option value="Americas">Amerika 🇺🇸🇧🇷</option>
+                    <option value="Asia">Asia (Indonesia, Singapura)</option>
+                    <option value="Middle East">Timur Tengah (UAE, Qatar)</option>
+                    <option value="Africa">Afrika (Nigeria, Kenya)</option>
+                    <option value="Europe">Eropa (Denmark, Swiss)</option>
+                    <option value="Americas">Amerika (AS, Brasil)</option>
                 </select>
             </div>
         </div>
@@ -643,8 +648,12 @@
                 <div class="radar-news-card p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 hover:shadow-xs transition-all flex flex-col justify-between space-y-2" data-continent="{{ $continentKey }}">
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-semibold text-slate-700 flex items-center gap-1">
-                                <span>{{ $news['flag'] }}</span>
+                            <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                @if(!empty($news['country_code']) && $news['country_code'] !== 'un')
+                                    <span class="fi fi-{{ $news['country_code'] }} fis rounded-xs shrink-0" style="width: 16px; height: 12px;"></span>
+                                @else
+                                    <i data-lucide="globe" class="w-3.5 h-3.5 text-teal-400 shrink-0"></i>
+                                @endif
                                 <span>{{ $news['country'] }}</span>
                             </span>
                             <span class="px-1.5 py-0.2 rounded text-[9px] font-bold border {{ $news['badge_color'] }}">
@@ -896,49 +905,63 @@
         setTimeout(() => { weatherMap.invalidateSize(); }, 300);
         window.addEventListener('resize', () => { weatherMap.invalidateSize(); });
 
+        function getWeatherSvg(iconName, sizeClass) {
+            const cls = sizeClass || 'w-3.5 h-3.5';
+            const map = {
+                'sun': `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
+                'cloud-snow': `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 15h.01"/><path d="M8 19h.01"/><path d="M12 17h.01"/><path d="M12 21h.01"/><path d="M16 15h.01"/><path d="M16 19h.01"/></svg>`,
+                'cloud-rain': `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>`,
+                'cloud-lightning': `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></svg>`,
+                'cloud': `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`
+            };
+            return map[iconName] || `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>`;
+        }
+
         weatherHubs.forEach((hub, index) => {
             const markerColor = hub.risk_level === 'CRITICAL_HEAT' ? '#ef4444' : 
                                (hub.risk_level === 'ELEVATED_HEAT' ? '#f59e0b' : 
                                (hub.risk_level === 'FREEZE_RISK' ? '#06b6d4' : '#0d9488'));
 
-            const emoji = hub.emoji || '⛅';
+            const countryCode = (hub.country_code || 'un').toLowerCase();
+            const wxIconSvg = getWeatherSvg(hub.icon, 'w-3 h-3 shrink-0');
+            const wxLargeSvg = getWeatherSvg(hub.icon, 'w-5 h-5 text-teal-300 shrink-0');
 
-            // Custom HTML Weather Icon Marker directly visible on map
+            // Custom HTML Weather Marker directly visible on map
             const customIcon = L.divIcon({
                 className: 'custom-weather-marker',
-                html: `<div class="cursor-pointer flex items-center gap-1 px-2 py-0.5 rounded-full text-white font-mono font-bold text-[11px] shadow-md border-2 border-white hover:scale-115 transition-transform" style="background:${markerColor}; box-shadow:0 3px 6px rgba(0,0,0,0.3); white-space:nowrap;">
-                        <span class="text-xs">${emoji}</span>
-                        <span>${hub.flag}</span>
+                html: `<div class="cursor-pointer flex items-center gap-1.5 px-2 py-0.5 rounded-full text-white font-mono font-bold text-[11px] shadow-md border-2 border-white hover:scale-115 transition-transform" style="background:${markerColor}; box-shadow:0 3px 6px rgba(0,0,0,0.3); white-space:nowrap;">
+                        ${wxIconSvg}
+                        <span class="fi fi-${countryCode} fis rounded-xs shrink-0" style="width: 13px; height: 10px;"></span>
                         <span>${Math.round(hub.temp)}°C</span>
                        </div>`,
-                iconSize: [68, 26],
-                iconAnchor: [34, 13]
+                iconSize: [74, 26],
+                iconAnchor: [37, 13]
             });
 
             const marker = L.marker([hub.lat, hub.lon], { icon: customIcon }).addTo(weatherMap);
 
             marker.bindPopup(`
-                <div style="font-family:'Inter',sans-serif; font-size:11px; padding:3px; min-width:210px;">
-                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; padding-bottom:4px; border-bottom:1px solid #e2e8f0;">
-                        <strong style="font-size:13px; color:#0f172a;">${hub.flag} ${hub.country}</strong>
-                        <span style="font-size:10px; font-weight:bold; padding:1px 5px; border-radius:4px; background:#f1f5f9; color:#475569;">${hub.hub_code}</span>
+                <div style="font-family:'Inter',sans-serif; font-size:11px; padding:4px; min-width:215px; color:#e2e8f0;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; padding-bottom:5px; border-bottom:1px solid rgba(45,212,191,0.25);">
+                        <strong style="font-size:13px; color:#f0fdfa; display:inline-flex; align-items:center; gap:6px;"><span class="fi fi-${countryCode} fis rounded-xs" style="width:16px;height:12px;"></span> ${hub.country}</strong>
+                        <span style="font-size:10px; font-weight:bold; padding:1px 6px; border-radius:4px; background:rgba(20,184,166,0.22); color:#5eead4; border:1px solid rgba(45,212,191,0.35);">${hub.hub_code}</span>
                     </div>
-                    <div style="font-size:11px; color:#64748b; margin-bottom:4px;">${hub.city}</div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; margin:6px 0; background:#f8fafc; padding:6px; border-radius:8px;">
-                        <div style="display:flex; align-items:center; gap:6px;">
-                            <span style="font-size:22px;">${emoji}</span>
+                    <div style="font-size:11px; color:#cbd5e1; margin-bottom:4px;">${hub.city}</div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin:6px 0; background:rgba(4,18,17,0.85); border:1px solid rgba(45,212,191,0.20); padding:7px; border-radius:8px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            ${wxLargeSvg}
                             <div>
-                                <div style="font-size:17px; font-weight:800; color:#0f172a;">${Math.round(hub.temp * 10) / 10}°C</div>
-                                <div style="font-size:10px; color:#0d9488; font-weight:600;">${hub.condition}</div>
+                                <div style="font-size:17px; font-weight:800; color:#f0fdfa;">${Math.round(hub.temp * 10) / 10}°C</div>
+                                <div style="font-size:10px; color:#5eead4; font-weight:600;">${hub.condition}</div>
                             </div>
                         </div>
-                        <div style="text-align:right; font-size:10px; color:#64748b; line-height:1.4;">
-                            <div>💧 <b>${hub.humidity}%</b></div>
-                            <div>💨 <b>${Math.round(hub.wind_speed)} km/h</b></div>
+                        <div style="text-align:right; font-size:10px; color:#cbd5e1; line-height:1.4;">
+                            <div>Kelembapan: <b>${hub.humidity}%</b></div>
+                            <div>Angin: <b>${Math.round(hub.wind_speed)} km/h</b></div>
                         </div>
                     </div>
-                    <div style="margin-top:6px; padding:5px 7px; background:#f0fdfa; border:1px solid #ccfbf1; border-radius:6px; font-size:10px; color:#0f766e; line-height:1.35;">
-                        <b>SOP Rantai Dingin:</b> ${hub.cold_chain_guidance}
+                    <div style="margin-top:6px; padding:6px 8px; background:rgba(13,148,136,0.18); border:1px solid rgba(45,212,191,0.30); border-radius:6px; font-size:10px; color:#ccfbf1; line-height:1.4;">
+                        <b style="color:#5eead4;">Panduan Suhu:</b> ${hub.cold_chain_guidance}
                     </div>
                 </div>
             `, { className: 'cargopharma-popup' });
@@ -1009,7 +1032,11 @@
         const hub = weatherHubs[index];
         if (!hub) return;
 
-        document.getElementById('panel-flag').textContent = hub.flag;
+        const cc = (hub.country_code || 'un').toLowerCase();
+        const flagEl = document.getElementById('panel-flag');
+        if (flagEl) {
+            flagEl.className = `fi fi-${cc} fis shrink-0 rounded-xs`;
+        }
         document.getElementById('panel-hub-badge').textContent = hub.hub_code;
         document.getElementById('panel-country').textContent = hub.country;
         document.getElementById('panel-city').textContent = hub.city;
@@ -1019,7 +1046,10 @@
         document.getElementById('panel-wind').textContent = `${Math.round(hub.wind_speed * 10) / 10} km/h`;
         document.getElementById('panel-humidity').textContent = `${hub.humidity}%`;
         document.getElementById('panel-continent').textContent = hub.continent;
-        document.getElementById('panel-weather-emoji').textContent = hub.emoji || '⛅';
+        const wxEl = document.getElementById('panel-weather-icon');
+        if (wxEl) {
+            wxEl.innerHTML = `<i data-lucide="${hub.icon || 'cloud-sun'}" class="w-5 h-5"></i>`;
+        }
 
         const riskBox = document.getElementById('panel-risk-box');
         riskBox.className = `p-3 rounded-xl border bg-white space-y-1.5 text-xs shadow-2xs ${hub.risk_badge}`;
@@ -1124,7 +1154,8 @@
         const resBox = document.getElementById('route-calc-result');
 
         btn.disabled = true;
-        btn.innerHTML = `<span class="animate-spin mr-1">🔄</span> Menghitung...`;
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> <span>Menghitung...</span>`;
+        if (window.lucide) lucide.createIcons();
 
         try {
             const url = `{{ route('ajax.route') }}?lat1=${originVal[0]}&lng1=${originVal[1]}&lat2=${destVal[0]}&lng2=${destVal[1]}&mode=${mode}`;
@@ -1141,18 +1172,18 @@
                 const originText = originSel.options[originSel.selectedIndex].text.split('(')[0];
                 const destText = destSel.options[destSel.selectedIndex].text.split('(')[0];
 
-                document.getElementById('route-calc-summary').textContent = `${originText} ➔ ${destText}`;
+                document.getElementById('route-calc-summary').textContent = `${originText} -> ${destText}`;
                 
                 let modeLabel = '';
                 let durationText = '';
                 if (mode === 'air') {
-                    modeLabel = `✈️ Koridor Udara Global (Great-Circle Arc Navigation)`;
+                    modeLabel = `Koridor Udara Global (Navigasi Jalur Pesawat)`;
                     durationText = `~${r.flight_duration_hours || '--'} Jam`;
                 } else if (mode === 'sea') {
-                    modeLabel = `🚢 Koridor Pelayaran Maritim (Maritime Sea Lanes)`;
+                    modeLabel = `Koridor Pelayaran Maritim (Jalur Kapal Laut)`;
                     durationText = `~${r.transit_days || '--'} Hari`;
                 } else {
-                    modeLabel = `🚚 Rute Jalan Tol & Arteri (OSRM High-Speed Routing Engine)`;
+                    modeLabel = `Rute Jalan Tol & Arteri (OSRM Routing)`;
                     const hours = Math.floor((r.duration_minutes || 0) / 60);
                     const mins = Math.round((r.duration_minutes || 0) % 60);
                     durationText = hours > 0 ? `${hours}j ${mins}m` : `${mins} menit`;

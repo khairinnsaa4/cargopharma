@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\AuditLog;
 use App\Models\Carrier;
 use App\Models\Location;
 use App\Models\Shipment;
@@ -10,6 +11,7 @@ use App\Models\TrackingEvent;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class MultimodalShipmentsSeeder extends Seeder
 {
@@ -20,7 +22,7 @@ class MultimodalShipmentsSeeder extends Seeder
             ['email' => 'admin@cargopharma.com'],
             [
                 'name' => 'Administrator Bio Farma',
-                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'password' => Hash::make('password'),
                 'role' => 'admin',
                 'phone' => '+62 811-2233-4455',
                 'organization' => 'PT Bio Farma (Persero) - Headquarters',
@@ -32,7 +34,7 @@ class MultimodalShipmentsSeeder extends Seeder
             ['email' => 'operator@cargopharma.com'],
             [
                 'name' => 'Rian Pratama',
-                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'password' => Hash::make('password'),
                 'role' => 'operator',
                 'phone' => '+62 812-9988-7766',
                 'organization' => 'PT Bio Farma - Global Export & Cold Chain Logistics',
@@ -44,7 +46,7 @@ class MultimodalShipmentsSeeder extends Seeder
             ['email' => 'customer@unicef.org'],
             [
                 'name' => 'Dr. Adebayo Johnson',
-                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'password' => Hash::make('password'),
                 'role' => 'customer',
                 'phone' => '+45 35 27 35 27',
                 'organization' => 'UNICEF Global Supply Division (Polio Outbreak Response)',
@@ -56,7 +58,7 @@ class MultimodalShipmentsSeeder extends Seeder
             ['email' => 'customer@fmoh.gov.ng'],
             [
                 'name' => 'Fatima Al-Hassan',
-                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'password' => Hash::make('password'),
                 'role' => 'customer',
                 'phone' => '+234 9 523 0524',
                 'organization' => 'Federal Ministry of Health Nigeria (NPHCDA)',
@@ -407,7 +409,7 @@ class MultimodalShipmentsSeeder extends Seeder
                 'carrier_id' => $maersk->id,
                 'origin_location_id' => $priokPort->id,
                 'destination_location_id' => $rotterdamPort->id,
-                'cargo_type' => 'Bulk Biological Vaccine - Maritime Reefer (bOPV Concentrate)',
+                'cargo_type' => 'Stok Besar Vaksin Polio (Kontainer Pendingin Kapal Laut)',
                 'target_temp_min' => -25.00,
                 'target_temp_max' => -15.00,
                 'total_weight_kg' => 14800.00,
@@ -420,19 +422,19 @@ class MultimodalShipmentsSeeder extends Seeder
                 'delay_duration_hours' => 0,
                 'delay_severity' => 'NONE',
                 'created_by' => $operator->id,
-                'notes' => 'Ekspedisi kargo laut kontainer 40ft High-Cube Active Reefer (Star Cool Integrated Unit). Kapal: M/V Maersk Mc-Kinney Moller.',
+                'notes' => 'Pengiriman jalur laut menggunakan kontainer pendingin aktif 40 kaki di kapal M/V Maersk Mc-Kinney Moller.',
             ]
         );
 
         ShipmentItem::updateOrCreate(
             ['shipment_id' => $shipment5->id, 'item_code' => 'BF-BOPV-MARITIME'],
             [
-                'product_name' => 'bOPV Bulk Polio Vaccine Concentrate (Maritime Reefer)',
+                'product_name' => 'Vaksin Polio Stok Utama Ekspor (Kemasan Kontainer Laut)',
                 'batch_number' => 'BF-2024-MAR-01',
                 'expiry_date' => Carbon::now()->addYears(2),
                 'quantity_vials' => 450000,
                 'doses_per_vial' => 20,
-                'container_type' => '40ft Daikin / Star Cool Active Maritime Ultra-Reefer #MSKU-902144',
+                'container_type' => 'Kontainer Kapal Pendingin 40ft #MSKU-902144',
             ]
         );
 
@@ -489,7 +491,7 @@ class MultimodalShipmentsSeeder extends Seeder
                 'carrier_id' => $oneSea->id,
                 'origin_location_id' => $priokPort->id,
                 'destination_location_id' => $lagosPort->id,
-                'cargo_type' => 'Pentabio & Measles Diluents - Maritime Reefer Cargo',
+                'cargo_type' => 'Alat Suntik Steril & Cairan Pelarut Vaksin (Jalur Laut)',
                 'target_temp_min' => 2.00,
                 'target_temp_max' => 8.00,
                 'total_weight_kg' => 9600.00,
@@ -502,19 +504,19 @@ class MultimodalShipmentsSeeder extends Seeder
                 'delay_duration_hours' => 0,
                 'delay_severity' => 'NONE',
                 'created_by' => $operator->id,
-                'notes' => 'Direct West Africa reefer corridor. Kapal: ONE Apus Reefer. Chilled cold chain 2C-8C.',
+                'notes' => 'Pengiriman langsung jalur laut menuju Afrika Barat dengan suhu dingin terjaga 2°C - 8°C.',
             ]
         );
 
         ShipmentItem::updateOrCreate(
             ['shipment_id' => $shipment6->id, 'item_code' => 'BF-DILUENT-SEA'],
             [
-                'product_name' => 'Vaccine Stabilizers & Syringes Cold Pack (Maritime)',
+                'product_name' => 'Paket Alat Suntik Medis & Cairan Pelarut Vaksin',
                 'batch_number' => 'BF-2024-SEA09',
                 'expiry_date' => Carbon::now()->addYears(3),
                 'quantity_vials' => 320000,
                 'doses_per_vial' => 5,
-                'container_type' => '20ft ThermoKing Magnum Plus Maritime Container #ONEE-419022',
+                'container_type' => 'Kontainer Kapal Pendingin 20ft #ONEE-419022',
             ]
         );
 
@@ -556,7 +558,7 @@ class MultimodalShipmentsSeeder extends Seeder
                 'carrier_id' => $landFleet->id,
                 'origin_location_id' => $bdoPlant->id,
                 'destination_location_id' => $surabayaDepot->id,
-                'cargo_type' => 'Biological Vaccine - Cold Chain (MR Vaccine Trans-Java Express)',
+                'cargo_type' => 'Vaksin Campak & Rubella (Ekspres Tol Trans-Jawa)',
                 'target_temp_min' => 2.00,
                 'target_temp_max' => 8.00,
                 'total_weight_kg' => 1950.00,
@@ -569,19 +571,19 @@ class MultimodalShipmentsSeeder extends Seeder
                 'delay_duration_hours' => 0,
                 'delay_severity' => 'NONE',
                 'created_by' => $operator->id,
-                'notes' => 'Distribusi rutin program imunisasi Jawa Timur via Tol Trans-Jawa. Truk Reefer ThermoKing Unit #FL-08.',
+                'notes' => 'Pengiriman rutin program imunisasi Jawa Timur melalui Tol Trans-Jawa menggunakan truk berpendingin Unit #FL-08.',
             ]
         );
 
         ShipmentItem::updateOrCreate(
             ['shipment_id' => $shipment7->id, 'item_code' => 'BF-MR-SURABAYA'],
             [
-                'product_name' => 'Measles & Rubella Vaccine Lyophilized (10-Dose)',
+                'product_name' => 'Vaksin Campak & Rubella Anak (Isi 10 Dosis/Botol)',
                 'batch_number' => 'BF-2024-MR-SUB',
                 'expiry_date' => Carbon::now()->addYears(2),
                 'quantity_vials' => 120000,
                 'doses_per_vial' => 10,
-                'container_type' => 'Isuzu Giga Reefer Truck ThermoKing T-1000R Active Unit #FL-08',
+                'container_type' => 'Truk Pendingin Isuzu Giga Unit #FL-08',
             ]
         );
 
@@ -623,7 +625,7 @@ class MultimodalShipmentsSeeder extends Seeder
                 'carrier_id' => $turkishCargo->id,
                 'origin_location_id' => $bdoPlant->id,
                 'destination_location_id' => $fraAirport->id,
-                'cargo_type' => 'Rotavirus Oral Vaccine & Polio Lyophilized Stock',
+                'cargo_type' => 'Vaksin Diare Bayi (Rotavirus) & Vaksin Polio',
                 'target_temp_min' => 2.00,
                 'target_temp_max' => 8.00,
                 'total_weight_kg' => 1850.00,
@@ -636,19 +638,19 @@ class MultimodalShipmentsSeeder extends Seeder
                 'delay_duration_hours' => 0,
                 'delay_severity' => 'NONE',
                 'created_by' => $operator->id,
-                'notes' => 'European Global Vaccine Stockpile. Envirotainer e2 active climate unit.',
+                'notes' => 'Stok Vaksin Eropa. Menggunakan kotak pendingin suhu terkendali #ET-9901.',
             ]
         );
 
         ShipmentItem::updateOrCreate(
             ['shipment_id' => $shipment8->id, 'item_code' => 'BF-ROTA-FRA'],
             [
-                'product_name' => 'Rotavirus Oral Vaccine (Bio Farma)',
+                'product_name' => 'Vaksin Tetes Anti-Diare Bayi (Rotavirus)',
                 'batch_number' => 'BF-ROTA-2024',
                 'expiry_date' => Carbon::now()->addYears(2),
                 'quantity_vials' => 80000,
                 'doses_per_vial' => 5,
-                'container_type' => 'Envirotainer RAP e2 Unit #ET-9901',
+                'container_type' => 'Kontainer Pendingin Udara #ET-9901',
             ]
         );
 
@@ -690,7 +692,7 @@ class MultimodalShipmentsSeeder extends Seeder
                 'carrier_id' => $posPharma->id,
                 'origin_location_id' => $cikarangPlant->id,
                 'destination_location_id' => $yogyaHub->id,
-                'cargo_type' => 'Pentabio & DTP-HB-Hib Cold-Chain Regional Distribution',
+                'cargo_type' => 'Vaksin Bayi Pentabio & Perlengkapan Imunisasi Daerah',
                 'target_temp_min' => 2.00,
                 'target_temp_max' => 8.00,
                 'total_weight_kg' => 1400.00,
@@ -703,19 +705,19 @@ class MultimodalShipmentsSeeder extends Seeder
                 'delay_duration_hours' => 0,
                 'delay_severity' => 'NONE',
                 'created_by' => $operator->id,
-                'notes' => 'Pos Logistik Pharma Express Reefer Box. Tol Cipali - Trans Jawa.',
+                'notes' => 'Mobil boks pendingin Pos Logistik Pharma Express melalui Tol Cipali - Trans Jawa.',
             ]
         );
 
         ShipmentItem::updateOrCreate(
             ['shipment_id' => $shipment9->id, 'item_code' => 'BF-PENTA-YOG'],
             [
-                'product_name' => 'Pentabio DTP-HB-Hib Vaccine (Bio Farma)',
+                'product_name' => 'Vaksin Imunisasi Dasar Bayi (Pentabio)',
                 'batch_number' => 'BF-PENT-YOG24',
                 'expiry_date' => Carbon::now()->addYears(2),
                 'quantity_vials' => 65000,
                 'doses_per_vial' => 5,
-                'container_type' => 'Mitsubishi Fuso Cold-Diesel Reefer Box #B-9144-PXZ',
+                'container_type' => 'Truk Boks Pendingin #B-9144-PXZ',
             ]
         );
 
@@ -822,7 +824,7 @@ class MultimodalShipmentsSeeder extends Seeder
         ];
 
         foreach ($auditEntries as $entry) {
-            \App\Models\AuditLog::firstOrCreate(
+            AuditLog::firstOrCreate(
                 ['action' => $entry['action'], 'entity_type' => $entry['entity_type'], 'entity_id' => $entry['entity_id']],
                 $entry
             );

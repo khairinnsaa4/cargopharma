@@ -141,13 +141,13 @@
             <div class="relative z-10 space-y-4 pt-16 lg:pt-0">
                 <div class="space-y-2 max-w-lg">
                     <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase font-mono bg-teal-500/20 text-teal-300 border border-teal-400/30">
-                        Presisi Distribusi Vaksin
+                        Distribusi Barang Medis &amp; Vaksin
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-                        Visibilitas Real-time Logistik Rantai Dingin Global
+                        Pemantauan Pengiriman Barang Medis Berpendingin
                     </h2>
                     <p class="text-xs sm:text-sm text-teal-100/80 leading-relaxed">
-                        Integritas termal presisi tinggi untuk kargo vaksin, obat-obatan esensial, dan produk biologi lintas benua.
+                        Pantau suhu dan lokasi pengiriman vaksin, obat-obatan, dan perlengkapan medis secara langsung dari awal hingga tiba di tujuan.
                     </p>
                 </div>
 
@@ -155,11 +155,11 @@
                 <div class="grid grid-cols-3 gap-2.5 pt-2 max-w-md">
                     <div class="p-2.5 rounded-xl bg-slate-900/70 backdrop-blur-md border border-teal-500/30 text-center">
                         <span class="block text-xs font-bold font-mono text-emerald-400">-70°C &bull; 2°-8°C</span>
-                        <span class="text-[10px] text-slate-300 font-medium">Ultra-Cold Storage</span>
+                        <span class="text-[10px] text-slate-300 font-medium">Ruang Ekstra Dingin</span>
                     </div>
                     <div class="p-2.5 rounded-xl bg-slate-900/70 backdrop-blur-md border border-teal-500/30 text-center">
-                        <span class="block text-xs font-bold font-mono text-teal-300">100% Validated</span>
-                        <span class="text-[10px] text-slate-300 font-medium">WHO GDP Compliant</span>
+                        <span class="block text-xs font-bold font-mono text-teal-300">100% Terpantau</span>
+                        <span class="text-[10px] text-slate-300 font-medium">Standar Medis WHO</span>
                     </div>
                     <div class="p-2.5 rounded-xl bg-slate-900/70 backdrop-blur-md border border-teal-500/30 text-center">
                         <span class="block text-xs font-bold font-mono text-cyan-300">Multimodal</span>

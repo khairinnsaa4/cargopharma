@@ -179,7 +179,7 @@ class ShipmentController extends Controller
     {
         $user = Auth::user();
         if ($user->isCustomer()) {
-            abort(403, 'Pelanggan tidak diizinkan untuk mendaftarkan konsinyasi baru.');
+            abort(403, 'Penerima tidak diizinkan untuk mendaftarkan pengiriman baru.');
         }
 
         $customers = User::where('role', 'customer')->get();
@@ -259,7 +259,7 @@ class ShipmentController extends Controller
                         'expiry_date' => $item['expiry_date'],
                         'quantity_vials' => $item['quantity_vials'],
                         'doses_per_vial' => $item['doses_per_vial'] ?? 10,
-                        'container_type' => $item['container_type'] ?? 'Envirotainer RKN e1 Active Cold Unit',
+                        'container_type' => $item['container_type'] ?? 'Kotak Pendingin Listrik -20°C (Envirotainer)',
                     ]);
                 }
             } else {
@@ -271,13 +271,13 @@ class ShipmentController extends Controller
                     'expiry_date' => $validated['expiry_date'],
                     'quantity_vials' => $validated['quantity_vials'],
                     'doses_per_vial' => (int) $request->input('doses_per_vial', 10),
-                    'container_type' => $validated['container_type'] ?? 'Envirotainer RKN e1 Active Cold Unit',
+                    'container_type' => $validated['container_type'] ?? 'Kotak Pendingin Listrik -20°C (Envirotainer)',
                 ]);
             }
         });
 
         return redirect()->route('shipments.show', $shipment->id)
-            ->with('success', "Konsinyasi {$shipment->shipment_number} berhasil didaftarkan ke dalam Registri Rantai Dingin Bio Farma.");
+            ->with('success', "Pengiriman {$shipment->shipment_number} berhasil didaftarkan ke dalam sistem pemantauan suhu.");
     }
 
     public function updateStatus(Request $request, Shipment $shipment)

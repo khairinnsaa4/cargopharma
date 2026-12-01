@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'CargoPharma' }} | Cold-Chain Vaccine Visibility</title>
+    <title>{{ $title ?? 'CargoPharma' }} | Pemantauan Pengiriman Barang Medis</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -156,24 +156,35 @@
         .bg-white\/95,
         .bg-white\/90,
         .bg-white\/80 {
-            background: rgba(8, 29, 27, 0.88) !important;
+            background: rgba(8, 29, 27, 0.92) !important;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-color: rgba(20, 184, 166, 0.24) !important;
+            border-color: rgba(20, 184, 166, 0.28) !important;
         }
         .bg-slate-50,
         .bg-slate-50\/50,
         .bg-slate-50\/60,
         .bg-slate-50\/80,
         .bg-gray-50 {
-            background: rgba(6, 22, 21, 0.82) !important;
+            background: rgba(6, 22, 21, 0.88) !important;
         }
         .bg-slate-100,
         .bg-gray-100 {
-            background: rgba(20, 184, 166, 0.13) !important;
+            background: rgba(20, 184, 166, 0.14) !important;
         }
-        .bg-slate-200 {
-            background: rgba(20, 184, 166, 0.20) !important;
+        .bg-slate-200,
+        .bg-slate-200\/70,
+        .bg-gray-200 {
+            background: rgba(6, 28, 26, 0.86) !important;
+        }
+        .bg-teal-50\/20,
+        .bg-teal-50\/40,
+        .bg-teal-50\/60,
+        .bg-teal-50\/70,
+        .bg-teal-50\/80,
+        .bg-emerald-50\/40,
+        .bg-emerald-50\/50 {
+            background: rgba(8, 34, 31, 0.90) !important;
         }
 
         /* ── Light Gradient Boxes → Vibrant Dark Teal/Cyan Gradient ── */
@@ -182,18 +193,28 @@
         [class*="from-emerald-50"],
         [class*="from-cyan-50"] {
             background-image: linear-gradient(135deg, rgba(13, 148, 136, 0.24), rgba(6, 182, 212, 0.14)) !important;
-            background-color: rgba(8, 29, 27, 0.90) !important;
+            background-color: rgba(8, 29, 27, 0.92) !important;
             border-color: rgba(45, 212, 191, 0.30) !important;
         }
 
-        /* ── Hover states that used to flash light/white ── */
+        /* ── Hover, focus & active states that used to flash light/white ── */
+        .hover\:bg-white:hover,
         .hover\:bg-slate-50:hover,
         .hover\:bg-slate-50\/60:hover,
         .hover\:bg-slate-50\/80:hover,
         .hover\:bg-slate-100:hover,
+        .hover\:bg-slate-200:hover,
         .hover\:bg-teal-50:hover,
-        .hover\:bg-teal-100:hover {
-            background: rgba(20, 184, 166, 0.22) !important;
+        .hover\:bg-teal-50\/20:hover,
+        .hover\:bg-teal-50\/80:hover,
+        .hover\:bg-teal-100:hover,
+        .hover\:bg-slate-850:hover {
+            background: rgba(20, 184, 166, 0.24) !important;
+        }
+        .active\:bg-gray-100:active,
+        .active\:bg-white:active,
+        .focus\:bg-white:focus {
+            background: rgba(20, 184, 166, 0.26) !important;
         }
         .hover\:bg-rose-50:hover {
             background: rgba(244, 63, 94, 0.22) !important;
@@ -205,6 +226,14 @@
         .hover\:text-teal-900:hover {
             color: #5eead4 !important;
         }
+        .hover\:text-slate-900:hover,
+        .hover\:text-slate-800:hover,
+        .hover\:text-slate-600:hover,
+        .hover\:text-gray-500:hover,
+        .hover\:text-gray-400:hover,
+        .active\:text-gray-700:active {
+            color: #f0fdfa !important;
+        }
 
         /* ── Border & Divider overrides ── */
         .border-slate-100,
@@ -215,30 +244,30 @@
         .border-slate-300,
         .border-gray-200,
         .border-gray-300 {
-            border-color: rgba(20, 184, 166, 0.22) !important;
+            border-color: rgba(20, 184, 166, 0.24) !important;
         }
         .divide-slate-100 > * + *,
         .divide-slate-200 > * + * {
-            border-color: rgba(20, 184, 166, 0.14) !important;
+            border-color: rgba(20, 184, 166, 0.16) !important;
         }
 
-        /* ── Text overrides (membuat semua teks terbaca jelas & mencolok) ── */
+        /* ── Text overrides (membuat semua teks terbaca jelas & kontras tinggi) ── */
         .text-slate-900, .text-gray-900 { color: #f0fdfa !important; }
-        .text-slate-800, .text-gray-800 { color: #ccfbf1 !important; }
-        .text-slate-700, .text-gray-700 { color: #99f6e4 !important; }
-        .text-slate-600, .text-gray-600 { color: #5eead4 !important; }
-        .text-slate-500, .text-gray-500 { color: #94a3b8 !important; }
-        .text-slate-400 { color: #7dd3c8 !important; }
-        .text-slate-300 { color: #cbd5e1 !important; }
-        .text-teal-950, .text-teal-900, .text-teal-800, .text-teal-700 { color: #2dd4bf !important; }
-        .text-indigo-900, .text-indigo-700 { color: #a5b4fc !important; }
-        .text-blue-900, .text-blue-800, .text-blue-700 { color: #60a5fa !important; }
-        .text-sky-800, .text-sky-700 { color: #38bdf8 !important; }
-        .text-orange-600, .text-orange-700 { color: #fb923c !important; }
+        .text-slate-800, .text-gray-800 { color: #e2e8f0 !important; }
+        .text-slate-700, .text-gray-700 { color: #ccfbf1 !important; }
+        .text-slate-600, .text-gray-600 { color: #99f6e4 !important; }
+        .text-slate-500, .text-gray-500 { color: #cbd5e1 !important; }
+        .text-slate-400, .text-gray-400 { color: #94a3b8 !important; }
+        .text-slate-300 { color: #e2e8f0 !important; }
+        .text-teal-950, .text-teal-900, .text-teal-800, .text-teal-700, .text-teal-600 { color: #5eead4 !important; }
+        .text-indigo-900, .text-indigo-800, .text-indigo-700 { color: #c7d2fe !important; }
+        .text-blue-900, .text-blue-800, .text-blue-700 { color: #93c5fd !important; }
+        .text-sky-800, .text-sky-700 { color: #7dd3fc !important; }
+        .text-orange-600, .text-orange-700 { color: #fdba74 !important; }
 
-        /* ── Tables: full dark glowing ── */
+        /* ── Tables: full dark glowing, never white on click/hover ── */
         table { border-collapse: separate; border-spacing: 0; width: 100%; }
-        thead tr { background: rgba(4, 18, 17, 0.85) !important; }
+        thead tr { background: rgba(4, 18, 17, 0.90) !important; }
         thead th {
             background: transparent !important;
             color: #2dd4bf !important;
@@ -249,12 +278,36 @@
             border-bottom: 1px solid rgba(45, 212, 191, 0.25) !important;
             padding: 10px 12px;
         }
-        tbody tr { background: rgba(8, 29, 27, 0.60) !important; transition: background 0.15s; }
-        tbody tr:hover { background: rgba(20, 184, 166, 0.14) !important; }
+        tbody tr { background: rgba(8, 29, 27, 0.68) !important; transition: background 0.15s; }
+        tbody tr:hover,
+        tbody tr:focus,
+        tbody tr:active,
+        tbody tr:focus-within { background: rgba(20, 184, 166, 0.18) !important; }
         tbody td {
-            border-bottom: 1px solid rgba(20, 184, 166, 0.10) !important;
-            color: #cbd5e1 !important;
+            border-bottom: 1px solid rgba(20, 184, 166, 0.12) !important;
+            color: #e2e8f0 !important;
             padding: 10px 12px;
+        }
+
+        /* ── Pagination links (prevent white flash on active/click) ── */
+        nav[role="navigation"] a,
+        nav[role="navigation"] span[aria-current="page"] > span,
+        nav[role="navigation"] span[aria-disabled="true"] > span {
+            background: rgba(6, 26, 24, 0.90) !important;
+            border-color: rgba(45, 212, 191, 0.28) !important;
+            color: #ccfbf1 !important;
+        }
+        nav[role="navigation"] a:hover,
+        nav[role="navigation"] a:active,
+        nav[role="navigation"] a:focus {
+            background: rgba(20, 184, 166, 0.28) !important;
+            color: #ffffff !important;
+        }
+        nav[role="navigation"] span[aria-current="page"] > span {
+            background: rgba(13, 148, 136, 0.55) !important;
+            border-color: rgba(45, 212, 191, 0.65) !important;
+            color: #ffffff !important;
+            font-weight: 700;
         }
 
         /* ── Form inputs: dark glowing ── */
@@ -301,7 +354,7 @@
         .bg-emerald-50 { background: rgba(16, 185, 129, 0.20) !important; }
         .bg-cyan-50    { background: rgba(6, 182, 212, 0.20) !important; }
         .bg-sky-50     { background: rgba(14, 165, 233, 0.20) !important; }
-        .bg-rose-50, .bg-rose-50\/50 { background: rgba(244, 63, 94, 0.18) !important; }
+        .bg-rose-50, .bg-rose-50\/50, .bg-rose-50\/60 { background: rgba(244, 63, 94, 0.18) !important; }
         .bg-amber-50   { background: rgba(245, 158, 11, 0.20) !important; }
         .bg-orange-50  { background: rgba(249, 115, 22, 0.20) !important; }
         .bg-indigo-50  { background: rgba(99, 102, 241, 0.20) !important; }
@@ -310,13 +363,13 @@
 
         /* ── Badges ── */
         .bg-emerald-100 { background: rgba(16, 185, 129, 0.22) !important; }
-        .text-emerald-700, .text-emerald-800 { color: #34d399 !important; }
+        .text-emerald-600, .text-emerald-700, .text-emerald-800 { color: #34d399 !important; }
         .bg-rose-100   { background: rgba(244, 63, 94, 0.22) !important; }
-        .text-rose-600, .text-rose-700, .text-rose-800 { color: #fb7185 !important; }
+        .text-rose-600, .text-rose-700, .text-rose-800, .text-rose-900 { color: #fda4af !important; }
         .bg-amber-100  { background: rgba(245, 158, 11, 0.22) !important; }
-        .text-amber-700, .text-amber-800 { color: #fbbf24 !important; }
+        .text-amber-600, .text-amber-700, .text-amber-800 { color: #fbbf24 !important; }
         .bg-cyan-100   { background: rgba(6, 182, 212, 0.22) !important; }
-        .text-cyan-700, .text-cyan-800 { color: #22d3ee !important; }
+        .text-cyan-600, .text-cyan-700, .text-cyan-800 { color: #22d3ee !important; }
         .bg-blue-100   { background: rgba(59, 130, 246, 0.22) !important; }
         .bg-indigo-100 { background: rgba(99, 102, 241, 0.22) !important; }
         .bg-teal-100, .bg-teal-100\/70 { background: rgba(20, 184, 166, 0.22) !important; }
@@ -346,7 +399,7 @@
 
         /* ── Page headings ── */
         h1, h2, h3, h4 { color: #f0fdfa !important; }
-        p { color: #94a3b8; }
+        p { color: #cbd5e1; }
 
         /* ── Flash notifications ── */
         .flash-success {

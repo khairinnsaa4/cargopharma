@@ -7,7 +7,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
             <h1 class="text-xl font-bold text-slate-900 tracking-tight">Simpul & Lokasi Jaringan</h1>
-            <p class="text-xs text-slate-500">Pabrik Bio Farma, Bandara Udara, Pelabuhan Kontainer Reefer, dan Gudang Dingin</p>
+            <p class="text-xs text-slate-500">Pabrik Obat &amp; Vaksin, Bandara, Pelabuhan Kontainer Pendingin, dan Gudang Dingin</p>
         </div>
 
         <div class="flex items-center gap-2">
@@ -16,17 +16,17 @@
                 <button type="button" onclick="filterLocations('ALL')" id="loc-tab-ALL" class="loc-tab-btn px-2.5 py-1 rounded-md bg-teal-600 text-white shadow-xs transition-all cursor-pointer">
                     Semua ({{ count($locations) }})
                 </button>
-                <button type="button" onclick="filterLocations('facility')" id="loc-tab-facility" class="loc-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer">
-                    🏭 Pabrik ({{ $locations->where('location_type', 'facility')->count() }})
+                <button type="button" onclick="filterLocations('facility')" id="loc-tab-facility" class="loc-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer inline-flex items-center gap-1">
+                    <i data-lucide="factory" class="w-3.5 h-3.5"></i> Pabrik ({{ $locations->where('location_type', 'facility')->count() }})
                 </button>
-                <button type="button" onclick="filterLocations('airport')" id="loc-tab-airport" class="loc-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer">
-                    ✈️ Bandara ({{ $locations->where('location_type', 'airport')->count() }})
+                <button type="button" onclick="filterLocations('airport')" id="loc-tab-airport" class="loc-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer inline-flex items-center gap-1">
+                    <i data-lucide="plane" class="w-3.5 h-3.5"></i> Bandara ({{ $locations->where('location_type', 'airport')->count() }})
                 </button>
-                <button type="button" onclick="filterLocations('transit_hub')" id="loc-tab-transit_hub" class="loc-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer">
-                    🚢 Pelabuhan/Transit ({{ $locations->where('location_type', 'transit_hub')->count() }})
+                <button type="button" onclick="filterLocations('transit_hub')" id="loc-tab-transit_hub" class="loc-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer inline-flex items-center gap-1">
+                    <i data-lucide="anchor" class="w-3.5 h-3.5"></i> Pelabuhan/Transit ({{ $locations->where('location_type', 'transit_hub')->count() }})
                 </button>
-                <button type="button" onclick="filterLocations('cold_storage')" id="loc-tab-cold_storage" class="loc-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer">
-                    🧊 Gudang Dingin ({{ $locations->where('location_type', 'cold_storage')->count() }})
+                <button type="button" onclick="filterLocations('cold_storage')" id="loc-tab-cold_storage" class="loc-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer inline-flex items-center gap-1">
+                    <i data-lucide="snowflake" class="w-3.5 h-3.5"></i> Gudang Dingin ({{ $locations->where('location_type', 'cold_storage')->count() }})
                 </button>
             </div>
 
@@ -73,7 +73,7 @@
                             @php
                                 $typeLabels = [
                                     'cold_storage' => 'Gudang Dingin',
-                                    'facility' => 'Pabrik / Lab',
+                                    'facility' => 'Pabrik / Gudang Utama',
                                     'airport' => 'Bandara Hub',
                                     'transit_hub' => 'Simpul Transit'
                                 ];
@@ -184,7 +184,7 @@
                     <label class="block font-medium text-slate-700 mb-1">Tipe Fasilitas *</label>
                     <select name="location_type" required class="w-full p-2 rounded-lg border border-slate-200 text-slate-800">
                         <option value="airport">Hub Bandara (Airport Hub)</option>
-                        <option value="facility">Pabrik / Manufaktur Farmasi (Plant)</option>
+                        <option value="facility">Pabrik Obat / Vaksin (Plant)</option>
                         <option value="cold_storage">Depo Gudang Dingin (Cold Storage)</option>
                         <option value="transit_hub">Simpul Transit Intermoda (Transit Hub)</option>
                     </select>
@@ -256,7 +256,7 @@
                     <label class="block font-medium text-slate-700 mb-1">Tipe Fasilitas *</label>
                     <select name="location_type" id="edit-location-type" required class="w-full p-2 rounded-lg border border-slate-200 text-slate-800">
                         <option value="airport">Hub Bandara (Airport Hub)</option>
-                        <option value="facility">Pabrik / Manufaktur Farmasi (Plant)</option>
+                        <option value="facility">Pabrik Obat / Vaksin (Plant)</option>
                         <option value="cold_storage">Depo Gudang Dingin (Cold Storage)</option>
                         <option value="transit_hub">Simpul Transit Intermoda (Transit Hub)</option>
                     </select>
