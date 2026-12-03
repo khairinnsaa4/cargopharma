@@ -111,36 +111,11 @@
             @endforeach
         </div>
 
-        <!-- MAP CANVAS -->
-        <div class="relative w-full h-[520px] overflow-hidden">
+        <!-- MAP CANVAS (3D EARTH GLOBE & DIVERSE MAP FORMS) -->
+        <div class="relative w-full h-[540px] overflow-hidden earth-space-backdrop">
             <div id="full-tracking-map" class="w-full h-full z-0"></div>
 
-            <!-- Floating Pan & Navigation D-Pad Controls -->
-            <div class="absolute top-3 left-14 z-[400] flex items-center gap-1 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-lg p-1 shadow-md">
-                <span class="text-[10px] font-bold text-slate-500 uppercase px-1.5 hidden sm:inline">Geser:</span>
-                <button type="button" onclick="panTrackingMap(0, -180)" title="Geser ke Atas"
-                    class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                    <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
-                </button>
-                <button type="button" onclick="panTrackingMap(0, 180)" title="Geser ke Bawah"
-                    class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                    <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
-                </button>
-                <button type="button" onclick="panTrackingMap(-180, 0)" title="Geser ke Kiri"
-                    class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                </button>
-                <button type="button" onclick="panTrackingMap(180, 0)" title="Geser ke Kanan"
-                    class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </button>
-                <div class="h-4 w-px bg-slate-200 mx-0.5"></div>
-                <button type="button" onclick="resetTrackingMapCenter()" title="Pusatkan Peta (Reset)"
-                    class="px-2 h-7 rounded bg-teal-50 hover:bg-teal-600 hover:text-white text-teal-800 flex items-center gap-1 transition-colors cursor-pointer text-xs font-semibold">
-                    <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
-                    <span class="text-[11px] hidden sm:inline">Pusat</span>
-                </button>
-            </div>
+            <x-earth-map-hud map-id="full-tracking-map" pan-function="panTrackingMap" reset-function="resetTrackingMapCenter" />
         </div>
     </div>
 
@@ -239,7 +214,7 @@
 
 <!-- CLEAN CUSTOM POPUP STYLING -->
 <style>
-    .cargopharma-popup .leaflet-popup-content-wrapper {
+    .cargopharma-popup .maplibregl-popup-content {
         padding: 0;
         overflow: hidden;
         border-radius: 10px;
@@ -247,14 +222,10 @@
         color: #e2e8f0;
         box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 18px rgba(20, 184, 166, 0.2);
         border: 1px solid rgba(45, 212, 191, 0.35);
+        width: 280px !important;
     }
-    .cargopharma-popup .leaflet-popup-content {
-        margin: 0;
-        line-height: 1.4;
-        width: 275px !important;
-    }
-    .cargopharma-popup .leaflet-popup-tip {
-        background: #071d1b;
+    .cargopharma-popup .maplibregl-popup-tip {
+        border-top-color: #071d1b;
     }
 </style>
 
@@ -263,10 +234,12 @@
     const mapShipmentsData = @json($mapShipmentsData);
     let map;
     const shipmentMarkers = {};
-    const shipmentPolylines = {};
     const shipmentBounds = {};
+    const allMapBounds = [];
+    const routeFeaturesSolid = [];
+    const routeFeaturesDashed = [];
+    const trackingPopups = [];
 
-    // Helper: Calculate initial bearing (0-360 deg) for vehicle orientation
     function getBearing(lat1, lon1, lat2, lon2) {
         const toRad = deg => deg * Math.PI / 180;
         const toDeg = rad => rad * 180 / Math.PI;
@@ -278,7 +251,6 @@
         return (brng + 360) % 360;
     }
 
-    // Helper: Build compact, essential-only popup HTML
     function buildCargoPopupHtml(shipment, nodeType, nodeData) {
         const item = shipment.primary_item || {
             product_name: shipment.cargo_type,
@@ -292,8 +264,8 @@
         const svgShip = '<svg class="w-3.5 h-3.5 inline-block text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>';
         const modeIcon = mode === 'air' ? svgPlane : (mode === 'land' ? svgTruck : svgShip);
 
-        const statusBadge = shipment.is_delayed ? 
-            `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white">TERTUNDA</span>` : 
+        const statusBadge = shipment.is_delayed ?
+            `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white">TERTUNDA</span>` :
             `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-600 text-white">${shipment.current_status}</span>`;
 
         let locName = nodeType === 'ORIGIN' ? `${nodeData.city || nodeData.name}` :
@@ -301,12 +273,11 @@
                       nodeType === 'CHECKPOINT' ? `${nodeData.city || nodeData.name}` :
                       `${shipment.origin.city} &rarr; ${shipment.destination.city}`;
 
-        const containerTemp = (nodeData && nodeData.container_temp !== undefined && nodeData.container_temp !== null) ? 
+        const containerTemp = (nodeData && nodeData.container_temp !== undefined && nodeData.container_temp !== null) ?
             nodeData.container_temp : (shipment.latest_event ? shipment.latest_event.container_temp : null);
 
         return `
             <div class="font-sans text-slate-800 text-xs p-2.5 space-y-2 min-w-[210px]">
-                <!-- Header: Icon, Resi, Status -->
                 <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
                     <span class="font-mono font-bold text-slate-900 text-xs flex items-center gap-1.5">
                         <span>${modeIcon}</span>
@@ -315,13 +286,11 @@
                     ${statusBadge}
                 </div>
 
-                <!-- Location / Route & Carrier -->
                 <div class="flex items-center justify-between text-[11px] text-slate-600">
                     <span class="font-semibold text-slate-800">${locName}</span>
                     <span class="text-slate-400 font-mono text-[10px]">${shipment.carrier.name}</span>
                 </div>
 
-                <!-- Item & Temp Tile -->
                 <div class="p-2 rounded-lg bg-teal-50/80 border border-teal-200/80 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <div class="font-bold text-slate-900 text-[11px] truncate">${item.product_name}</div>
@@ -335,7 +304,6 @@
                     </div>
                 </div>
 
-                <!-- Action Button -->
                 <div class="pt-0.5 text-right">
                     <a href="${shipment.show_url}" class="px-2.5 py-1 rounded bg-teal-600 hover:bg-teal-700 text-white font-semibold text-[10px] inline-flex items-center gap-1 shadow-2xs">
                         <span>Detail</span>
@@ -346,15 +314,60 @@
         `;
     }
 
-    const routeColors = ['#0d9488', '#2563eb', '#7c3aed', '#d97706', '#e11d48', '#0891b2', '#4f46e5', '#ca8a04'];
-    const allMapBounds = [];
+    function setMarkerOpacity(marker, opacity) {
+        if (!marker) return;
+        const el = marker.getElement();
+        if (el) {
+            el.style.opacity = String(opacity);
+            el.style.pointerEvents = opacity < 0.2 ? 'none' : 'auto';
+        }
+    }
 
-    // Filter by Transport Mode (ALL, air, land, sea)
+    function closeAllTrackingPopups() {
+        trackingPopups.forEach(p => {
+            if (p && p.isOpen()) p.remove();
+        });
+    }
+
+    function openMarkerPopup(marker) {
+        if (!marker || !map) return;
+        const popup = marker.getPopup();
+        if (!popup) return;
+        closeAllTrackingPopups();
+        if (!popup.isOpen()) {
+            marker.togglePopup();
+        }
+    }
+
+    function syncTrackingRouteLayers() {
+        if (!map) return;
+        const solidSrc = map.getSource('tracking-routes-solid');
+        const dashedSrc = map.getSource('tracking-routes-dashed');
+        if (solidSrc) {
+            solidSrc.setData({ type: 'FeatureCollection', features: routeFeaturesSolid });
+        }
+        if (dashedSrc) {
+            dashedSrc.setData({ type: 'FeatureCollection', features: routeFeaturesDashed });
+        }
+    }
+
+    function updateAllRouteFeatures(matcherFn) {
+        const updateFeature = (feat) => {
+            const state = matcherFn(feat.properties);
+            feat.properties.opacity = state.opacity;
+            feat.properties.width = state.width;
+            feat.properties.sortOrder = state.sortOrder;
+        };
+        routeFeaturesSolid.forEach(updateFeature);
+        routeFeaturesDashed.forEach(updateFeature);
+        syncTrackingRouteLayers();
+    }
+
     window.currentTransportMode = 'ALL';
     window.filterByTransportMode = function(mode) {
         window.currentTransportMode = mode;
+        closeAllTrackingPopups();
 
-        // Update mode tab buttons UI
         document.querySelectorAll('.mode-tab-btn').forEach(btn => {
             btn.classList.remove('bg-teal-600', 'text-white', 'shadow-xs');
             btn.classList.add('text-slate-700');
@@ -368,38 +381,22 @@
         const filteredBounds = [];
 
         mapShipmentsData.forEach(s => {
-            const sMode = s.carrier.transport_type; // 'air', 'land', 'sea'
+            const sMode = s.carrier.transport_type;
             const matches = (mode === 'ALL' || sMode === mode);
 
-            // Filter quick chips
             const chip = document.getElementById('chip-' + s.id);
-            if (chip) {
-                chip.style.display = matches ? 'inline-flex' : 'none';
-            }
+            if (chip) chip.style.display = matches ? 'inline-flex' : 'none';
 
-            // Filter table rows
             const row = document.getElementById('shipment-row-' + s.id);
-            if (row) {
-                row.style.display = matches ? '' : 'none';
-            }
+            if (row) row.style.display = matches ? '' : 'none';
 
-            // Map polyline visibility & style
-            if (shipmentPolylines[s.id]) {
-                shipmentPolylines[s.id].setStyle({
-                    opacity: matches ? 0.85 : 0.05,
-                    weight: matches ? (sMode === 'air' ? 3.5 : 4.5) : 1
-                });
-                if (matches) shipmentPolylines[s.id].bringToFront();
-            }
-
-            // Map markers opacity
             const m = shipmentMarkers[s.id];
             if (m) {
                 const op = matches ? 1.0 : 0.08;
-                if (m.origin) m.origin.setOpacity(op);
-                if (m.destination) m.destination.setOpacity(op);
-                if (m.vehicle) m.vehicle.setOpacity(op);
-                if (m.waypoints) m.waypoints.forEach(w => w.setOpacity(op));
+                setMarkerOpacity(m.origin, op);
+                setMarkerOpacity(m.destination, op);
+                setMarkerOpacity(m.vehicle, op);
+                if (m.waypoints) m.waypoints.forEach(w => setMarkerOpacity(w, op));
             }
 
             if (matches && shipmentBounds[s.id]) {
@@ -407,25 +404,33 @@
             }
         });
 
+        updateAllRouteFeatures((props) => {
+            const matches = (mode === 'ALL' || props.mode === mode);
+            return {
+                opacity: matches ? 0.88 : 0.06,
+                width: matches ? (props.mode === 'air' ? 3.5 : 4.5) : 1.2,
+                sortOrder: matches ? 10 : 1
+            };
+        });
+
         if (filteredBounds.length > 0 && map) {
-            map.fitBounds(L.latLngBounds(filteredBounds), {
-                padding: [50, 50],
-                maxZoom: (mode === 'land' ? 9 : (mode === 'sea' ? 6 : 5))
+            window.CargoEarthMap.fitSmartBounds('full-tracking-map', filteredBounds, {
+                padding: 55,
+                maxZoom: (mode === 'land' ? 8.5 : (mode === 'sea' ? 5.5 : 4.8)),
+                globeZoom: 1.65
             });
         }
     };
 
-    // Reset View
     window.resetMapView = function() {
         focusRoute('ALL');
         filterByTransportMode('ALL');
     };
 
-    // Function to isolate, highlight, or reset routes on the map
     window.focusRoute = function(shipmentId) {
         const selector = document.getElementById('shipment-focus-selector');
-        
-        // Reset all chips styling
+        closeAllTrackingPopups();
+
         document.querySelectorAll('.route-chip').forEach(el => {
             el.classList.remove('bg-teal-600', 'text-white', 'font-bold', 'border-teal-700');
             el.classList.add('bg-white', 'text-slate-700', 'font-medium', 'border-slate-200');
@@ -443,29 +448,32 @@
                 chipAll.classList.add('bg-teal-600', 'text-white', 'font-bold', 'border-teal-700');
             }
 
-            // Restore ALL polylines and markers to full visibility
             mapShipmentsData.forEach(s => {
-                const sMode = s.carrier.transport_type;
-                if (shipmentPolylines[s.id]) {
-                    shipmentPolylines[s.id].setStyle({ opacity: 0.85, weight: (sMode === 'air' ? 3.5 : 4.5) });
-                }
                 const m = shipmentMarkers[s.id];
                 if (m) {
-                    if (m.origin) m.origin.setOpacity(1.0);
-                    if (m.destination) m.destination.setOpacity(1.0);
-                    if (m.vehicle) m.vehicle.setOpacity(1.0);
-                    if (m.waypoints) m.waypoints.forEach(w => w.setOpacity(1.0));
+                    setMarkerOpacity(m.origin, 1.0);
+                    setMarkerOpacity(m.destination, 1.0);
+                    setMarkerOpacity(m.vehicle, 1.0);
+                    if (m.waypoints) m.waypoints.forEach(w => setMarkerOpacity(w, 1.0));
                 }
             });
 
-            // Fit bounds to show ALL routes
-            if (allMapBounds.length > 0) {
-                map.fitBounds(L.latLngBounds(allMapBounds), { padding: [50, 50], maxZoom: 6 });
+            updateAllRouteFeatures((props) => ({
+                opacity: 0.88,
+                width: props.mode === 'air' ? 3.5 : 4.5,
+                sortOrder: 5
+            }));
+
+            if (allMapBounds.length > 0 && map) {
+                window.CargoEarthMap.fitSmartBounds('full-tracking-map', allMapBounds, {
+                    padding: 55,
+                    maxZoom: 5.5,
+                    globeZoom: 1.65
+                });
             }
             return;
         }
 
-        // Specific shipment selected
         const sId = parseInt(shipmentId, 10);
         if (selector) selector.value = sId;
 
@@ -475,41 +483,43 @@
             activeChip.classList.add('bg-teal-600', 'text-white', 'font-bold', 'border-teal-700');
         }
 
-        // HIGHLIGHT selected route & DIM others
         mapShipmentsData.forEach(s => {
             const isTarget = (s.id === sId);
-            if (shipmentPolylines[s.id]) {
-                if (isTarget) {
-                    shipmentPolylines[s.id].setStyle({ opacity: 1.0, weight: 6 });
-                    shipmentPolylines[s.id].bringToFront();
-                } else {
-                    shipmentPolylines[s.id].setStyle({ opacity: 0.12, weight: 1.5 });
-                }
-            }
             const m = shipmentMarkers[s.id];
             if (m) {
-                const targetOpacity = isTarget ? 1.0 : 0.15;
-                if (m.origin) m.origin.setOpacity(targetOpacity);
-                if (m.destination) m.destination.setOpacity(targetOpacity);
-                if (m.vehicle) m.vehicle.setOpacity(targetOpacity);
-                if (m.waypoints) m.waypoints.forEach(w => w.setOpacity(targetOpacity));
+                const targetOpacity = isTarget ? 1.0 : 0.14;
+                setMarkerOpacity(m.origin, targetOpacity);
+                setMarkerOpacity(m.destination, targetOpacity);
+                setMarkerOpacity(m.vehicle, targetOpacity);
+                if (m.waypoints) m.waypoints.forEach(w => setMarkerOpacity(w, targetOpacity));
             }
         });
 
-        // Zoom directly to target route bounds smoothly
-        if (shipmentBounds[sId] && shipmentBounds[sId].length > 0) {
-            map.fitBounds(L.latLngBounds(shipmentBounds[sId]), { padding: [70, 70], maxZoom: 8, animate: true, duration: 1.0 });
+        updateAllRouteFeatures((props) => {
+            const isTarget = Number(props.shipmentId) === sId;
+            return {
+                opacity: isTarget ? 1.0 : 0.12,
+                width: isTarget ? 6 : 1.5,
+                sortOrder: isTarget ? 20 : 1
+            };
+        });
+
+        if (shipmentBounds[sId] && shipmentBounds[sId].length > 0 && map) {
+            window.CargoEarthMap.fitSmartBounds('full-tracking-map', shipmentBounds[sId], {
+                padding: 75,
+                maxZoom: 7.5,
+                globeZoom: 2.2
+            });
         }
 
-        // Open vehicle popup or destination popup
         setTimeout(() => {
             const m = shipmentMarkers[sId];
             if (m && m.vehicle) {
-                m.vehicle.openPopup();
+                openMarkerPopup(m.vehicle);
             } else if (m && m.destination) {
-                m.destination.openPopup();
+                openMarkerPopup(m.destination);
             }
-        }, 400);
+        }, 700);
     };
 
     window.focusShipmentOnMap = function(shipmentId) {
@@ -520,90 +530,53 @@
         }
     };
 
-    document.addEventListener("DOMContentLoaded", function () {
-        // High-Quality Satellite Hybrid Basemap (Crisp Boundaries & Labels)
-        const esriSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 18,
-            attribution: 'Tiles &copy; Esri &mdash; Satellite'
-        });
+    window.panTrackingMap = function(dx, dy) {
+        window.CargoEarthMap.panBy('full-tracking-map', dx, dy);
+    };
 
-        const esriLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 18,
-            attribution: 'Labels &copy; Esri'
-        });
+    window.resetTrackingMapCenter = function() {
+        window.CargoEarthMap.resetView('full-tracking-map', [55.0, 15.0], 1.65);
+    };
 
-        const satelliteHybrid = L.layerGroup([esriSatellite, esriLabels]);
+    function renderTrackingShipments() {
+        if (!map) return;
+        const hoverTooltip = window.CargoEarthMap.ensureHoverTooltip('full-tracking-map');
 
-        const osmStreet = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; OpenStreetMap contributors'
-        });
-
-        const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 18,
-            attribution: 'Tiles &copy; Esri'
-        });
-
-        map = L.map('full-tracking-map', {
-            center: [15.0, 55.0],
-            zoom: 3,
-            layers: [satelliteHybrid],
-            dragging: true,
-            touchZoom: true,
-            scrollWheelZoom: true,
-            doubleClickZoom: true,
-            boxZoom: true,
-            tap: false,
-            keyboard: true,
-            inertia: true,
-            inertiaDeceleration: 3000
-        });
-
-        map.dragging.enable();
-        if (map.keyboard) map.keyboard.enable();
-
-        window.panTrackingMap = function(dx, dy) {
-            if (map) {
-                map.panBy([dx, dy], { animate: true, duration: 0.35 });
-            }
-        };
-
-        window.resetTrackingMapCenter = function() {
-            if (map) {
-                map.setView([15.0, 55.0], 3, { animate: true });
-            }
-        };
-
-        L.control.layers({
-            "Satelit Rapi (Hybrid)": satelliteHybrid,
-            "Satelit Murni": esriSatellite,
-            "Peta Jalan (OSM)": osmStreet,
-            "Esri Street Map": esriStreet
-        }, null, { position: 'topright' }).addTo(map);
-
-        setTimeout(() => { map.invalidateSize(); }, 250);
-        window.addEventListener('resize', () => { map.invalidateSize(); });
-
-        // RENDER EACH SHIPMENT ON THE MAP
-        mapShipmentsData.forEach((shipment, sIdx) => {
-            const mode = shipment.carrier.transport_type; // 'air', 'land', 'sea'
-            
-            // Mode-specific route colors: Air=Sky Blue, Sea=Marine Teal, Land=Warm Amber
+        mapShipmentsData.forEach((shipment) => {
+            const mode = shipment.carrier.transport_type;
             let routeColor = mode === 'air' ? '#0284c7' : (mode === 'sea' ? '#0d9488' : '#d97706');
             if (shipment.is_delayed) {
-                routeColor = '#e11d48'; // Red for delay
+                routeColor = '#e11d48';
             }
 
             shipmentMarkers[shipment.id] = { waypoints: [], color: routeColor };
             const thisShipmentBounds = [];
             const routeCoords = [];
 
+            const makeMarkerEl = (html) => {
+                const wrap = document.createElement('div');
+                wrap.className = 'cargopharma-marker-root';
+                wrap.innerHTML = html.trim();
+                return wrap;
+            };
+
+            const attachPopup = (marker, html) => {
+                const popup = new maplibregl.Popup({
+                    offset: 18,
+                    closeOnClick: true,
+                    className: 'cargopharma-popup',
+                    maxWidth: '290px'
+                }).setHTML(html);
+                trackingPopups.push(popup);
+                marker.setPopup(popup);
+            };
+
             // 1. ORIGIN MARKER
             if (shipment.origin && shipment.origin.lat && shipment.origin.lng) {
-                const originPt = [shipment.origin.lat, shipment.origin.lng];
-                routeCoords.push(originPt);
-                thisShipmentBounds.push(originPt);
-                allMapBounds.push(originPt);
+                const originLngLat = [Number(shipment.origin.lng), Number(shipment.origin.lat)];
+                routeCoords.push([Number(shipment.origin.lat), Number(shipment.origin.lng)]);
+                thisShipmentBounds.push(originLngLat);
+                allMapBounds.push(originLngLat);
 
                 const originSvg = mode === 'air'
                     ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg>'
@@ -611,135 +584,123 @@
                         ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>'
                         : '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>');
 
-                const originIconHtml = `
-                    <div class="relative group cursor-pointer flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 border-2 shadow-md text-white font-bold text-xs hover:scale-115 transition-transform" style="border-color: ${routeColor};">
+                const originEl = makeMarkerEl(`
+                    <div class="relative group cursor-pointer flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 border-2 shadow-md text-white font-bold text-xs hover:scale-110 transition-transform" style="border-color: ${routeColor};">
                         ${originSvg}
                     </div>
-                `;
+                `);
 
-                const originMarker = L.marker(originPt, {
-                    icon: L.divIcon({
-                        className: 'cargopharma-origin-marker',
-                        html: originIconHtml,
-                        iconSize: [28, 28],
-                        iconAnchor: [14, 14]
-                    })
-                }).addTo(map);
-
-                const originPopup = buildCargoPopupHtml(shipment, 'ORIGIN', shipment.origin);
-                originMarker.bindPopup(originPopup, { className: 'cargopharma-popup' });
+                const originMarker = new maplibregl.Marker({ element: originEl, anchor: 'center' })
+                    .setLngLat(originLngLat)
+                    .addTo(map);
+                attachPopup(originMarker, buildCargoPopupHtml(shipment, 'ORIGIN', shipment.origin));
                 shipmentMarkers[shipment.id].origin = originMarker;
             }
 
             // 2. INTERMEDIATE CHECKPOINTS
             const checkpointList = shipment.waypoints.filter(w => w.type === 'CHECKPOINT');
             checkpointList.forEach(cp => {
-                const cpPt = [cp.lat, cp.lng];
-                routeCoords.push(cpPt);
-                thisShipmentBounds.push(cpPt);
-                allMapBounds.push(cpPt);
+                const cpLngLat = [Number(cp.lng), Number(cp.lat)];
+                routeCoords.push([Number(cp.lat), Number(cp.lng)]);
+                thisShipmentBounds.push(cpLngLat);
+                allMapBounds.push(cpLngLat);
 
                 const cpSvg = mode === 'sea'
                     ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>'
                     : '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg>';
 
-                const cpIconHtml = `
-                    <div class="relative group cursor-pointer flex items-center justify-center w-6 h-6 rounded-full bg-slate-900 border-2 shadow-sm text-white text-[9px] hover:scale-115 transition-transform" style="border-color: ${routeColor};">
+                const cpEl = makeMarkerEl(`
+                    <div class="relative group cursor-pointer flex items-center justify-center w-6 h-6 rounded-full bg-slate-900 border-2 shadow-sm text-white text-[9px] hover:scale-110 transition-transform" style="border-color: ${routeColor};">
                         ${cpSvg}
                     </div>
-                `;
+                `);
 
-                const cpMarker = L.marker(cpPt, {
-                    icon: L.divIcon({
-                        className: 'cargopharma-cp-marker',
-                        html: cpIconHtml,
-                        iconSize: [24, 24],
-                        iconAnchor: [12, 12]
-                    })
-                }).addTo(map);
-
-                const cpPopup = buildCargoPopupHtml(shipment, 'CHECKPOINT', cp);
-                cpMarker.bindPopup(cpPopup, { className: 'cargopharma-popup' });
+                const cpMarker = new maplibregl.Marker({ element: cpEl, anchor: 'center' })
+                    .setLngLat(cpLngLat)
+                    .addTo(map);
+                attachPopup(cpMarker, buildCargoPopupHtml(shipment, 'CHECKPOINT', cp));
                 shipmentMarkers[shipment.id].waypoints.push(cpMarker);
             });
 
             // 3. DESTINATION MARKER
             if (shipment.destination && shipment.destination.lat && shipment.destination.lng) {
-                const destPt = [shipment.destination.lat, shipment.destination.lng];
-                routeCoords.push(destPt);
-                thisShipmentBounds.push(destPt);
-                allMapBounds.push(destPt);
+                const destLngLat = [Number(shipment.destination.lng), Number(shipment.destination.lat)];
+                routeCoords.push([Number(shipment.destination.lat), Number(shipment.destination.lng)]);
+                thisShipmentBounds.push(destLngLat);
+                allMapBounds.push(destLngLat);
 
                 const destSvg = mode === 'sea'
                     ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>'
                     : '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 
-                const destIconHtml = `
-                    <div class="relative group cursor-pointer flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 border-2 shadow-md text-white font-bold text-xs hover:scale-115 transition-transform" style="border-color: ${routeColor};">
+                const destEl = makeMarkerEl(`
+                    <div class="relative group cursor-pointer flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 border-2 shadow-md text-white font-bold text-xs hover:scale-110 transition-transform" style="border-color: ${routeColor};">
                         ${destSvg}
                     </div>
-                `;
+                `);
 
-                const destMarker = L.marker(destPt, {
-                    icon: L.divIcon({
-                        className: 'cargopharma-dest-marker',
-                        html: destIconHtml,
-                        iconSize: [28, 28],
-                        iconAnchor: [14, 14]
-                    })
-                }).addTo(map);
-
-                const destPopup = buildCargoPopupHtml(shipment, 'DESTINATION', shipment.destination);
-                destMarker.bindPopup(destPopup, { className: 'cargopharma-popup' });
+                const destMarker = new maplibregl.Marker({ element: destEl, anchor: 'center' })
+                    .setLngLat(destLngLat)
+                    .addTo(map);
+                attachPopup(destMarker, buildCargoPopupHtml(shipment, 'DESTINATION', shipment.destination));
                 shipmentMarkers[shipment.id].destination = destMarker;
             }
 
-            // 4. ROUTE POLYLINE (Realistic Highway OSRM, Great-Circle Aviation Arc, or Maritime Sea-Lane)
-            const polylinePoints = (shipment.route_geometry && shipment.route_geometry.length >= 2) 
-                ? shipment.route_geometry 
+            // 4. SPHERICAL ROUTE POLYLINE
+            const rawLatLngs = (shipment.route_geometry && shipment.route_geometry.length >= 2)
+                ? shipment.route_geometry
                 : routeCoords;
 
-            if (polylinePoints.length >= 2) {
-                const polyline = L.polyline(polylinePoints, {
-                    color: routeColor,
-                    weight: mode === 'air' ? 3.5 : 4.5,
-                    opacity: 0.85,
-                    dashArray: mode === 'air' ? '8, 8' : 'none'
-                }).addTo(map);
-
-                polyline.on('click', () => {
-                    focusRoute(shipment.id);
-                });
-
+            if (rawLatLngs.length >= 2) {
+                const sphericalLngLats = window.CargoEarthMap.interpolateGreatCircle(rawLatLngs);
                 const modeLabel = mode === 'air' ? 'Kargo Udara (Jalur Pesawat)' : (mode === 'sea' ? 'Kargo Laut (Jalur Kapal)' : 'Kargo Darat (Jalur Tol)');
-
-                polyline.bindTooltip(`
-                    <div class="text-xs font-semibold p-1">
+                const tooltipHtml = `
+                    <div class="text-xs font-semibold">
                         <span class="font-mono text-teal-300 font-bold">${shipment.shipment_number}</span><br>
                         <span class="text-[10px] text-slate-200">${modeLabel}</span><br>
                         ${shipment.origin.city} &rarr; ${shipment.destination.city}<br>
                         ${shipment.distance_km ? '<span class="text-[10px] text-teal-200 font-mono">Jarak: ' + Number(shipment.distance_km).toLocaleString('id-ID') + ' km</span><br>' : ''}
                         <span class="text-[10px] text-slate-300">Klik untuk fokus rute ini</span>
                     </div>
-                `, { sticky: true, className: 'cargopharma-tooltip' });
+                `;
 
-                shipmentPolylines[shipment.id] = polyline;
+                const feature = {
+                    type: 'Feature',
+                    properties: {
+                        shipmentId: shipment.id,
+                        mode: mode,
+                        color: routeColor,
+                        opacity: 0.88,
+                        width: mode === 'air' ? 3.5 : 4.5,
+                        sortOrder: 5,
+                        tooltipHtml: tooltipHtml
+                    },
+                    geometry: {
+                        type: 'LineString',
+                        coordinates: sphericalLngLats
+                    }
+                };
+
+                if (mode === 'air') {
+                    routeFeaturesDashed.push(feature);
+                } else {
+                    routeFeaturesSolid.push(feature);
+                }
             }
 
-            // 5. ACTIVE VEHICLE MARKER ON THE ROUTE
+            // 5. ACTIVE VEHICLE MARKER
             const vPos = shipment.current_vehicle_position;
             if (vPos && vPos.lat && vPos.lng) {
-                const vehiclePt = [vPos.lat, vPos.lng];
-                thisShipmentBounds.push(vehiclePt);
+                const vehicleLngLat = [Number(vPos.lng), Number(vPos.lat)];
+                thisShipmentBounds.push(vehicleLngLat);
 
                 const bearing = getBearing(vPos.lat, vPos.lng, vPos.target_lat, vPos.target_lng);
-
                 let vehicleHtml = '';
                 if (mode === 'air') {
                     vehicleHtml = `
                         <div class="relative group cursor-pointer">
                             <div class="absolute -inset-2 rounded-full opacity-40 animate-ping bg-sky-400"></div>
-                            <div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-slate-900 border-2 shadow-xl text-white transform hover:scale-120 transition-transform" style="border-color: #38bdf8;">
+                            <div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-slate-900 border-2 shadow-xl text-white transform hover:scale-110 transition-transform" style="border-color: #38bdf8;">
                                 <svg style="transform: rotate(${bearing}deg); transform-origin: center; color: #38bdf8;" class="w-5 h-5 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
                                 </svg>
@@ -753,7 +714,7 @@
                     vehicleHtml = `
                         <div class="relative group cursor-pointer">
                             <div class="absolute -inset-2 rounded-full opacity-40 animate-ping bg-amber-400"></div>
-                            <div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-slate-900 border-2 shadow-xl text-white transform hover:scale-120 transition-transform" style="border-color: #f59e0b;">
+                            <div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-slate-900 border-2 shadow-xl text-white transform hover:scale-110 transition-transform" style="border-color: #f59e0b;">
                                 <svg class="w-5 h-5 drop-shadow text-amber-400" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M18 18.5a1.5 1.5 0 0 1-1.5-1.5 1.5 1.5 0 0 1 1.5-1.5 1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5m1.5-9H17V12h4.5M6 18.5A1.5 1.5 0 0 1 4.5 17 1.5 1.5 0 0 1 6 15.5 1.5 1.5 0 0 1 7.5 17 1.5 1.5 0 0 1 6 18.5M20 8h-3V4H1v13h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-6l-3-3z"/>
                                 </svg>
@@ -767,7 +728,7 @@
                     vehicleHtml = `
                         <div class="relative group cursor-pointer">
                             <div class="absolute -inset-2 rounded-full opacity-40 animate-ping bg-teal-400"></div>
-                            <div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-slate-900 border-2 shadow-xl text-white transform hover:scale-120 transition-transform" style="border-color: #2dd4bf;">
+                            <div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-slate-900 border-2 shadow-xl text-white transform hover:scale-110 transition-transform" style="border-color: #2dd4bf;">
                                 <svg class="w-5 h-5 drop-shadow text-teal-300" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.64 2.62.99 4 .99h2v-2h-2M3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.32-.42-.58-.49L20 10.7V6c0-1.11-.89-2-2-2h-3V1h-2v3h-2V1H9v3H6c-1.11 0-2 .89-2 2v4.7l-1.3.35c-.26.07-.46.25-.58.49s-.14.52-.06.78L3.95 19z"/>
                                 </svg>
@@ -779,32 +740,125 @@
                     `;
                 }
 
-                const vehicleMarker = L.marker(vehiclePt, {
-                    icon: L.divIcon({
-                        className: 'cargopharma-vehicle-marker',
-                        html: vehicleHtml,
-                        iconSize: [36, 36],
-                        iconAnchor: [18, 18]
-                    }),
-                    zIndexOffset: 1000
-                }).addTo(map);
-
-                const vehiclePopup = buildCargoPopupHtml(shipment, 'VEHICLE', {
+                const vehicleEl = makeMarkerEl(vehicleHtml);
+                const vehicleMarker = new maplibregl.Marker({ element: vehicleEl, anchor: 'center' })
+                    .setLngLat(vehicleLngLat)
+                    .addTo(map);
+                vehicleMarker.getElement().style.zIndex = '20';
+                attachPopup(vehicleMarker, buildCargoPopupHtml(shipment, 'VEHICLE', {
                     container_temp: shipment.latest_event ? shipment.latest_event.container_temp : null
-                });
-                vehicleMarker.bindPopup(vehiclePopup, { className: 'cargopharma-popup' });
+                }));
                 shipmentMarkers[shipment.id].vehicle = vehicleMarker;
             }
 
             shipmentBounds[shipment.id] = thisShipmentBounds;
         });
 
-        // Fit map bounds
+        // Add GeoJSON layers for solid (sea/land) & dashed (air) spherical corridors
+        map.addSource('tracking-routes-solid', {
+            type: 'geojson',
+            data: { type: 'FeatureCollection', features: routeFeaturesSolid }
+        });
+        map.addLayer({
+            id: 'tracking-routes-solid-glow',
+            type: 'line',
+            source: 'tracking-routes-solid',
+            layout: { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'sortOrder'] },
+            paint: {
+                'line-color': ['get', 'color'],
+                'line-width': ['+', ['get', 'width'], 5],
+                'line-opacity': ['*', ['get', 'opacity'], 0.22],
+                'line-blur': 3
+            }
+        });
+        map.addLayer({
+            id: 'tracking-routes-solid-layer',
+            type: 'line',
+            source: 'tracking-routes-solid',
+            layout: { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'sortOrder'] },
+            paint: {
+                'line-color': ['get', 'color'],
+                'line-width': ['get', 'width'],
+                'line-opacity': ['get', 'opacity']
+            }
+        });
+
+        map.addSource('tracking-routes-dashed', {
+            type: 'geojson',
+            data: { type: 'FeatureCollection', features: routeFeaturesDashed }
+        });
+        map.addLayer({
+            id: 'tracking-routes-dashed-glow',
+            type: 'line',
+            source: 'tracking-routes-dashed',
+            layout: { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'sortOrder'] },
+            paint: {
+                'line-color': ['get', 'color'],
+                'line-width': ['+', ['get', 'width'], 4],
+                'line-opacity': ['*', ['get', 'opacity'], 0.20],
+                'line-blur': 3
+            }
+        });
+        map.addLayer({
+            id: 'tracking-routes-dashed-layer',
+            type: 'line',
+            source: 'tracking-routes-dashed',
+            layout: { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'sortOrder'] },
+            paint: {
+                'line-color': ['get', 'color'],
+                'line-width': ['get', 'width'],
+                'line-opacity': ['get', 'opacity'],
+                'line-dasharray': [2.4, 2.0]
+            }
+        });
+
+        ['tracking-routes-solid-layer', 'tracking-routes-dashed-layer'].forEach(layerId => {
+            map.on('mouseenter', layerId, () => {
+                map.getCanvas().style.cursor = 'pointer';
+            });
+            map.on('mousemove', layerId, (e) => {
+                if (hoverTooltip && e.features && e.features.length > 0) {
+                    hoverTooltip.show(e.point, e.features[0].properties.tooltipHtml);
+                }
+            });
+            map.on('mouseleave', layerId, () => {
+                map.getCanvas().style.cursor = '';
+                if (hoverTooltip) hoverTooltip.hide();
+            });
+            map.on('click', layerId, (e) => {
+                if (e.features && e.features.length > 0) {
+                    const sId = e.features[0].properties.shipmentId;
+                    if (sId) focusRoute(sId);
+                }
+            });
+        });
+
         if (allMapBounds.length > 0) {
-            map.fitBounds(L.latLngBounds(allMapBounds), { padding: [50, 50], maxZoom: 6 });
+            window.CargoEarthMap.fitSmartBounds('full-tracking-map', allMapBounds, {
+                padding: 55,
+                maxZoom: 5.5,
+                globeZoom: 1.65
+            });
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const earthCtx = window.CargoEarthMap.create('full-tracking-map', {
+            center: [55.0, 15.0],
+            zoom: 1.65,
+            minZoom: 0.6,
+            initialShape: 'globe',
+            initialBasemap: 'satellite-hybrid',
+            onReady: (m) => {
+                map = m;
+                renderTrackingShipments();
+            }
+        });
+
+        if (earthCtx && earthCtx.map) {
+            map = earthCtx.map;
         }
 
-        // Handle dropdown filter
         const focusSelector = document.getElementById('shipment-focus-selector');
         if (focusSelector) {
             focusSelector.addEventListener('change', function () {

@@ -1,7 +1,21 @@
 <?php
 
 use Illuminate\Support\Str;
-use Pdo\Mysql;
+
+$mysqlHost = trim((string) env('DB_HOST', '127.0.0.1'), " \t\n\r\0\x0B\"'");
+$isLocalMysqlHost = in_array($mysqlHost, ['127.0.0.1', 'localhost', '::1'], true);
+$defaultMysqlSslCa = $isLocalMysqlHost
+    ? null
+    : (file_exists(base_path('cacert.pem'))
+        ? base_path('cacert.pem')
+        : (file_exists('/etc/pki/tls/certs/ca-bundle.crt')
+            ? '/etc/pki/tls/certs/ca-bundle.crt'
+            : (file_exists('/etc/ssl/certs/ca-certificates.crt')
+                ? '/etc/ssl/certs/ca-certificates.crt'
+                : (file_exists('C:\\xampp2\\apache\\bin\\curl-ca-bundle.crt') ? 'C:\\xampp2\\apache\\bin\\curl-ca-bundle.crt' : null))));
+$mysqlSslOptions = extension_loaded('pdo_mysql') ? array_filter([
+    PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA', $defaultMysqlSslCa),
+]) : [];
 
 return [
 
@@ -47,7 +61,7 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
-            'host' => trim(env('DB_HOST', '127.0.0.1'), " \t\n\r\0\x0B\"'"),
+            'host' => $mysqlHost,
             'port' => trim((string) env('DB_PORT', '3306'), " \t\n\r\0\x0B\"'"),
             'database' => trim((env('DB_DATABASE') === 'cargotrace' || ! env('DB_DATABASE')) ? 'cargopharma' : env('DB_DATABASE', 'cargopharma'), " \t\n\r\0\x0B\"'"),
             'username' => trim(env('DB_USERNAME', 'root'), " \t\n\r\0\x0B\"'"),
@@ -59,15 +73,13 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA', file_exists(base_path('cacert.pem')) ? base_path('cacert.pem') : (file_exists('/etc/pki/tls/certs/ca-bundle.crt') ? '/etc/pki/tls/certs/ca-bundle.crt' : (file_exists('/etc/ssl/certs/ca-certificates.crt') ? '/etc/ssl/certs/ca-certificates.crt' : (file_exists('C:\\xampp2\\apache\\bin\\curl-ca-bundle.crt') ? 'C:\\xampp2\\apache\\bin\\curl-ca-bundle.crt' : null)))),
-            ]) : [],
+            'options' => $mysqlSslOptions,
         ],
 
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
-            'host' => env('DB_HOST', '127.0.0.1'),
+            'host' => $mysqlHost,
             'port' => env('DB_PORT', '3306'),
             'database' => env('DB_DATABASE', 'cargopharma'),
             'username' => env('DB_USERNAME', 'root'),
@@ -79,9 +91,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA', file_exists('/etc/pki/tls/certs/ca-bundle.crt') ? '/etc/pki/tls/certs/ca-bundle.crt' : (file_exists('/etc/ssl/certs/ca-certificates.crt') ? '/etc/ssl/certs/ca-certificates.crt' : (file_exists('C:\\xampp2\\apache\\bin\\curl-ca-bundle.crt') ? 'C:\\xampp2\\apache\\bin\\curl-ca-bundle.crt' : null))),
-            ]) : [],
+            'options' => $mysqlSslOptions,
         ],
 
         'pgsql' => [

@@ -123,46 +123,21 @@
             </div>
         </div>
 
-        <!-- Weather Map Container (100% Full Width) with Floating On-Demand Detail Drawer -->
-        <div class="relative w-full h-[520px] rounded-b-xl overflow-hidden bg-slate-100">
-            <!-- Full Width Interactive Leaflet Map -->
+        <!-- Weather Map Container (100% Full Width) with 3D Earth Globe & Floating Detail Drawer -->
+        <div class="relative w-full h-[540px] rounded-b-xl overflow-hidden earth-space-backdrop">
+            <!-- Full Width Interactive 3D Globe / Multi-Form Map -->
             <div id="weather-interactive-map" class="w-full h-full z-0"></div>
 
-            <!-- Floating Pan & Navigation D-Pad Controls -->
-            <div class="absolute top-3 left-14 z-[400] flex items-center gap-1 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-lg p-1 shadow-md">
-                <span class="text-[10px] font-bold text-slate-500 uppercase px-1.5 hidden sm:inline">Geser:</span>
-                <button type="button" onclick="panWeatherMap(0, -180)" title="Geser ke Atas"
-                    class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                    <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
-                </button>
-                <button type="button" onclick="panWeatherMap(0, 180)" title="Geser ke Bawah"
-                    class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                    <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
-                </button>
-                <button type="button" onclick="panWeatherMap(-180, 0)" title="Geser ke Kiri"
-                    class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                </button>
-                <button type="button" onclick="panWeatherMap(180, 0)" title="Geser ke Kanan"
-                    class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </button>
-                <div class="h-4 w-px bg-slate-200 mx-0.5"></div>
-                <button type="button" onclick="resetWeatherMapCenter()" title="Pusatkan Peta (Reset)"
-                    class="px-2 h-7 rounded bg-teal-50 hover:bg-teal-600 hover:text-white text-teal-800 flex items-center gap-1 transition-colors cursor-pointer text-xs font-semibold">
-                    <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
-                    <span class="text-[11px] hidden sm:inline">Pusat</span>
-                </button>
-            </div>
+            <x-earth-map-hud map-id="weather-interactive-map" pan-function="panWeatherMap" reset-function="resetWeatherMapCenter" />
 
             <!-- Floating Hint Badge (Visible initially, hides when country is clicked) -->
-            <div id="weather-map-hint" class="absolute bottom-4 left-4 z-10 px-3.5 py-2 rounded-xl bg-slate-900/85 backdrop-blur-md text-white text-xs border border-white/20 shadow-lg pointer-events-none flex items-center gap-2">
+            <div id="weather-map-hint" class="absolute bottom-4 left-4 z-[390] px-3.5 py-2 rounded-xl bg-slate-900/85 backdrop-blur-md text-white text-xs border border-teal-400/25 shadow-lg pointer-events-none flex items-center gap-2">
                 <i data-lucide="info" class="w-4 h-4 text-teal-400 shrink-0"></i>
-                <span class="text-[11px]">Bisa digeser bebas (drag) ke atas/bawah/kiri/kanan atau klik pin cuaca untuk detail.</span>
+                <span class="text-[11px]">Bumi 3D bisa diputar &amp; digeser bebas, ganti bentuk/gaya peta di kiri atas, atau klik pin cuaca untuk detail.</span>
             </div>
 
             <!-- Selected Country/Airport Floating Weather Drawer (Hidden on Initial Load, Appears ONLY on Click) -->
-            <div id="weather-detail-panel" class="hidden absolute top-4 right-4 z-20 w-80 sm:w-96 max-h-[480px] overflow-y-auto rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-2xl p-4 space-y-3 transition-all duration-300">
+            <div id="weather-detail-panel" class="hidden absolute top-4 right-4 z-[420] w-80 sm:w-96 max-h-[480px] overflow-y-auto rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-2xl p-4 space-y-3 transition-all duration-300">
                 <!-- Header with Close Button -->
                 <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                     <div class="flex items-center gap-2.5">
@@ -713,7 +688,9 @@
         if (el && main) {
             el.scrollIntoView({ behavior: 'smooth', block: 'start' });
             if (sectionId === 'peta-cuaca-section' && weatherMap) {
-                setTimeout(() => { weatherMap.invalidateSize(); }, 350);
+                setTimeout(() => {
+                    if (typeof weatherMap.resize === 'function') weatherMap.resize();
+                }, 350);
             }
         }
     }
@@ -874,74 +851,62 @@
     }
 
     // 3. WEATHER MAP & SELECTION FUNCTIONS
+    const weatherPopups = [];
+
+    function closeAllWeatherPopups() {
+        weatherPopups.forEach(p => {
+            if (p && p.isOpen()) p.remove();
+        });
+    }
+
     function initWeatherMap() {
-        weatherMap = L.map('weather-interactive-map', {
-            zoomControl: true,
-            attributionControl: false,
-            dragging: true,
-            touchZoom: true,
-            scrollWheelZoom: true,
-            doubleClickZoom: true,
-            boxZoom: true,
-            tap: false,
-            keyboard: true,
-            inertia: true,
-            inertiaDeceleration: 3000
-        }).setView([22.0, 15.0], 2);
-
-        weatherMap.dragging.enable();
-        if (weatherMap.keyboard) weatherMap.keyboard.enable();
-
-        const esriSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 18,
-            attribution: 'Tiles &copy; Esri'
+        const earthCtx = window.CargoEarthMap.create('weather-interactive-map', {
+            center: [20.0, 15.0],
+            zoom: 1.65,
+            minZoom: 0.6,
+            initialShape: 'globe',
+            initialBasemap: 'satellite-hybrid',
+            attributionControl: false
         });
-        const esriLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 18,
-            attribution: 'Labels &copy; Esri'
-        });
-        L.layerGroup([esriSatellite, esriLabels]).addTo(weatherMap);
-
-        setTimeout(() => { weatherMap.invalidateSize(); }, 300);
-        window.addEventListener('resize', () => { weatherMap.invalidateSize(); });
+        if (!earthCtx || !earthCtx.map) return;
+        weatherMap = earthCtx.map;
 
         function getWeatherSvg(iconName, sizeClass) {
             const cls = sizeClass || 'w-3.5 h-3.5';
-            const map = {
+            const svgMap = {
                 'sun': `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
                 'cloud-snow': `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 15h.01"/><path d="M8 19h.01"/><path d="M12 17h.01"/><path d="M12 21h.01"/><path d="M16 15h.01"/><path d="M16 19h.01"/></svg>`,
                 'cloud-rain': `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>`,
                 'cloud-lightning': `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></svg>`,
                 'cloud': `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`
             };
-            return map[iconName] || `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>`;
+            return svgMap[iconName] || `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>`;
         }
 
         weatherHubs.forEach((hub, index) => {
-            const markerColor = hub.risk_level === 'CRITICAL_HEAT' ? '#ef4444' : 
-                               (hub.risk_level === 'ELEVATED_HEAT' ? '#f59e0b' : 
+            const markerColor = hub.risk_level === 'CRITICAL_HEAT' ? '#ef4444' :
+                               (hub.risk_level === 'ELEVATED_HEAT' ? '#f59e0b' :
                                (hub.risk_level === 'FREEZE_RISK' ? '#06b6d4' : '#0d9488'));
 
             const countryCode = (hub.country_code || 'un').toLowerCase();
             const wxIconSvg = getWeatherSvg(hub.icon, 'w-3 h-3 shrink-0');
             const wxLargeSvg = getWeatherSvg(hub.icon, 'w-5 h-5 text-teal-300 shrink-0');
 
-            // Custom HTML Weather Marker directly visible on map
-            const customIcon = L.divIcon({
-                className: 'custom-weather-marker',
-                html: `<div class="cursor-pointer flex items-center gap-1.5 px-2 py-0.5 rounded-full text-white font-mono font-bold text-[11px] shadow-md border-2 border-white hover:scale-115 transition-transform" style="background:${markerColor}; box-shadow:0 3px 6px rgba(0,0,0,0.3); white-space:nowrap;">
-                        ${wxIconSvg}
-                        <span class="fi fi-${countryCode} fis rounded-xs shrink-0" style="width: 13px; height: 10px;"></span>
-                        <span>${Math.round(hub.temp)}°C</span>
-                       </div>`,
-                iconSize: [74, 26],
-                iconAnchor: [37, 13]
-            });
+            const markerWrap = document.createElement('div');
+            markerWrap.className = 'custom-weather-marker';
+            markerWrap.innerHTML = `<div class="cursor-pointer flex items-center gap-1.5 px-2 py-0.5 rounded-full text-white font-mono font-bold text-[11px] shadow-md border-2 border-white hover:scale-110 transition-transform" style="background:${markerColor}; box-shadow:0 3px 6px rgba(0,0,0,0.35); white-space:nowrap;">
+                    ${wxIconSvg}
+                    <span class="fi fi-${countryCode} fis rounded-xs shrink-0" style="width: 13px; height: 10px;"></span>
+                    <span>${Math.round(hub.temp)}°C</span>
+                   </div>`;
 
-            const marker = L.marker([hub.lat, hub.lon], { icon: customIcon }).addTo(weatherMap);
-
-            marker.bindPopup(`
-                <div style="font-family:'Inter',sans-serif; font-size:11px; padding:4px; min-width:215px; color:#e2e8f0;">
+            const popup = new maplibregl.Popup({
+                offset: 16,
+                closeOnClick: true,
+                className: 'cargopharma-popup',
+                maxWidth: '260px'
+            }).setHTML(`
+                <div style="font-family:'Inter',sans-serif; font-size:11px; padding:10px; min-width:215px; color:#e2e8f0;">
                     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; padding-bottom:5px; border-bottom:1px solid rgba(45,212,191,0.25);">
                         <strong style="font-size:13px; color:#f0fdfa; display:inline-flex; align-items:center; gap:6px;"><span class="fi fi-${countryCode} fis rounded-xs" style="width:16px;height:12px;"></span> ${hub.country}</strong>
                         <span style="font-size:10px; font-weight:bold; padding:1px 6px; border-radius:4px; background:rgba(20,184,166,0.22); color:#5eead4; border:1px solid rgba(45,212,191,0.35);">${hub.hub_code}</span>
@@ -964,9 +929,15 @@
                         <b style="color:#5eead4;">Panduan Suhu:</b> ${hub.cold_chain_guidance}
                     </div>
                 </div>
-            `, { className: 'cargopharma-popup' });
+            `);
+            weatherPopups.push(popup);
 
-            marker.on('click', function() {
+            const marker = new maplibregl.Marker({ element: markerWrap, anchor: 'center' })
+                .setLngLat([Number(hub.lon), Number(hub.lat)])
+                .setPopup(popup)
+                .addTo(weatherMap);
+
+            markerWrap.addEventListener('click', function() {
                 openWeatherPanel(index);
                 const sel = document.getElementById('airport-weather-selector');
                 if (sel) sel.value = index;
@@ -974,8 +945,6 @@
 
             weatherMarkers.push(marker);
         });
-
-        // Initially: detail panel remains hidden, world map is fully visible!
     }
 
     window.openWeatherPanel = function(index) {
@@ -994,20 +963,16 @@
         if (hint) hint.classList.remove('hidden');
         const sel = document.getElementById('airport-weather-selector');
         if (sel) sel.value = '';
-        if (weatherMap) weatherMap.closePopup();
+        closeAllWeatherPopups();
     };
 
     window.panWeatherMap = function(dx, dy) {
-        if (weatherMap) {
-            weatherMap.panBy([dx, dy], { animate: true, duration: 0.35 });
-        }
+        window.CargoEarthMap.panBy('weather-interactive-map', dx, dy);
     };
 
     window.resetWeatherMapCenter = function() {
-        if (weatherMap) {
-            weatherMap.setView([22.0, 15.0], 2, { animate: true });
-            closeWeatherPanel();
-        }
+        window.CargoEarthMap.resetView('weather-interactive-map', [20.0, 15.0], 1.65);
+        closeWeatherPanel();
     };
 
     window.focusAirportOnMap = function(index) {
@@ -1018,11 +983,15 @@
         const hub = weatherHubs[index];
         if (!hub || !weatherMap) return;
 
-        weatherMap.flyTo([hub.lat, hub.lon], 6, { duration: 1.2 });
+        closeAllWeatherPopups();
+        window.CargoEarthMap.flyTo('weather-interactive-map', [Number(hub.lon), Number(hub.lat)], 5.5, { duration: 1100 });
         if (weatherMarkers[index]) {
             setTimeout(() => {
-                weatherMarkers[index].openPopup();
-            }, 300);
+                const popup = weatherMarkers[index].getPopup();
+                if (popup && !popup.isOpen()) {
+                    weatherMarkers[index].togglePopup();
+                }
+            }, 650);
         }
 
         openWeatherPanel(index);
@@ -1075,16 +1044,17 @@
             const matches = (continent === 'ALL' || hub.continent === continent);
             const marker = weatherMarkers[idx];
             if (marker) {
+                const el = marker.getElement();
+                if (el) {
+                    el.style.opacity = matches ? '1.0' : '0.12';
+                    el.style.pointerEvents = matches ? 'auto' : 'none';
+                }
                 if (matches) {
-                    marker.setOpacity(1.0);
-                    continentBounds.push([hub.lat, hub.lon]);
-                } else {
-                    marker.setOpacity(0.12);
+                    continentBounds.push([Number(hub.lon), Number(hub.lat)]);
                 }
             }
         });
 
-        // Filter selector dropdown options & optgroups
         const sel = document.getElementById('airport-weather-selector');
         if (sel) {
             const optgroups = sel.querySelectorAll('optgroup');
@@ -1101,15 +1071,23 @@
             });
         }
 
-        if (continentBounds.length > 0 && weatherMap) {
-            weatherMap.fitBounds(L.latLngBounds(continentBounds), { padding: [50, 50], maxZoom: 5 });
+        if (weatherMap) {
+            if (continent === 'ALL') {
+                window.CargoEarthMap.resetView('weather-interactive-map', [20.0, 15.0], 1.65);
+            } else if (continentBounds.length > 0) {
+                window.CargoEarthMap.fitSmartBounds('weather-interactive-map', continentBounds, {
+                    padding: 55,
+                    maxZoom: 4.5,
+                    globeZoom: 2.3
+                });
+            }
         }
     };
 
     window.resetWeatherMap = function() {
         filterWeatherContinent('ALL');
         closeWeatherPanel();
-        weatherMap.setView([22.0, 15.0], 2);
+        window.CargoEarthMap.resetView('weather-interactive-map', [20.0, 15.0], 1.65);
     };
 
     // 4. CONTINENTAL NEWS FILTER FUNCTION

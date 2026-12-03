@@ -203,29 +203,10 @@
                     </div>
                 </div>
 
-                <div class="relative w-full h-[420px] overflow-hidden bg-slate-100">
+                <div class="relative w-full h-[450px] overflow-hidden earth-space-backdrop">
                     <div id="shipment-map" class="w-full h-full z-0"></div>
 
-                    <!-- Floating Pan & Navigation D-Pad Controls -->
-                    <div class="absolute top-3 left-14 z-[400] flex items-center gap-1 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-lg p-1 shadow-md">
-                        <span class="text-[10px] font-bold text-slate-500 uppercase px-1.5 hidden sm:inline">Geser:</span>
-                        <button type="button" onclick="panShipmentMap(0, -150)" title="Geser ke Atas"
-                            class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                            <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
-                        </button>
-                        <button type="button" onclick="panShipmentMap(0, 150)" title="Geser ke Bawah"
-                            class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                            <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
-                        </button>
-                        <button type="button" onclick="panShipmentMap(-150, 0)" title="Geser ke Kiri"
-                            class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                        </button>
-                        <button type="button" onclick="panShipmentMap(150, 0)" title="Geser ke Kanan"
-                            class="w-7 h-7 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold">
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
+                    <x-earth-map-hud map-id="shipment-map" pan-function="panShipmentMap" reset-function="recenterShipmentMap" />
                 </div>
             </div>
 
@@ -675,248 +656,233 @@
         const mapEl = document.getElementById('shipment-map');
         if (!mapEl) return;
 
-        const originLat = shipmentData.origin.lat;
-        const originLng = shipmentData.origin.lng;
-        const destLat = shipmentData.destination.lat;
-        const destLng = shipmentData.destination.lng;
+        const originLat = Number(shipmentData.origin.lat);
+        const originLng = Number(shipmentData.origin.lng);
+        const destLat = Number(shipmentData.destination.lat);
+        const destLng = Number(shipmentData.destination.lng);
 
-        // Tile Layers (High-resolution Satellite Hybrid with clean boundaries & labels)
-        const esriSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 18,
-            attribution: 'Tiles &copy; Esri &mdash; Satellite'
-        });
-
-        const esriLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 18,
-            attribution: 'Labels &copy; Esri'
-        });
-
-        const satelliteHybrid = L.layerGroup([esriSatellite, esriLabels]);
-
-        const osmStreet = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
-        });
-
-        const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 18,
-            attribution: 'Tiles &copy; Esri'
-        });
-
-        const map = L.map('shipment-map', {
-            center: [originLat, originLng],
-            zoom: 4,
-            dragging: true,
-            touchZoom: true,
-            scrollWheelZoom: true,
-            doubleClickZoom: true,
-            boxZoom: true,
-            tap: false,
-            keyboard: true,
-            inertia: true,
-            layers: [satelliteHybrid]
-        });
-
-        map.dragging.enable();
-        if (map.keyboard) map.keyboard.enable();
-
+        let map = null;
         window.panShipmentMap = function(dx, dy) {
-            if (map) {
-                map.panBy([dx, dy], { animate: true, duration: 0.3 });
-            }
+            window.CargoEarthMap.panBy('shipment-map', dx, dy);
         };
 
-        L.control.layers({
-            "Satelit Rapi (Hybrid)": satelliteHybrid,
-            "Satelit Murni": esriSatellite,
-            "Peta Jalan (OSM)": osmStreet,
-            "Esri Street": esriStreet
-        }, null, { position: 'topright' }).addTo(map);
+        const earthShipmentCtx = window.CargoEarthMap.create('shipment-map', {
+            center: [originLng, originLat],
+            zoom: 2.2,
+            minZoom: 0.6,
+            initialShape: 'globe',
+            initialBasemap: 'satellite-hybrid',
+            onReady: (m) => {
+                map = m;
+                renderShipmentCorridor(m);
+            }
+        });
 
-        // Force invalidation to avoid blank white canvas
-        setTimeout(() => { map.invalidateSize(); }, 150);
-        setTimeout(() => { map.invalidateSize(); }, 500);
-        window.addEventListener('resize', () => { map.invalidateSize(); });
+        if (earthShipmentCtx && earthShipmentCtx.map) {
+            map = earthShipmentCtx.map;
+        }
 
-        const s = shipmentData;
-        const mode = s.transport_type;
-        const svgPlane = '<svg class="w-4 h-4 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>';
-        const svgShip = '<svg class="w-4 h-4 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>';
-        const svgTruck = '<svg class="w-4 h-4 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>';
-        const svgAnchor = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>';
-        const svgPin = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
-        const svgAlert = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
-        const modeIcon = mode === 'air' ? svgPlane : (mode === 'sea' ? svgShip : svgTruck);
-        const originEmoji = mode === 'sea' ? svgAnchor : (mode === 'land' ? svgTruck : svgPlane);
-        const destEmoji = mode === 'sea' ? svgAnchor : svgPin;
-        const originTitle = mode === 'sea' ? 'Pelabuhan Muat Asal' : (mode === 'land' ? 'Gudang / Titik Asal' : 'Bandara / Titik Asal');
-        const destTitle = mode === 'sea' ? 'Pelabuhan Bongkar Tujuan' : (mode === 'land' ? 'Fasilitas / Titik Tujuan' : 'Bandara / Titik Tujuan');
-        const routeColor = s.is_delayed ? '#f59e0b' : (mode === 'sea' ? '#0d9488' : (mode === 'land' ? '#d97706' : '#0284c7'));
+        function renderShipmentCorridor(m) {
+            const s = shipmentData;
+            const mode = s.transport_type;
+            const svgPlane = '<svg class="w-4 h-4 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>';
+            const svgShip = '<svg class="w-4 h-4 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>';
+            const svgTruck = '<svg class="w-4 h-4 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>';
+            const svgAnchor = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>';
+            const svgPin = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+            const svgAlert = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+            const modeIcon = mode === 'air' ? svgPlane : (mode === 'sea' ? svgShip : svgTruck);
+            const originEmoji = mode === 'sea' ? svgAnchor : (mode === 'land' ? svgTruck : svgPlane);
+            const destEmoji = mode === 'sea' ? svgAnchor : svgPin;
+            const originTitle = mode === 'sea' ? 'Pelabuhan Muat Asal' : (mode === 'land' ? 'Gudang / Titik Asal' : 'Bandara / Titik Asal');
+            const destTitle = mode === 'sea' ? 'Pelabuhan Bongkar Tujuan' : (mode === 'land' ? 'Fasilitas / Titik Tujuan' : 'Bandara / Titik Tujuan');
+            const routeColor = s.is_delayed ? '#f59e0b' : (mode === 'sea' ? '#0d9488' : (mode === 'land' ? '#d97706' : '#0284c7'));
 
-        // Helper popup generator
-        function createPointPopup(nodeType, title, locationName, cityCountry, temp, timestamp) {
-            let tempHtml = '';
-            if (temp !== null && temp !== undefined) {
-                const isSafe = temp >= s.target_temp_min && temp <= s.target_temp_max;
-                tempHtml = `
-                    <div class="p-2 rounded bg-teal-50 border border-teal-200/80 flex items-center justify-between text-xs">
-                        <div>
-                            <span class="text-[10px] text-teal-800 font-semibold block">Suhu Kontainer:</span>
-                            <span class="font-mono font-bold text-sm text-teal-950">${temp}&deg;C</span>
-                            <span class="text-[10px] font-semibold ml-1 ${isSafe ? 'text-emerald-700' : 'text-rose-600'}">
-                                ${isSafe ? 'Batas Aman' : 'DI LUAR BATAS AMAN'}
+            function createPointPopup(nodeType, title, locationName, cityCountry, temp, timestamp) {
+                let tempHtml = '';
+                if (temp !== null && temp !== undefined) {
+                    const isSafe = temp >= s.target_temp_min && temp <= s.target_temp_max;
+                    tempHtml = `
+                        <div class="p-2 rounded bg-teal-50 border border-teal-200/80 flex items-center justify-between text-xs">
+                            <div>
+                                <span class="text-[10px] text-teal-800 font-semibold block">Suhu Kontainer:</span>
+                                <span class="font-mono font-bold text-sm text-teal-950">${temp}&deg;C</span>
+                                <span class="text-[10px] font-semibold ml-1 ${isSafe ? 'text-emerald-700' : 'text-rose-600'}">
+                                    ${isSafe ? 'Batas Aman' : 'DI LUAR BATAS AMAN'}
+                                </span>
+                            </div>
+                            <div class="text-right text-[10px] text-slate-500">
+                                <span class="block">Target:</span>
+                                <span class="font-mono font-bold text-slate-700">${s.target_temp_min}&deg;C ~ ${s.target_temp_max}&deg;C</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="font-sans text-slate-800 text-xs p-3 space-y-2 min-w-[240px]">
+                        <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
+                            <div class="flex items-center gap-1.5 font-bold text-slate-900">
+                                <span class="text-sm">${modeIcon}</span>
+                                <span class="font-mono text-xs text-teal-800 font-bold">${s.shipment_number}</span>
+                            </div>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${s.is_delayed ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
+                                ${s.current_status}
                             </span>
                         </div>
-                        <div class="text-right text-[10px] text-slate-500">
-                            <span class="block">Target:</span>
-                            <span class="font-mono font-bold text-slate-700">${s.target_temp_min}&deg;C ~ ${s.target_temp_max}&deg;C</span>
+
+                        <div class="text-[11px] text-slate-700 bg-slate-50 p-2 rounded border border-slate-200/80">
+                            <span class="text-[10px] uppercase font-bold text-teal-700 block">${title}</span>
+                            <div class="font-semibold text-slate-900">${locationName}</div>
+                            ${cityCountry ? `<div class="text-slate-500 text-[10px]">${cityCountry}</div>` : ''}
+                            ${timestamp ? `<div class="text-[10px] font-mono text-slate-400 mt-0.5">${timestamp}</div>` : ''}
+                        </div>
+
+                        <div class="space-y-0.5">
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Muatan Barang Medis</span>
+                            <div class="font-bold text-slate-900 text-xs">${s.product_name}</div>
+                            <div class="flex items-center gap-2 text-[11px] text-slate-600">
+                                <span>Kode Produksi: <b class="font-mono text-teal-900">${s.batch_number}</b></span>
+                                <span>&bull;</span>
+                                <span><b class="text-slate-800">${Number(s.quantity_vials).toLocaleString()} botol/kemasan</b></span>
+                            </div>
+                        </div>
+
+                        ${tempHtml}
+
+                        <div class="pt-1 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
+                            <span>Carrier: <b class="text-slate-700">${s.carrier_name}</b></span>
+                            <span class="uppercase font-mono font-semibold">${s.transport_type} FREIGHT</span>
                         </div>
                     </div>
                 `;
             }
 
-            return `
-                <div class="font-sans text-slate-800 text-xs p-3 space-y-2 min-w-[240px]">
-                    <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
-                        <div class="flex items-center gap-1.5 font-bold text-slate-900">
-                            <span class="text-sm">${modeIcon}</span>
-                            <span class="font-mono text-xs text-teal-800 font-bold">${s.shipment_number}</span>
-                        </div>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${s.is_delayed ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
-                            ${s.current_status}
-                        </span>
-                    </div>
+            const makeEl = (html) => {
+                const wrap = document.createElement('div');
+                wrap.className = 'cargopharma-marker-root';
+                wrap.innerHTML = html.trim();
+                return wrap;
+            };
 
-                    <div class="text-[11px] text-slate-700 bg-slate-50 p-2 rounded border border-slate-200/80">
-                        <span class="text-[10px] uppercase font-bold text-teal-700 block">${title}</span>
-                        <div class="font-semibold text-slate-900">${locationName}</div>
-                        ${cityCountry ? `<div class="text-slate-500 text-[10px]">${cityCountry}</div>` : ''}
-                        ${timestamp ? `<div class="text-[10px] font-mono text-slate-400 mt-0.5">${timestamp}</div>` : ''}
-                    </div>
+            const createPopup = (html) => new maplibregl.Popup({
+                offset: 18,
+                closeOnClick: true,
+                className: 'cargopharma-popup',
+                maxWidth: '300px'
+            }).setHTML(html);
 
-                    <div class="space-y-0.5">
-                        <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Muatan Barang Medis</span>
-                        <div class="font-bold text-slate-900 text-xs">${s.product_name}</div>
-                        <div class="flex items-center gap-2 text-[11px] text-slate-600">
-                            <span>Kode Produksi: <b class="font-mono text-teal-900">${s.batch_number}</b></span>
-                            <span>&bull;</span>
-                            <span><b class="text-slate-800">${Number(s.quantity_vials).toLocaleString()} botol/kemasan</b></span>
-                        </div>
-                    </div>
+            const routeCoords = [];
+            const boundLngLats = [];
 
-                    ${tempHtml}
+            // 1. Origin Marker
+            const originEl = makeEl(`<div class="w-8 h-8 rounded-full bg-teal-800 text-white flex items-center justify-center font-bold text-sm shadow-md border-2 border-white ring-2 ring-teal-900/30 cursor-pointer">${originEmoji}</div>`);
+            new maplibregl.Marker({ element: originEl, anchor: 'center' })
+                .setLngLat([originLng, originLat])
+                .setPopup(createPopup(createPointPopup('ORIGIN', originTitle, s.origin.name, `${s.origin.city}, ${s.origin.country}`, null, null)))
+                .addTo(m);
+            routeCoords.push([originLat, originLng]);
+            boundLngLats.push([originLng, originLat]);
 
-                    <div class="pt-1 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
-                        <span>Carrier: <b class="text-slate-700">${s.carrier_name}</b></span>
-                        <span class="uppercase font-mono font-semibold">${s.transport_type} FREIGHT</span>
-                    </div>
-                </div>
-            `;
-        }
+            // 2. Checkpoints
+            let lastValidCoord = null;
+            let lastCheckpointTemp = null;
+            let lastEventTime = null;
 
-        // Custom DivIcons
-        const originIcon = L.divIcon({
-            className: 'custom-map-icon',
-            html: `<div class="w-8 h-8 rounded-full bg-teal-800 text-white flex items-center justify-center font-bold text-sm shadow-md border-2 border-white ring-2 ring-teal-900/30">${originEmoji}</div>`,
-            iconSize: [32, 32],
-            iconAnchor: [16, 16]
-        });
+            s.tracking_events.forEach((ev) => {
+                if (ev.lat !== null && ev.lng !== null) {
+                    const evLat = Number(ev.lat);
+                    const evLng = Number(ev.lng);
+                    routeCoords.push([evLat, evLng]);
+                    boundLngLats.push([evLng, evLat]);
+                    lastValidCoord = [evLat, evLng];
+                    if (ev.container_temperature !== null) {
+                        lastCheckpointTemp = ev.container_temperature;
+                    }
+                    lastEventTime = ev.formatted_time;
 
-        const destIcon = L.divIcon({
-            className: 'custom-map-icon',
-            html: `<div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-md border-2 border-white ring-2 ring-emerald-900/30">${destEmoji}</div>`,
-            iconSize: [32, 32],
-            iconAnchor: [16, 16]
-        });
+                    const isAlert = ev.event_type === 'EXCEPTION_OCCURRED' || (ev.container_temperature !== null && (ev.container_temperature < s.target_temp_min || ev.container_temperature > s.target_temp_max));
+                    const cpEl = makeEl(`<div class="w-6 h-6 rounded-full ${isAlert ? 'bg-rose-600' : 'bg-teal-600'} text-white flex items-center justify-center text-xs shadow-md border-2 border-white font-bold cursor-pointer">${isAlert ? svgAlert : '<span class="w-2 h-2 rounded-full bg-white"></span>'}</div>`);
 
-        const vehicleIcon = L.divIcon({
-            className: 'custom-map-icon',
-            html: `<div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-teal-600 text-white shadow-xl text-base border-2 border-white ring-2 ring-teal-500/40"><span class="animate-ping absolute inset-0 rounded-full bg-teal-400 opacity-60"></span><span class="relative z-10">${modeIcon}</span></div>`,
-            iconSize: [36, 36],
-            iconAnchor: [18, 18]
-        });
-
-        const routeCoords = [];
-
-        // 1. Origin Marker
-        const originPopup = createPointPopup('ORIGIN', originTitle, s.origin.name, `${s.origin.city}, ${s.origin.country}`, null, null);
-        const originMarker = L.marker([originLat, originLng], { icon: originIcon }).addTo(map);
-        originMarker.bindPopup(originPopup);
-        routeCoords.push([originLat, originLng]);
-
-        // 2. Checkpoints
-        let lastValidCoord = null;
-        let lastCheckpointTemp = null;
-        let lastEventTime = null;
-
-        s.tracking_events.forEach((ev) => {
-            if (ev.lat !== null && ev.lng !== null) {
-                routeCoords.push([ev.lat, ev.lng]);
-                lastValidCoord = [ev.lat, ev.lng];
-                if (ev.container_temperature !== null) {
-                    lastCheckpointTemp = ev.container_temperature;
+                    new maplibregl.Marker({ element: cpEl, anchor: 'center' })
+                        .setLngLat([evLng, evLat])
+                        .setPopup(createPopup(createPointPopup(
+                            'CHECKPOINT',
+                            `${ev.status_snapshot || 'Titik Transit'}`,
+                            ev.location_name,
+                            ev.city,
+                            ev.container_temperature,
+                            ev.formatted_time
+                        )))
+                        .addTo(m);
                 }
-                lastEventTime = ev.formatted_time;
+            });
 
-                const isAlert = ev.event_type === 'EXCEPTION_OCCURRED' || (ev.container_temperature !== null && (ev.container_temperature < s.target_temp_min || ev.container_temperature > s.target_temp_max));
-                const cpIcon = L.divIcon({
-                    className: 'custom-map-icon',
-                    html: `<div class="w-6 h-6 rounded-full ${isAlert ? 'bg-rose-600' : 'bg-teal-600'} text-white flex items-center justify-center text-xs shadow-md border-2 border-white font-bold">${isAlert ? svgAlert : '<span class="w-2 h-2 rounded-full bg-white"></span>'}</div>`,
-                    iconSize: [24, 24],
-                    iconAnchor: [12, 12]
-                });
+            // 3. Destination Marker
+            const destEl = makeEl(`<div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-md border-2 border-white ring-2 ring-emerald-900/30 cursor-pointer">${destEmoji}</div>`);
+            new maplibregl.Marker({ element: destEl, anchor: 'center' })
+                .setLngLat([destLng, destLat])
+                .setPopup(createPopup(createPointPopup('DESTINATION', destTitle, s.destination.name, `${s.destination.city}, ${s.destination.country}`, null, null)))
+                .addTo(m);
+            routeCoords.push([destLat, destLng]);
+            boundLngLats.push([destLng, destLat]);
 
-                const cpPopup = createPointPopup(
-                    'CHECKPOINT',
-                    `${ev.status_snapshot || 'Titik Transit'}`,
-                    ev.location_name,
-                    ev.city,
-                    ev.container_temperature,
-                    ev.formatted_time
-                );
-
-                L.marker([ev.lat, ev.lng], { icon: cpIcon }).addTo(map).bindPopup(cpPopup);
+            // 4. Active Vehicle Marker
+            if (s.current_status === 'IN_TRANSIT' || s.current_status === 'PICKED_UP') {
+                const vehicleCoord = lastValidCoord || [(originLat + destLat) / 2, (originLng + destLng) / 2];
+                const vehicleEl = makeEl(`<div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-teal-600 text-white shadow-xl text-base border-2 border-white ring-2 ring-teal-500/40 cursor-pointer"><span class="animate-ping absolute inset-0 rounded-full bg-teal-400 opacity-60"></span><span class="relative z-10">${modeIcon}</span></div>`);
+                const vMarker = new maplibregl.Marker({ element: vehicleEl, anchor: 'center' })
+                    .setLngLat([Number(vehicleCoord[1]), Number(vehicleCoord[0])])
+                    .setPopup(createPopup(createPointPopup(
+                        'VEHICLE',
+                        `${modeIcon} Armada Kargo Aktif (${s.carrier_name})`,
+                        lastValidCoord ? 'Posisi Terakhir Terlaporkan' : 'En-Route Midpoint Corridor',
+                        `${s.origin.city} &rarr; ${s.destination.city}`,
+                        lastCheckpointTemp,
+                        lastEventTime || 'Live En-Route Telemetry'
+                    )))
+                    .addTo(m);
+                vMarker.getElement().style.zIndex = '20';
             }
-        });
 
-        // 3. Destination Marker
-        const destPopup = createPointPopup('DESTINATION', destTitle, s.destination.name, `${s.destination.city}, ${s.destination.country}`, null, null);
-        const destMarker = L.marker([destLat, destLng], { icon: destIcon }).addTo(map);
-        destMarker.bindPopup(destPopup);
-        routeCoords.push([destLat, destLng]);
+            // 5. Spherical Corridor Polyline
+            const sphericalCoords = window.CargoEarthMap.interpolateGreatCircle(routeCoords);
+            m.addSource('shipment-corridor', {
+                type: 'geojson',
+                data: {
+                    type: 'Feature',
+                    geometry: { type: 'LineString', coordinates: sphericalCoords }
+                }
+            });
+            m.addLayer({
+                id: 'shipment-corridor-glow',
+                type: 'line',
+                source: 'shipment-corridor',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: { 'line-color': routeColor, 'line-width': 8, 'line-opacity': 0.24, 'line-blur': 3 }
+            });
+            m.addLayer({
+                id: 'shipment-corridor-line',
+                type: 'line',
+                source: 'shipment-corridor',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: Object.assign(
+                    { 'line-color': routeColor, 'line-width': 3.8, 'line-opacity': 0.92 },
+                    mode !== 'land' ? { 'line-dasharray': [2.2, 1.8] } : {}
+                )
+            });
 
-        // 4. Active Vehicle Marker (if currently IN_TRANSIT or PICKED_UP)
-        if (s.current_status === 'IN_TRANSIT' || s.current_status === 'PICKED_UP') {
-            const vehicleCoord = lastValidCoord || [(originLat + destLat) / 2, (originLng + destLng) / 2];
-            const vehiclePopup = createPointPopup(
-                'VEHICLE',
-                `${modeIcon} Armada Kargo Aktif (${s.carrier_name})`,
-                lastValidCoord ? 'Posisi Terakhir Terlaporkan' : 'En-Route Midpoint Corridor',
-                `${s.origin.city} &rarr; ${s.destination.city}`,
-                lastCheckpointTemp,
-                lastEventTime || 'Live En-Route Telemetry'
-            );
+            window.recenterShipmentMap = function () {
+                if (boundLngLats.length > 0) {
+                    window.CargoEarthMap.fitSmartBounds('shipment-map', boundLngLats, {
+                        padding: 55,
+                        maxZoom: 7.5,
+                        globeZoom: 2.0
+                    });
+                }
+            };
 
-            const vMarker = L.marker(vehicleCoord, { icon: vehicleIcon, zIndexOffset: 1000 }).addTo(map);
-            vMarker.bindPopup(vehiclePopup);
-        }
-
-        // 5. Draw Flight / Sea / Ground Polyline Corridor
-        const polyline = L.polyline(routeCoords, {
-            color: routeColor,
-            weight: 3.5,
-            opacity: 0.85,
-            dashArray: mode === 'air' ? '8, 8' : (mode === 'sea' ? '6, 6' : null)
-        }).addTo(map);
-
-        window.recenterShipmentMap = function () {
-            if (polyline && routeCoords.length > 0) {
-                map.fitBounds(polyline.getBounds(), { padding: [50, 50], maxZoom: 8 });
-            }
-        };
-
-        if (routeCoords.length > 0) {
-            map.fitBounds(polyline.getBounds(), { padding: [50, 50], maxZoom: 8 });
+            window.recenterShipmentMap();
         }
 
         // 6. Live Geocoding Handler (Clean, Single Instance)
