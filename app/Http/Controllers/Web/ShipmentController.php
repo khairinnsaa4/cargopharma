@@ -36,7 +36,8 @@ class ShipmentController extends Controller
     public function index(Request $request)
     {
         $user = Auth::user();
-        $query = Shipment::with(['carrier', 'origin', 'destination', 'customer', 'exceptions']);
+        $query = Shipment::with(['carrier', 'origin', 'destination', 'customer', 'exceptions'])
+            ->whereHas('carrier', fn ($q) => $q->whereIn('transport_type', ['air', 'land']));
 
         if ($user->isCustomer()) {
             $query->where('customer_id', $user->id);

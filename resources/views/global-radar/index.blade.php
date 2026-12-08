@@ -559,6 +559,7 @@
                 <label class="text-xs font-semibold text-slate-700 block mb-1">Moda</label>
                 <select id="route-calc-mode" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs font-semibold text-slate-900 focus:outline-none focus:border-teal-600">
                     <option value="air" selected>Udara (Pesawat)</option>
+                    <option value="land">Darat (Truk)</option>
                 </select>
             </div>
 

@@ -16,7 +16,7 @@ class CarrierController extends Controller
             abort(403, 'Akses tidak diizinkan: Manajemen armada mitra kargo dibatasi khusus untuk personel logistik Bio Farma.');
         }
 
-        $carriers = Carrier::withCount(['shipments', 'shipments as active_shipments_count' => function ($q) {
+        $carriers = Carrier::whereIn('transport_type', ['air', 'land'])->withCount(['shipments', 'shipments as active_shipments_count' => function ($q) {
             $q->where('current_status', 'IN_TRANSIT');
         }, 'shipments as delayed_shipments_count' => function ($q) {
             $q->where('is_delayed', true);
@@ -35,7 +35,7 @@ class CarrierController extends Controller
         $validated = $request->validate([
             'code' => 'required|string|unique:carriers,code',
             'name' => 'required|string',
-            'transport_type' => 'required|string|in:air,land,sea',
+            'transport_type' => 'required|string|in:air,land',
             'contact_email' => 'nullable|email',
             'contact_phone' => 'nullable|string',
         ]);
@@ -54,7 +54,7 @@ class CarrierController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string',
-            'transport_type' => 'required|string|in:air,land,sea',
+            'transport_type' => 'required|string|in:air,land',
             'contact_email' => 'nullable|email',
             'contact_phone' => 'nullable|string',
             'is_active' => 'nullable|boolean',

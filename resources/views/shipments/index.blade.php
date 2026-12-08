@@ -106,7 +106,11 @@
                     <tr class="hover:bg-slate-50/80 transition-colors">
                         <td class="py-3.5 px-4 font-mono font-semibold text-slate-900">
                             <div class="flex items-center gap-1.5">
-                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200 inline-flex items-center gap-1" title="Kargo Udara"><i data-lucide="plane" class="w-3 h-3"></i> Udara</span>
+                                @if($shipment->carrier?->transport_type === 'land')
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1" title="Kargo Darat"><i data-lucide="truck" class="w-3 h-3"></i> Darat</span>
+                                @else
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200 inline-flex items-center gap-1" title="Kargo Udara"><i data-lucide="plane" class="w-3 h-3"></i> Udara</span>
+                                @endif
                                 <span>{{ $shipment->shipment_number }}</span>
                             </div>
                         </td>

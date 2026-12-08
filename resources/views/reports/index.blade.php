@@ -138,7 +138,11 @@
                     <tr class="hover:bg-slate-50/60 transition-colors">
                         <td class="py-3.5 px-4 font-semibold text-slate-900">
                             <div class="flex items-center gap-2">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200 inline-flex items-center gap-1"><i data-lucide="plane" class="w-3 h-3"></i> UDARA</span>
+                                @if(($cs['type'] ?? '') === 'land')
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1"><i data-lucide="truck" class="w-3 h-3"></i> DARAT</span>
+                                @else
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200 inline-flex items-center gap-1"><i data-lucide="plane" class="w-3 h-3"></i> UDARA</span>
+                                @endif
                                 <span>{{ $cs['name'] }}</span>
                             </div>
                         </td>
@@ -204,7 +208,11 @@
                         </td>
                         <td class="py-3.5 px-4">
                             <div class="flex items-center gap-1.5 font-medium text-slate-800">
-                                <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-400 shrink-0" title="Kargo Udara"></i>
+                                @if(($s->carrier->transport_type ?? '') === 'land')
+                                    <i data-lucide="truck" class="w-3.5 h-3.5 text-amber-400 shrink-0" title="Kargo Darat"></i>
+                                @else
+                                    <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-400 shrink-0" title="Kargo Udara"></i>
+                                @endif
                                 <span>{{ $s->carrier->name ?? '-' }}</span>
                             </div>
                         </td>

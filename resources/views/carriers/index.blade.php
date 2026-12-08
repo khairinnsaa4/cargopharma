@@ -34,16 +34,16 @@
         @foreach($carriers as $carrier)
         @php
             $mode = $carrier->transport_type;
-            $modeBadgeBg = $mode === 'air' ? 'bg-sky-50 text-sky-800 border-sky-200' : ($mode === 'sea' ? 'bg-teal-50 text-teal-800 border-teal-200' : 'bg-amber-50 text-amber-800 border-amber-200');
-            $modeLabel = $mode === 'air' ? 'Udara' : ($mode === 'sea' ? 'Laut' : 'Darat');
-            $modeIconName = $mode === 'air' ? 'plane' : ($mode === 'sea' ? 'ship' : 'truck');
-            $iconBg = $mode === 'air' ? 'bg-sky-50 text-sky-700 border-sky-100' : ($mode === 'sea' ? 'bg-teal-50 text-teal-700 border-teal-100' : 'bg-amber-50 text-amber-700 border-amber-100');
+            $modeBadgeBg = $mode === 'air' ? 'bg-sky-50 text-sky-800 border-sky-200' : 'bg-amber-50 text-amber-800 border-amber-200';
+            $modeLabel = $mode === 'air' ? 'Udara' : 'Darat';
+            $modeIconName = $mode === 'air' ? 'plane' : 'truck';
+            $iconBg = $mode === 'air' ? 'bg-sky-50 text-sky-700 border-sky-100' : 'bg-amber-50 text-amber-700 border-amber-100';
         @endphp
         <div class="carrier-card p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs space-y-3 transition-all" data-mode="{{ $mode }}">
             <div class="flex items-start justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-lg {{ $iconBg }} flex items-center justify-center shrink-0 border">
-                        <i data-lucide="{{ $mode === 'air' ? 'plane' : ($mode === 'sea' ? 'ship' : 'truck') }}" class="w-5 h-5"></i>
+                        <i data-lucide="{{ $mode === 'air' ? 'plane' : 'truck' }}" class="w-5 h-5"></i>
                     </div>
                     <div>
                         <h3 class="text-sm font-bold text-slate-900 leading-snug">{{ $carrier->name }}</h3>
