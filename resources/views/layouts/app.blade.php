@@ -728,7 +728,6 @@
 
     @php
         $authUser = Auth::user();
-        $unreadNotificationsCount = $authUser ? $authUser->notifications()->where('is_read', false)->count() : 0;
         $isShipmentsActive = request()->routeIs('shipments.index', 'shipments.show', 'shipments.create');
         $isOperationsActive = request()->routeIs('carriers.index', 'locations.index', 'reports.index');
         $isSystemActive = request()->routeIs('users.index', 'audit-logs.index');
@@ -900,17 +899,6 @@
                     <span class="hidden min-[1680px]:inline">Telemetry Live</span>
                 </div>
 
-                <!-- Notifications -->
-                <a href="{{ route('notifications.index') }}" title="Notifikasi"
-                    class="relative w-8 h-8 rounded-lg flex items-center justify-center transition-all shrink-0 {{ request()->routeIs('notifications.index') ? 'topbar-icon-btn-active' : 'topbar-icon-btn' }}">
-                    <i data-lucide="bell" class="w-4 h-4"></i>
-                    @if($unreadNotificationsCount > 0)
-                        <span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center shadow-xs">
-                            {{ $unreadNotificationsCount > 9 ? '9+' : $unreadNotificationsCount }}
-                        </span>
-                    @endif
-                </a>
-
                 <!-- User Profile Dropdown -->
                 <div class="relative pl-1.5 sm:pl-2 border-l border-teal-700/40" data-dropdown>
                     <button type="button" data-dropdown-toggle="nav-dropdown-user" aria-expanded="false" aria-haspopup="true"
@@ -933,19 +921,6 @@
                             </div>
                             <div class="text-[11px] text-slate-400 truncate mt-0.5">{{ $authUser->email }}</div>
                         </div>
-
-                        <a href="{{ route('notifications.index') }}"
-                            class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-all {{ request()->routeIs('notifications.index') ? 'topnav-dropdown-item-active' : 'topnav-dropdown-item' }}">
-                            <span class="flex items-center gap-2.5">
-                                <i data-lucide="bell" class="w-4 h-4 text-teal-400"></i>
-                                <span>Notifikasi</span>
-                            </span>
-                            @if($unreadNotificationsCount > 0)
-                                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white">{{ $unreadNotificationsCount }}</span>
-                            @endif
-                        </a>
-
-                        <div class="my-1 border-t border-teal-500/15"></div>
 
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf

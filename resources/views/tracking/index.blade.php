@@ -41,7 +41,7 @@
                     $seaCount = collect($mapShipmentsData)->where('carrier.transport_type', 'sea')->count();
                 @endphp
 
-                <!-- Transport Mode Buttons: ALL, AIR, LAND, SEA -->
+                <!-- Transport Mode Buttons: ALL, AIR -->
                 <div class="inline-flex items-center rounded-lg bg-slate-200/70 p-0.5 text-xs font-semibold">
                     <button type="button" onclick="filterByTransportMode('ALL')" id="tab-mode-ALL"
                         class="mode-tab-btn px-2.5 py-1 rounded-md bg-teal-600 text-white shadow-xs transition-all flex items-center gap-1 cursor-pointer">
@@ -50,14 +50,6 @@
                     <button type="button" onclick="filterByTransportMode('air')" id="tab-mode-air"
                         class="mode-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1 cursor-pointer">
                         <i data-lucide="plane" class="w-3.5 h-3.5"></i><span>Udara ({{ $airCount }})</span>
-                    </button>
-                    <button type="button" onclick="filterByTransportMode('land')" id="tab-mode-land"
-                        class="mode-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="truck" class="w-3.5 h-3.5"></i><span>Darat ({{ $landCount }})</span>
-                    </button>
-                    <button type="button" onclick="filterByTransportMode('sea')" id="tab-mode-sea"
-                        class="mode-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="ship" class="w-3.5 h-3.5"></i><span>Laut ({{ $seaCount }})</span>
                     </button>
                 </div>
             </div>

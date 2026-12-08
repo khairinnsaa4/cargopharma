@@ -162,8 +162,8 @@
                         <span class="text-[10px] text-slate-300 font-medium">Standar Medis WHO</span>
                     </div>
                     <div class="p-2.5 rounded-xl bg-slate-950/75 backdrop-blur-md border border-sky-500/30 text-center">
-                        <span class="block text-xs font-bold font-mono text-cyan-300">Multimodal</span>
-                        <span class="text-[10px] text-slate-300 font-medium">Udara, Darat &amp; Laut</span>
+                        <span class="block text-xs font-bold font-mono text-cyan-300">Kargo Pesawat</span>
+                        <span class="text-[10px] text-slate-300 font-medium">Jalur Udara Berpendingin</span>
                     </div>
                 </div>
             </div>

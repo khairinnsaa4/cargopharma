@@ -123,21 +123,21 @@
             </div>
         </div>
 
-        <!-- Weather Map Container (100% Full Width) with 3D Earth Globe & Floating Detail Drawer -->
-        <div class="relative w-full h-[540px] rounded-b-xl overflow-hidden earth-space-backdrop">
-            <!-- Full Width Interactive 3D Globe / Multi-Form Map -->
+        <!-- Weather Map Container (100% Full Width) with 2D Map & Floating Detail Drawer -->
+        <div class="relative w-full h-[540px] rounded-b-xl overflow-hidden bg-slate-950">
+            <!-- Full Width Interactive 2D Map -->
             <div id="weather-interactive-map" class="w-full h-full z-0"></div>
 
-            <x-earth-map-hud map-id="weather-interactive-map" pan-function="panWeatherMap" reset-function="resetWeatherMapCenter" />
+            <x-earth-map-hud map-id="weather-interactive-map" default-shape="horizon" pan-function="panWeatherMap" reset-function="resetWeatherMapCenter" />
 
             <!-- Floating Hint Badge (Visible initially, hides when country is clicked) -->
-            <div id="weather-map-hint" class="absolute bottom-4 left-4 z-[390] px-3.5 py-2 rounded-xl bg-slate-900/85 backdrop-blur-md text-white text-xs border border-teal-400/25 shadow-lg pointer-events-none flex items-center gap-2">
+            <div id="weather-map-hint" class="absolute bottom-4 left-4 z-[390] px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs border border-teal-400/25 shadow-lg pointer-events-none flex items-center gap-2">
                 <i data-lucide="info" class="w-4 h-4 text-teal-400 shrink-0"></i>
-                <span class="text-[11px]">Bumi 3D bisa diputar &amp; digeser bebas, ganti bentuk/gaya peta di kiri atas, atau klik pin cuaca untuk detail.</span>
+                <span class="text-[11px]">Peta cuaca bisa digeser &amp; diperbesar bebas, ganti gaya peta di kiri atas, atau klik pin cuaca untuk detail.</span>
             </div>
 
             <!-- Selected Country/Airport Floating Weather Drawer (Hidden on Initial Load, Appears ONLY on Click) -->
-            <div id="weather-detail-panel" class="hidden absolute top-4 right-4 z-[420] w-80 sm:w-96 max-h-[480px] overflow-y-auto rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-2xl p-4 space-y-3 transition-all duration-300">
+            <div id="weather-detail-panel" class="hidden absolute top-4 right-4 z-[420] w-80 sm:w-96 max-h-[480px] overflow-y-auto rounded-2xl bg-white border border-slate-200 shadow-2xl p-4 space-y-3 transition-all duration-300">
                 <!-- Header with Close Button -->
                 <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                     <div class="flex items-center gap-2.5">
@@ -559,8 +559,6 @@
                 <label class="text-xs font-semibold text-slate-700 block mb-1">Moda</label>
                 <select id="route-calc-mode" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs font-semibold text-slate-900 focus:outline-none focus:border-teal-600">
                     <option value="air" selected>Udara (Pesawat)</option>
-                    <option value="land">Darat (Truk)</option>
-                    <option value="sea">Laut (Kapal)</option>
                 </select>
             </div>
 
@@ -864,7 +862,7 @@
             center: [20.0, 15.0],
             zoom: 1.65,
             minZoom: 0.6,
-            initialShape: 'globe',
+            initialShape: 'horizon',
             initialBasemap: 'satellite-hybrid',
             attributionControl: false
         });

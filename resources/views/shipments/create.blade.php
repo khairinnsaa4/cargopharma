@@ -268,11 +268,11 @@
                     <button type="button" onclick="setETA(1)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
                         <i data-lucide="zap" class="w-3 h-3 text-amber-400"></i> 1 Hari (Pesawat Kilat)
                     </button>
-                    <button type="button" onclick="setETA(3)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
-                        <i data-lucide="plane" class="w-3 h-3 text-sky-400"></i> 3 Hari (Pesawat Reguler)
+                    <button type="button" onclick="setETA(2)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="plane" class="w-3 h-3 text-sky-400"></i> 2 Hari (Penerbangan Langsung)
                     </button>
-                    <button type="button" onclick="setETA(7)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
-                        <i data-lucide="ship" class="w-3 h-3 text-teal-400"></i> 7 Hari (Kapal Laut / Jalur Darat)
+                    <button type="button" onclick="setETA(4)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-teal-400"></i> 4 Hari (Pesawat Transit Hub)
                     </button>
                 </div>
 
@@ -342,7 +342,7 @@ const presets = {
         quantity_vials: 15000,
         doses_per_vial: 1,
         container_type: 'Lemari Pendingin Portabel Khusus Obat',
-        notes: 'Barang medis bernilai tinggi dan mudah pecah. Hindari guncangan keras selama perjalanan darat.'
+        notes: 'Barang medis bernilai tinggi dan mudah pecah. Pastikan pengamanan ULD di ruang kargo pesawat dan hindari guncangan saat bongkar muat.'
     },
     mrna: {
         shipment_number: 'CP-2026-AIR-' + Math.floor(100000 + Math.random() * 900000),

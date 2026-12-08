@@ -45,7 +45,7 @@
 
                 <p class="text-xs text-slate-300 leading-relaxed">
                     @if(Auth::user()->isAdmin())
-                        Pengawasan menyeluruh keamanan pengiriman barang medis, kinerja armada darat, laut, dan udara, serta catatan audit digital.
+                        Pengawasan menyeluruh keamanan pengiriman barang medis, kinerja maskapai kargo udara, serta catatan audit digital.
                     @elseif(Auth::user()->isOperator())
                         Pemantauan pengiriman barang medis, pengecekan suhu kotak pendingin, pelacakan titik transit, dan penanganan cepat saat cuaca ekstrem.
                     @else

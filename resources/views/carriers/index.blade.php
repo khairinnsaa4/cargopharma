@@ -7,23 +7,17 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
             <h1 class="text-xl font-bold text-slate-900 tracking-tight">Armada Mitra Logistik</h1>
-            <p class="text-xs text-slate-500">Mitra transportasi berpendingin jalur udara, laut, dan darat</p>
+            <p class="text-xs text-slate-500">Mitra maskapai kargo udara berpendingin (Pesawat Kargo Pharma)</p>
         </div>
 
         <div class="flex items-center gap-2">
-            <!-- Filter Tabs: ALL, AIR, SEA, LAND -->
+            <!-- Filter Tabs: ALL, AIR -->
             <div class="inline-flex items-center rounded-lg bg-slate-200/70 p-0.5 text-xs font-semibold">
                 <button type="button" onclick="filterCarriers('ALL')" id="carrier-tab-ALL" class="carrier-tab-btn px-2.5 py-1 rounded-md bg-teal-600 text-white shadow-xs transition-all cursor-pointer">
                     Semua ({{ count($carriers) }})
                 </button>
                 <button type="button" onclick="filterCarriers('air')" id="carrier-tab-air" class="carrier-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer inline-flex items-center gap-1">
-                    <i data-lucide="plane" class="w-3.5 h-3.5"></i> Udara ({{ $carriers->where('transport_type', 'air')->count() }})
-                </button>
-                <button type="button" onclick="filterCarriers('sea')" id="carrier-tab-sea" class="carrier-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer inline-flex items-center gap-1">
-                    <i data-lucide="ship" class="w-3.5 h-3.5"></i> Laut ({{ $carriers->where('transport_type', 'sea')->count() }})
-                </button>
-                <button type="button" onclick="filterCarriers('land')" id="carrier-tab-land" class="carrier-tab-btn px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition-all cursor-pointer inline-flex items-center gap-1">
-                    <i data-lucide="truck" class="w-3.5 h-3.5"></i> Darat ({{ $carriers->where('transport_type', 'land')->count() }})
+                    <i data-lucide="plane" class="w-3.5 h-3.5"></i> Pesawat Kargo ({{ $carriers->where('transport_type', 'air')->count() }})
                 </button>
             </div>
 
@@ -123,9 +117,7 @@
             <div>
                 <label class="block font-medium text-slate-700 mb-1">Moda Transportasi *</label>
                 <select name="transport_type" required class="w-full p-2 rounded-lg border border-slate-200 text-slate-800">
-                    <option value="air">Jalur Udara (Air Freight)</option>
-                    <option value="land">Jalur Darat (Ground Transport)</option>
-                    <option value="sea">Jalur Laut (Maritime Cargo)</option>
+                    <option value="air">Jalur Udara / Pesawat Kargo (Air Freight)</option>
                 </select>
             </div>
             <div>
@@ -169,9 +161,7 @@
             <div>
                 <label class="block font-medium text-slate-700 mb-1">Moda Transportasi *</label>
                 <select name="transport_type" id="edit-carrier-transport" required class="w-full p-2 rounded-lg border border-slate-200 text-slate-800">
-                    <option value="air">Jalur Udara (Air Freight)</option>
-                    <option value="land">Jalur Darat (Ground Transport)</option>
-                    <option value="sea">Jalur Laut (Maritime Cargo)</option>
+                    <option value="air">Jalur Udara / Pesawat Kargo (Air Freight)</option>
                 </select>
             </div>
             <div>

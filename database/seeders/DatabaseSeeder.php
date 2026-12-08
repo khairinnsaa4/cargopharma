@@ -84,12 +84,12 @@ class DatabaseSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        $landFleet = Carrier::create([
-            'code' => 'BF-COLDFLEET',
-            'name' => 'Bio Farma Refrigerated Convoy Fleet',
-            'transport_type' => 'land',
-            'contact_email' => 'fleet@biofarma.co.id',
-            'contact_phone' => '+62 22 203 3755',
+        $singaporeAir = Carrier::create([
+            'code' => 'SQ-PHARMA',
+            'name' => 'Singapore Airlines Cargo (THRUCOOL)',
+            'transport_type' => 'air',
+            'contact_email' => 'cargo_pharma@singaporeair.com.sg',
+            'contact_phone' => '+65 6542 5588',
             'is_active' => true,
         ]);
 
@@ -336,14 +336,14 @@ class DatabaseSeeder extends Seeder
             'container_type' => 'Kotak Pendingin Khusus 2°C - 8°C (Cool Box Medis)',
         ]);
 
-        // 7. SEED SHIPMENT 4: IN_TRANSIT LAND CONVOY (Refrigerated Truck Convoy)
+        // 7. SEED SHIPMENT 4: IN_TRANSIT (Air Freight: Bandung -> Soekarno-Hatta Int'l Airport Cargo Terminal)
         $shipment4 = Shipment::create([
             'shipment_number' => 'CT-BIO-2024-004',
             'customer_id' => $customerKemenkes->id,
-            'carrier_id' => $landFleet->id,
+            'carrier_id' => $garuda->id,
             'origin_location_id' => $bdoPlant->id,
             'destination_location_id' => $cgkAirport->id,
-            'cargo_type' => 'Vaksin Dasar Bayi 5-in-1 / Pentabio (Simpan Dingin)',
+            'cargo_type' => 'Vaksin Dasar Bayi 5-in-1 / Pentabio (Kargo Pesawat Berpendingin)',
             'target_temp_min' => 2.00,
             'target_temp_max' => 8.00,
             'total_weight_kg' => 1250.00,
@@ -356,7 +356,7 @@ class DatabaseSeeder extends Seeder
             'delay_duration_hours' => 0,
             'delay_severity' => 'NONE',
             'created_by' => $operator->id,
-            'notes' => 'Pengiriman darat Bandung ke Bandara Soekarno-Hatta menggunakan truk berpendingin.',
+            'notes' => 'Pengiriman kargo udara khusus menggunakan pesawat charter berpendingin Garuda Indonesia Cargo menuju Hub Internasional CGK.',
         ]);
 
         ShipmentItem::create([
@@ -367,20 +367,20 @@ class DatabaseSeeder extends Seeder
             'expiry_date' => Carbon::now()->addYears(2),
             'quantity_vials' => 85000,
             'doses_per_vial' => 5,
-            'container_type' => 'Truk Boks Berpendingin Aktif #FL-04',
+            'container_type' => 'Envirotainer RKN e1 Kontainer Pesawat #GA-04',
         ]);
 
         TrackingEvent::create([
             'shipment_id' => $shipment4->id,
             'location_id' => $bdoPlant->id,
             'event_type' => 'PICKED_UP',
-            'status_snapshot' => 'Dimuat ke armada truk berpendingin di Fasilitas Bio Farma Pasteur.',
+            'status_snapshot' => 'Dimuat ke kontainer udara Envirotainer RKN untuk penerbangan kargo GA-8210.',
             'event_time' => Carbon::now()->subHours(4),
             'recorded_lat' => -6.8995321,
             'recorded_lng' => 107.5976542,
             'ambient_temperature' => 26.5,
             'container_temperature' => 4.2,
-            'description' => 'Cold chain loading verified at +4.2°C. Pre-trip inspection passed.',
+            'description' => 'Air cargo cold-chain loading verified at +4.2°C. Pre-flight ULD inspection passed.',
             'created_by' => $operator->id,
         ]);
 
@@ -388,13 +388,13 @@ class DatabaseSeeder extends Seeder
             'shipment_id' => $shipment4->id,
             'location_id' => null,
             'event_type' => 'IN_TRANSIT',
-            'status_snapshot' => 'Konvoi melintas di Tol Cipularang KM 72 menuju Terminal Kargo CGK.',
+            'status_snapshot' => 'Pesawat kargo GA-8210 dalam penerbangan menuju Bandara Internasional Soekarno-Hatta (CGK).',
             'event_time' => Carbon::now()->subHours(1),
             'recorded_lat' => -6.5050,
             'recorded_lng' => 107.4520,
-            'ambient_temperature' => 31.0,
+            'ambient_temperature' => -18.0,
             'container_temperature' => 4.6,
-            'description' => 'Overland highway transit en-route to Jakarta. Temperature stably maintained at 4.6°C.',
+            'description' => 'Airborne flight telemetry active en-route to CGK Cargo Terminal. Temperature stably maintained at 4.6°C.',
             'created_by' => $operator->id,
         ]);
 

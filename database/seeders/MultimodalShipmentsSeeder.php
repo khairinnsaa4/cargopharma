@@ -67,7 +67,7 @@ class MultimodalShipmentsSeeder extends Seeder
         );
 
         // ---------------------------------------------------------------------
-        // 1. CARRIERS (LENGKAP: UDARA, LAUT & DARAT)
+        // 1. CARRIERS (KHUSUS MASKAPAI KARGO UDARA / AIR FREIGHT)
         // ---------------------------------------------------------------------
 
         // Udara (Air)
@@ -126,70 +126,35 @@ class MultimodalShipmentsSeeder extends Seeder
             ]
         );
 
-        // Laut (Sea)
-        $maersk = Carrier::updateOrCreate(
-            ['code' => 'MSK-PHARMA'],
+        $lufthansa = Carrier::updateOrCreate(
+            ['code' => 'LH-CARGO'],
             [
-                'name' => 'Maersk Line Pharma Reefer Container',
-                'transport_type' => 'sea',
-                'contact_email' => 'pharma.reefer@maersk.com',
-                'contact_phone' => '+45 33 63 33 63',
+                'name' => 'Lufthansa Cargo Cool/td',
+                'transport_type' => 'air',
+                'contact_email' => 'cool.pharma@dlh.de',
+                'contact_phone' => '+49 69 696 0',
                 'is_active' => true,
             ]
         );
 
-        $oneSea = Carrier::updateOrCreate(
-            ['code' => 'ONE-REEFER'],
+        $koreanAir = Carrier::updateOrCreate(
+            ['code' => 'KE-PHARMA'],
             [
-                'name' => 'ONE Ocean Network Express Cold-Chain',
-                'transport_type' => 'sea',
-                'contact_email' => 'pharma-care@one-line.com',
-                'contact_phone' => '+65 6899 9000',
+                'name' => 'Korean Air Cargo Pharma',
+                'transport_type' => 'air',
+                'contact_email' => 'pharma@koreanair.com',
+                'contact_phone' => '+82 2 2656 7114',
                 'is_active' => true,
             ]
         );
 
-        $cmaCgm = Carrier::updateOrCreate(
-            ['code' => 'CMA-PHARMA'],
+        $klmCargo = Carrier::updateOrCreate(
+            ['code' => 'KL-PHARMA'],
             [
-                'name' => 'CMA CGM Reefer Pharma Care',
-                'transport_type' => 'sea',
-                'contact_email' => 'reefer.pharma@cma-cgm.com',
-                'contact_phone' => '+33 4 88 91 90 00',
-                'is_active' => true,
-            ]
-        );
-
-        // Darat (Land)
-        $landFleet = Carrier::updateOrCreate(
-            ['code' => 'BF-COLDFLEET'],
-            [
-                'name' => 'Bio Farma Refrigerated Convoy Fleet',
-                'transport_type' => 'land',
-                'contact_email' => 'fleet@biofarma.co.id',
-                'contact_phone' => '+62 22 203 3755',
-                'is_active' => true,
-            ]
-        );
-
-        $kalbeCold = Carrier::updateOrCreate(
-            ['code' => 'KLB-COLD'],
-            [
-                'name' => 'Kalbe Cold-Chain Logistics',
-                'transport_type' => 'land',
-                'contact_email' => 'coldlogistics@kalbefarma.co.id',
-                'contact_phone' => '+62 21 4287 3888',
-                'is_active' => true,
-            ]
-        );
-
-        $posPharma = Carrier::updateOrCreate(
-            ['code' => 'POS-PHARMA'],
-            [
-                'name' => 'Pos Logistik Indonesia Pharma Express',
-                'transport_type' => 'land',
-                'contact_email' => 'pharma@poslogistik.co.id',
-                'contact_phone' => '+62 21 385 4000',
+                'name' => 'Air France KLM Martinair Cargo Pharma',
+                'transport_type' => 'air',
+                'contact_email' => 'pharma.ops@afklcargo.com',
+                'contact_phone' => '+31 20 649 9123',
                 'is_active' => true,
             ]
         );
@@ -398,57 +363,57 @@ class MultimodalShipmentsSeeder extends Seeder
         );
 
         // ---------------------------------------------------------------------
-        // 3. SHIPMENTS MULTIMODA (LAUT & DARAT TAMBAHAN)
+        // 3. SHIPMENTS KARGO UDARA / PESAWAT (INTERNATIONAL & DOMESTIC AIR FREIGHT)
         // ---------------------------------------------------------------------
 
-        // SHIPMENT 5 (LAUT / SEA): Jakarta Tanjung Priok -> Rotterdam via Singapore
+        // SHIPMENT 5 (UDARA / AIR): Jakarta CGK -> Frankfurt FRA via Singapore SIN
         $shipment5 = Shipment::updateOrCreate(
             ['shipment_number' => 'CT-BIO-2024-005'],
             [
                 'customer_id' => $customerUnicef->id,
-                'carrier_id' => $maersk->id,
-                'origin_location_id' => $priokPort->id,
-                'destination_location_id' => $rotterdamPort->id,
-                'cargo_type' => 'Stok Besar Vaksin Polio (Kontainer Pendingin Kapal Laut)',
+                'carrier_id' => $singaporeAir->id,
+                'origin_location_id' => $cgkAirport->id,
+                'destination_location_id' => $fraAirport->id,
+                'cargo_type' => 'Stok Besar Vaksin Polio (Kontainer Kargo Pesawat Aktif)',
                 'target_temp_min' => -25.00,
                 'target_temp_max' => -15.00,
-                'total_weight_kg' => 14800.00,
-                'total_volume_cbm' => 64.00,
-                'expected_departure' => Carbon::now()->subDays(6),
-                'expected_arrival' => Carbon::now()->addDays(12),
-                'actual_departure' => Carbon::now()->subDays(6),
+                'total_weight_kg' => 4800.00,
+                'total_volume_cbm' => 18.50,
+                'expected_departure' => Carbon::now()->subDays(1),
+                'expected_arrival' => Carbon::now()->addHours(10),
+                'actual_departure' => Carbon::now()->subDays(1),
                 'current_status' => 'IN_TRANSIT',
                 'is_delayed' => false,
                 'delay_duration_hours' => 0,
                 'delay_severity' => 'NONE',
                 'created_by' => $operator->id,
-                'notes' => 'Pengiriman jalur laut menggunakan kontainer pendingin aktif 40 kaki di kapal M/V Maersk Mc-Kinney Moller.',
+                'notes' => 'Pengiriman kargo udara menggunakan kontainer aktif Envirotainer RAP e2 di pesawat kargo Singapore Airlines SQ7980.',
             ]
         );
 
         ShipmentItem::updateOrCreate(
-            ['shipment_id' => $shipment5->id, 'item_code' => 'BF-BOPV-MARITIME'],
+            ['shipment_id' => $shipment5->id, 'item_code' => 'BF-BOPV-AIR-05'],
             [
-                'product_name' => 'Vaksin Polio Stok Utama Ekspor (Kemasan Kontainer Laut)',
-                'batch_number' => 'BF-2024-MAR-01',
+                'product_name' => 'Vaksin Polio Stok Utama Ekspor (Kemasan Kargo Udara)',
+                'batch_number' => 'BF-2024-AIR-05',
                 'expiry_date' => Carbon::now()->addYears(2),
-                'quantity_vials' => 450000,
+                'quantity_vials' => 250000,
                 'doses_per_vial' => 20,
-                'container_type' => 'Kontainer Kapal Pendingin 40ft #MSKU-902144',
+                'container_type' => 'Envirotainer RAP e2 Air Container #SQ-902144',
             ]
         );
 
         TrackingEvent::firstOrCreate(
             ['shipment_id' => $shipment5->id, 'event_type' => 'PICKED_UP'],
             [
-                'location_id' => $priokPort->id,
-                'status_snapshot' => 'Kontainer Reefer 40ft dimuat di Dermaga JICT Pelabuhan Tanjung Priok.',
-                'event_time' => Carbon::now()->subDays(6),
-                'recorded_lat' => -6.1022000,
-                'recorded_lng' => 106.8833000,
-                'ambient_temperature' => 31.5,
+                'location_id' => $cgkAirport->id,
+                'status_snapshot' => 'Kontainer udara RAP e2 dimuat ke pesawat kargo SQ7980 di Terminal Kargo Soekarno-Hatta.',
+                'event_time' => Carbon::now()->subDays(1),
+                'recorded_lat' => -6.1275000,
+                'recorded_lng' => 106.6537000,
+                'ambient_temperature' => 30.5,
                 'container_temperature' => -22.3,
-                'description' => 'Container plug-in verification completed at Jakarta International Container Terminal (JICT). Genset operational.',
+                'description' => 'Air cargo ULD loading verification completed at CGK Pharma Terminal. Active cooling unit nominal.',
                 'created_by' => $operator->id,
             ]
         );
@@ -456,14 +421,14 @@ class MultimodalShipmentsSeeder extends Seeder
         TrackingEvent::firstOrCreate(
             ['shipment_id' => $shipment5->id, 'event_type' => 'TRANSIT_HUB'],
             [
-                'location_id' => $psaSingapore->id,
-                'status_snapshot' => 'Kapal bersandar & inspeksi plug-in listrik di PSA Singapore Reefer Terminal.',
-                'event_time' => Carbon::now()->subDays(3),
-                'recorded_lat' => 1.2644000,
-                'recorded_lng' => 103.8222000,
+                'location_id' => $sinCoolport->id,
+                'status_snapshot' => 'Pesawat mendarat & transit pengisian baterai kontainer di Changi Coolport Singapore.',
+                'event_time' => Carbon::now()->subHours(14),
+                'recorded_lat' => 1.3644000,
+                'recorded_lng' => 103.9915000,
                 'ambient_temperature' => 29.8,
                 'container_temperature' => -21.8,
-                'description' => 'Transshipment crane transfer to European mainline vessel. Continuous telemetry link verified.',
+                'description' => 'Aircraft ULD transfer to wide-body freighter bound for Frankfurt (FRA). Telemetry link verified.',
                 'created_by' => $operator->id,
             ]
         );
@@ -472,65 +437,65 @@ class MultimodalShipmentsSeeder extends Seeder
             ['shipment_id' => $shipment5->id, 'event_type' => 'IN_TRANSIT'],
             [
                 'location_id' => null,
-                'status_snapshot' => 'Kapal melintas di Laut Arab mendekati Teluk Aden (Samudra Hindia).',
-                'event_time' => Carbon::now()->subHours(8),
-                'recorded_lat' => 11.4500000,
-                'recorded_lng' => 54.3000000,
-                'ambient_temperature' => 30.2,
+                'status_snapshot' => 'Pesawat kargo SQ7980 terbang di ketinggian FL380 melintasi Teluk Benggala.',
+                'event_time' => Carbon::now()->subHours(4),
+                'recorded_lat' => 14.4500000,
+                'recorded_lng' => 84.3000000,
+                'ambient_temperature' => -52.0,
                 'container_temperature' => -21.4,
-                'description' => 'Maritime satellite AIS telemetry: Speed 19.4 knots, course 285 deg. Compressor dual-redundancy operating normally.',
+                'description' => 'In-flight satellite telemetry: Altitude 38,000 ft, ground speed 490 knots. Compressor dual-redundancy normal.',
                 'created_by' => $operator->id,
             ]
         );
 
-        // SHIPMENT 6 (LAUT / SEA): Jakarta Tanjung Priok -> Lagos Apapa Wharf (Nigeria)
+        // SHIPMENT 6 (UDARA / AIR): Jakarta CGK -> Abuja ABV (Nigeria) via Dubai DXB
         $shipment6 = Shipment::updateOrCreate(
             ['shipment_number' => 'CT-BIO-2024-006'],
             [
                 'customer_id' => $customerKemenkes->id,
-                'carrier_id' => $oneSea->id,
-                'origin_location_id' => $priokPort->id,
-                'destination_location_id' => $lagosPort->id,
-                'cargo_type' => 'Alat Suntik Steril & Cairan Pelarut Vaksin (Jalur Laut)',
+                'carrier_id' => $qatar->id,
+                'origin_location_id' => $cgkAirport->id,
+                'destination_location_id' => $abvAirport->id,
+                'cargo_type' => 'Alat Suntik Steril & Cairan Pelarut Vaksin (Kargo Pesawat)',
                 'target_temp_min' => 2.00,
                 'target_temp_max' => 8.00,
-                'total_weight_kg' => 9600.00,
-                'total_volume_cbm' => 38.00,
-                'expected_departure' => Carbon::now()->subDays(4),
-                'expected_arrival' => Carbon::now()->addDays(16),
-                'actual_departure' => Carbon::now()->subDays(4),
+                'total_weight_kg' => 3600.00,
+                'total_volume_cbm' => 14.00,
+                'expected_departure' => Carbon::now()->subHours(18),
+                'expected_arrival' => Carbon::now()->addHours(14),
+                'actual_departure' => Carbon::now()->subHours(18),
                 'current_status' => 'IN_TRANSIT',
                 'is_delayed' => false,
                 'delay_duration_hours' => 0,
                 'delay_severity' => 'NONE',
                 'created_by' => $operator->id,
-                'notes' => 'Pengiriman langsung jalur laut menuju Afrika Barat dengan suhu dingin terjaga 2°C - 8°C.',
+                'notes' => 'Pengiriman kargo udara Qatar Airways Cargo Pharma menuju Afrika Barat dengan suhu dingin terjaga 2°C - 8°C.',
             ]
         );
 
         ShipmentItem::updateOrCreate(
-            ['shipment_id' => $shipment6->id, 'item_code' => 'BF-DILUENT-SEA'],
+            ['shipment_id' => $shipment6->id, 'item_code' => 'BF-DILUENT-AIR'],
             [
                 'product_name' => 'Paket Alat Suntik Medis & Cairan Pelarut Vaksin',
-                'batch_number' => 'BF-2024-SEA09',
+                'batch_number' => 'BF-2024-AIR09',
                 'expiry_date' => Carbon::now()->addYears(3),
-                'quantity_vials' => 320000,
+                'quantity_vials' => 180000,
                 'doses_per_vial' => 5,
-                'container_type' => 'Kontainer Kapal Pendingin 20ft #ONEE-419022',
+                'container_type' => 'Kontainer Pesawat Berpendingin RKN #QR-419022',
             ]
         );
 
         TrackingEvent::firstOrCreate(
             ['shipment_id' => $shipment6->id, 'event_type' => 'PICKED_UP'],
             [
-                'location_id' => $priokPort->id,
-                'status_snapshot' => 'Kontainer Reefer 20ft dimuat di Tanjung Priok.',
-                'event_time' => Carbon::now()->subDays(4),
-                'recorded_lat' => -6.1022000,
-                'recorded_lng' => 106.8833000,
-                'ambient_temperature' => 32.0,
+                'location_id' => $cgkAirport->id,
+                'status_snapshot' => 'Kontainer udara RKN dimuat ke pesawat kargo QR8955 di Bandara CGK.',
+                'event_time' => Carbon::now()->subHours(18),
+                'recorded_lat' => -6.1275000,
+                'recorded_lng' => 106.6537000,
+                'ambient_temperature' => 31.0,
                 'container_temperature' => 4.5,
-                'description' => 'Pre-cooling verified at +4.5C before departure.',
+                'description' => 'Pre-flight cooling verified at +4.5°C before takeoff.',
                 'created_by' => $operator->id,
             ]
         );
@@ -539,39 +504,39 @@ class MultimodalShipmentsSeeder extends Seeder
             ['shipment_id' => $shipment6->id, 'event_type' => 'IN_TRANSIT'],
             [
                 'location_id' => null,
-                'status_snapshot' => 'Kapal melintasi Selat Sunda menuju Samudra Hindia bagian barat.',
-                'event_time' => Carbon::now()->subHours(12),
-                'recorded_lat' => -6.0500000,
-                'recorded_lng' => 104.9000000,
-                'ambient_temperature' => 28.5,
+                'status_snapshot' => 'Pesawat kargo QR8955 terbang di atas Laut Arab menuju Afrika Barat.',
+                'event_time' => Carbon::now()->subHours(5),
+                'recorded_lat' => 16.0500000,
+                'recorded_lng' => 60.9000000,
+                'ambient_temperature' => -48.5,
                 'container_temperature' => 4.3,
-                'description' => 'Vessel ONE Apus en-route around Cape of Good Hope. Temperature securely maintained at 4.3°C.',
+                'description' => 'Cargo freighter cruising at FL360. Container temperature securely maintained at 4.3°C.',
                 'created_by' => $operator->id,
             ]
         );
 
-        // SHIPMENT 7 (DARAT / LAND): Bandung Pasteur -> Surabaya Dinkes via Tol Trans-Jawa
+        // SHIPMENT 7 (UDARA / AIR): Bandung -> Surabaya via Pesawat Kargo Domestik
         $shipment7 = Shipment::updateOrCreate(
             ['shipment_number' => 'CT-BIO-2024-007'],
             [
                 'customer_id' => $customerUnicef->id,
-                'carrier_id' => $landFleet->id,
+                'carrier_id' => $garuda->id,
                 'origin_location_id' => $bdoPlant->id,
                 'destination_location_id' => $surabayaDepot->id,
-                'cargo_type' => 'Vaksin Campak & Rubella (Ekspres Tol Trans-Jawa)',
+                'cargo_type' => 'Vaksin Campak & Rubella (Kargo Pesawat Ekspres)',
                 'target_temp_min' => 2.00,
                 'target_temp_max' => 8.00,
-                'total_weight_kg' => 1950.00,
-                'total_volume_cbm' => 7.80,
-                'expected_departure' => Carbon::now()->subHours(6),
-                'expected_arrival' => Carbon::now()->addHours(4),
-                'actual_departure' => Carbon::now()->subHours(6),
+                'total_weight_kg' => 1150.00,
+                'total_volume_cbm' => 4.80,
+                'expected_departure' => Carbon::now()->subHours(3),
+                'expected_arrival' => Carbon::now()->addHours(2),
+                'actual_departure' => Carbon::now()->subHours(3),
                 'current_status' => 'IN_TRANSIT',
                 'is_delayed' => false,
                 'delay_duration_hours' => 0,
                 'delay_severity' => 'NONE',
                 'created_by' => $operator->id,
-                'notes' => 'Pengiriman rutin program imunisasi Jawa Timur melalui Tol Trans-Jawa menggunakan truk berpendingin Unit #FL-08.',
+                'notes' => 'Pengiriman udara ekspres imunisasi Jawa Timur menggunakan pesawat Garuda Indonesia Cargo GA-318.',
             ]
         );
 
@@ -583,7 +548,7 @@ class MultimodalShipmentsSeeder extends Seeder
                 'expiry_date' => Carbon::now()->addYears(2),
                 'quantity_vials' => 120000,
                 'doses_per_vial' => 10,
-                'container_type' => 'Truk Pendingin Isuzu Giga Unit #FL-08',
+                'container_type' => 'Kontainer Kargo Pesawat AKE Pendingin #GA-08',
             ]
         );
 
@@ -591,13 +556,13 @@ class MultimodalShipmentsSeeder extends Seeder
             ['shipment_id' => $shipment7->id, 'event_type' => 'PICKED_UP'],
             [
                 'location_id' => $bdoPlant->id,
-                'status_snapshot' => 'Dimuat di Pabrik Bio Farma Pasteur Bandung.',
-                'event_time' => Carbon::now()->subHours(6),
+                'status_snapshot' => 'Selesai pengepakan kotak udara berpendingin dan dikirim ke terminal kargo pesawat.',
+                'event_time' => Carbon::now()->subHours(3),
                 'recorded_lat' => -6.8995321,
                 'recorded_lng' => 107.5976542,
                 'ambient_temperature' => 24.5,
                 'container_temperature' => 4.1,
-                'description' => 'Loading check passed at 4.1°C. Cold curtain deployed.',
+                'description' => 'Air cargo loading check passed at 4.1°C. Thermal blanket & logger sealed.',
                 'created_by' => $operator->id,
             ]
         );
@@ -606,13 +571,13 @@ class MultimodalShipmentsSeeder extends Seeder
             ['shipment_id' => $shipment7->id, 'event_type' => 'IN_TRANSIT'],
             [
                 'location_id' => $semarangTransit->id,
-                'status_snapshot' => 'Pemeriksaan suhu berkala di Rest Area Tol KM 424 Semarang.',
-                'event_time' => Carbon::now()->subHours(2),
+                'status_snapshot' => 'Pesawat kargo GA-318 melintas di wilayah udara Jawa Tengah menuju Bandara Juanda Surabaya.',
+                'event_time' => Carbon::now()->subHours(1),
                 'recorded_lat' => -7.0350000,
                 'recorded_lng' => 110.4200000,
-                'ambient_temperature' => 33.2,
+                'ambient_temperature' => -28.2,
                 'container_temperature' => 4.4,
-                'description' => 'Driver shift change and temperature logger verification. Thermoking compressor stable.',
+                'description' => 'In-flight telemetry active at FL290. Cabin cargo hold temperature stable at 4.4°C.',
                 'created_by' => $operator->id,
             ]
         );
@@ -684,28 +649,28 @@ class MultimodalShipmentsSeeder extends Seeder
             ]
         );
 
-        // SHIPMENT 9 (DARAT / LAND): Cikarang Plant -> Yogyakarta Regional Hub (Pos Logistik)
+        // SHIPMENT 9 (UDARA / AIR): Cikarang Plant -> Yogyakarta Hub via Pesawat Kargo
         $shipment9 = Shipment::updateOrCreate(
             ['shipment_number' => 'CT-BIO-2024-009'],
             [
                 'customer_id' => $customerUnicef->id,
-                'carrier_id' => $posPharma->id,
+                'carrier_id' => $garuda->id,
                 'origin_location_id' => $cikarangPlant->id,
                 'destination_location_id' => $yogyaHub->id,
-                'cargo_type' => 'Vaksin Bayi Pentabio & Perlengkapan Imunisasi Daerah',
+                'cargo_type' => 'Vaksin Bayi Pentabio & Perlengkapan Imunisasi Daerah (Kargo Pesawat)',
                 'target_temp_min' => 2.00,
                 'target_temp_max' => 8.00,
-                'total_weight_kg' => 1400.00,
-                'total_volume_cbm' => 5.20,
-                'expected_departure' => Carbon::now()->subHours(5),
-                'expected_arrival' => Carbon::now()->addHours(3),
-                'actual_departure' => Carbon::now()->subHours(5),
+                'total_weight_kg' => 980.00,
+                'total_volume_cbm' => 4.20,
+                'expected_departure' => Carbon::now()->subHours(3),
+                'expected_arrival' => Carbon::now()->addHours(1),
+                'actual_departure' => Carbon::now()->subHours(3),
                 'current_status' => 'IN_TRANSIT',
                 'is_delayed' => false,
                 'delay_duration_hours' => 0,
                 'delay_severity' => 'NONE',
                 'created_by' => $operator->id,
-                'notes' => 'Mobil boks pendingin Pos Logistik Pharma Express melalui Tol Cipali - Trans Jawa.',
+                'notes' => 'Pengiriman kargo udara Garuda Indonesia Cargo GA-204 menuju Bandara Internasional Yogyakarta (YIA).',
             ]
         );
 
@@ -717,7 +682,7 @@ class MultimodalShipmentsSeeder extends Seeder
                 'expiry_date' => Carbon::now()->addYears(2),
                 'quantity_vials' => 65000,
                 'doses_per_vial' => 5,
-                'container_type' => 'Truk Boks Pendingin #B-9144-PXZ',
+                'container_type' => 'Kontainer Kargo Pesawat RKN #GA-9144',
             ]
         );
 
@@ -725,13 +690,13 @@ class MultimodalShipmentsSeeder extends Seeder
             ['shipment_id' => $shipment9->id, 'event_type' => 'PICKED_UP'],
             [
                 'location_id' => $cikarangPlant->id,
-                'status_snapshot' => 'Pemeriksaan suhu muat di Gudang Pusat Cikarang.',
-                'event_time' => Carbon::now()->subHours(5),
+                'status_snapshot' => 'Pemeriksaan suhu pra-penerbangan dan pemuatan ke kargo pesawat di Terminal Kargo.',
+                'event_time' => Carbon::now()->subHours(3),
                 'recorded_lat' => -6.3262000,
                 'recorded_lng' => 107.1518000,
                 'ambient_temperature' => 29.5,
                 'container_temperature' => 4.3,
-                'description' => 'Loading audit completed.',
+                'description' => 'Air cargo loading & cold-chain pre-flight audit completed.',
                 'created_by' => $operator->id,
             ]
         );
@@ -740,13 +705,13 @@ class MultimodalShipmentsSeeder extends Seeder
             ['shipment_id' => $shipment9->id, 'event_type' => 'IN_TRANSIT'],
             [
                 'location_id' => null,
-                'status_snapshot' => 'Truk melintas di Tol Pejagan-Pemalang KM 294.',
-                'event_time' => Carbon::now()->subHours(1),
-                'recorded_lat' => -6.9100000,
-                'recorded_lng' => 109.1200000,
-                'ambient_temperature' => 32.1,
+                'status_snapshot' => 'Pesawat kargo GA-204 mengudara di ketinggian FL270 menuju Bandara Yogyakarta (YIA).',
+                'event_time' => Carbon::now()->subMinutes(40),
+                'recorded_lat' => -7.3500000,
+                'recorded_lng' => 109.4200000,
+                'ambient_temperature' => -22.1,
                 'container_temperature' => 4.5,
-                'description' => 'Real-time GPS tracker and thermal sensor transmitting normally.',
+                'description' => 'In-flight GPS & thermal sensor telemetry transmitting normally at +4.5°C.',
                 'created_by' => $operator->id,
             ]
         );
