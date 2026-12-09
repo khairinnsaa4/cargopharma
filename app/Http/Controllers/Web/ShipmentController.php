@@ -14,6 +14,7 @@ use App\Services\WeatherApiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class ShipmentController extends Controller
 {
@@ -179,13 +180,11 @@ class ShipmentController extends Controller
     public function create()
     {
         $user = Auth::user();
-        if ($user->isCustomer()) {
-            abort(403, 'Penerima tidak diizinkan untuk mendaftarkan pengiriman baru.');
-        }
-
-        $customers = User::where('role', 'customer')->get();
+        $customers = $user->isCustomer()
+            ? collect([$user])
+            : User::where('role', 'customer')->get();
         $carriers = Carrier::where('is_active', true)->whereIn('transport_type', ['air', 'land'])->get();
-        $locations = Location::all();
+        $locations = Location::orderBy('name')->get();
 
         return view('shipments.create', compact('customers', 'carriers', 'locations'));
     }
@@ -193,14 +192,14 @@ class ShipmentController extends Controller
     public function store(Request $request)
     {
         $user = Auth::user();
-        if ($user->isCustomer()) {
-            abort(403);
-        }
 
         $validated = $request->validate([
             'shipment_number' => 'required|string|unique:shipments,shipment_number',
-            'customer_id' => 'required|exists:users,id',
-            'carrier_id' => 'required|exists:carriers,id',
+            'customer_id' => $user->isCustomer() ? 'nullable' : 'required|exists:users,id',
+            'carrier_id' => [
+                'required',
+                Rule::exists('carriers', 'id')->whereIn('transport_type', ['air', 'land']),
+            ],
             'origin_location_id' => 'required|exists:locations,id',
             'destination_location_id' => 'required|exists:locations,id|different:origin_location_id',
             'cargo_type' => 'required|string',
@@ -231,10 +230,12 @@ class ShipmentController extends Controller
             'items.*.container_type' => 'nullable|string',
         ]);
 
-        DB::transaction(function () use ($validated, $user, $request, &$shipment) {
+        $resolvedCustomerId = $user->isCustomer() ? $user->id : $validated['customer_id'];
+
+        DB::transaction(function () use ($validated, $user, $request, $resolvedCustomerId, &$shipment) {
             $shipment = Shipment::create([
                 'shipment_number' => strtoupper($validated['shipment_number']),
-                'customer_id' => $validated['customer_id'],
+                'customer_id' => $resolvedCustomerId,
                 'carrier_id' => $validated['carrier_id'],
                 'origin_location_id' => $validated['origin_location_id'],
                 'destination_location_id' => $validated['destination_location_id'],

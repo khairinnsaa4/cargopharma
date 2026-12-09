@@ -7,21 +7,27 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <h1 class="text-xl font-bold text-stone-900 tracking-tight">Pelacakan</h1>
 
-        <form action="{{ route('tracking.index') }}" method="GET" class="flex items-center gap-2">
-            <div class="relative">
-                <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-2.5"></i>
-                <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari resi / AWB..." 
-                    class="pl-9 pr-3 py-1.5 rounded-lg border border-stone-200 bg-white text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-brand-600 font-mono w-48 sm:w-56 shadow-xs">
-            </div>
-            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs shadow-xs transition-colors">
-                Lacak
-            </button>
-            @if(request('q'))
-                <a href="{{ route('tracking.index') }}" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs font-semibold">
-                    Reset
-                </a>
-            @endif
-        </form>
+        <div class="flex flex-wrap items-center gap-2">
+            <form action="{{ route('tracking.index') }}" method="GET" class="flex items-center gap-2">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-2.5"></i>
+                    <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari resi / AWB..." 
+                        class="pl-9 pr-3 py-1.5 rounded-lg border border-stone-200 bg-white text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-brand-600 font-mono w-48 sm:w-56 shadow-xs">
+                </div>
+                <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs shadow-xs transition-colors">
+                    Lacak
+                </button>
+                @if(request('q'))
+                    <a href="{{ route('tracking.index') }}" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs font-semibold">
+                        Reset
+                    </a>
+                @endif
+            </form>
+            <a href="{{ route('shipments.create') }}" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs transition-all">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Buat Pengiriman</span>
+            </a>
+        </div>
     </div>
 
     <!-- INTERACTIVE TRACKING MAP (MULTIMODAL: UDARA & DARAT) -->

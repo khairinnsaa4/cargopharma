@@ -7,14 +7,12 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <h1 class="text-xl font-bold text-stone-900 tracking-tight">Pengiriman</h1>
 
-        @if(Auth::user()->isAdmin() || Auth::user()->isOperator())
         <div>
             <a href="{{ route('shipments.create') }}" class="px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs transition-all">
                 <i data-lucide="plus" class="w-4 h-4"></i>
                 <span>Buat Pengiriman</span>
             </a>
         </div>
-        @endif
     </div>
 
     <!-- FILTER BAR -->
@@ -34,8 +32,9 @@
             <div>
                 <label class="block font-medium text-stone-700 mb-1">Moda Rute</label>
                 <select name="transport_type" class="w-full px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-800 focus:outline-none focus:border-brand-600">
-                    <option value="">Semua Maskapai</option>
+                    <option value="">Semua Moda</option>
                     <option value="air" {{ request('transport_type') === 'air' ? 'selected' : '' }}>Pesawat Kargo (Udara)</option>
+                    <option value="land" {{ request('transport_type') === 'land' ? 'selected' : '' }}>Truk Pendingin (Darat)</option>
                 </select>
             </div>
 

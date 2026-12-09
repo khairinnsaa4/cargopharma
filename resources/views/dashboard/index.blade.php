@@ -131,7 +131,11 @@
                         <span>Pengiriman Baru</span>
                     </a>
                 @else
-                    <a href="{{ route('tracking.index') }}" class="px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs border border-brand-600 shadow-md shadow-sky-900/10 transition-all flex items-center gap-1.5">
+                    <a href="{{ route('shipments.create') }}" class="px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs border border-brand-600 shadow-md shadow-sky-900/10 transition-all flex items-center gap-1.5">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span>Buat Pengiriman</span>
+                    </a>
+                    <a href="{{ route('tracking.index') }}" class="px-3 py-2 rounded-lg bg-white/90 hover:bg-brand-50 text-brand-800 font-semibold text-xs border border-brand-200 transition-all flex items-center gap-1.5">
                         <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
                         <span>Lacak Vaksin Saya</span>
                     </a>

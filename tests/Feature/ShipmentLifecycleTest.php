@@ -213,4 +213,56 @@ class ShipmentLifecycleTest extends TestCase
         $response->assertSee('Portal Penerima Medis');
         $response->assertSee('Pengiriman Masuk');
     }
+
+    public function test_customer_can_create_own_shipment_and_cannot_assign_to_other_customer(): void
+    {
+        $otherCustomer = User::factory()->create(['role' => 'customer']);
+
+        $this->actingAs($this->customer)
+            ->get(route('shipments.create'))
+            ->assertOk();
+
+        $response = $this->actingAs($this->customer)->post(route('shipments.store'), [
+            'shipment_number' => 'SHP-CUST-2026-001',
+            'customer_id' => $otherCustomer->id,
+            'carrier_id' => $this->carrier->id,
+            'origin_location_id' => $this->origin->id,
+            'destination_location_id' => $this->destination->id,
+            'cargo_type' => 'Vaksin Khusus Pilihan Customer',
+            'target_temp_min' => 2.0,
+            'target_temp_max' => 8.0,
+            'total_weight_kg' => 250,
+            'total_volume_cbm' => 1.5,
+            'expected_departure' => Carbon::now()->addHour()->format('Y-m-d\TH:i'),
+            'expected_arrival' => Carbon::now()->addDays(2)->format('Y-m-d\TH:i'),
+            'notes' => 'Permintaan khusus customer',
+            'items' => [
+                [
+                    'product_name' => 'Vaksin Hepatitis B Custom',
+                    'batch_number' => 'CUST-LOT-01',
+                    'item_code' => 'CUST-HEPB-01',
+                    'quantity_vials' => 5000,
+                    'doses_per_vial' => 10,
+                    'expiry_date' => Carbon::now()->addYear()->format('Y-m-d'),
+                    'container_type' => 'Cool Box Medis 2°-8°C',
+                ],
+            ],
+        ]);
+
+        $shipment = Shipment::where('shipment_number', 'SHP-CUST-2026-001')->first();
+        $this->assertNotNull($shipment);
+        $response->assertRedirect(route('shipments.show', $shipment->id));
+
+        $this->assertSame($this->customer->id, $shipment->customer_id);
+        $this->assertSame($this->customer->id, $shipment->created_by);
+        $this->assertSame('CREATED', $shipment->current_status);
+
+        $this->actingAs($this->customer)
+            ->get(route('shipments.show', $shipment->id))
+            ->assertOk();
+
+        $this->actingAs($otherCustomer)
+            ->get(route('shipments.show', $shipment->id))
+            ->assertStatus(403);
+    }
 }

@@ -66,6 +66,17 @@
             </div>
         </div>
 
+        @if($errors->any())
+        <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-1">
+            <p class="font-bold flex items-center gap-1.5"><i data-lucide="alert-circle" class="w-4 h-4"></i> Periksa kembali isian formulir:</p>
+            <ul class="list-disc list-inside space-y-0.5">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+        @endif
+
         <form method="POST" action="{{ route('shipments.store') }}" class="space-y-6 text-xs">
             @csrf
 
@@ -84,17 +95,25 @@
                     </div>
                     <div>
                         <label class="block font-medium text-stone-700 mb-1">Penerima (Klien / Organisasi) *</label>
-                        <select name="customer_id" required class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800">
-                            @foreach($customers as $c)
-                            <option value="{{ $c->id }}" {{ old('customer_id') == $c->id ? 'selected' : '' }}>{{ $c->organization ?? $c->name }}</option>
-                            @endforeach
-                        </select>
+                        @if(Auth::user()->isCustomer())
+                            <input type="text" value="{{ Auth::user()->organization ?? Auth::user()->name }}" readonly
+                                class="w-full p-2.5 rounded-lg border border-stone-200 bg-stone-100 text-stone-700 font-semibold cursor-not-allowed">
+                            <input type="hidden" name="customer_id" value="{{ Auth::id() }}">
+                        @else
+                            <select name="customer_id" required class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800">
+                                @foreach($customers as $c)
+                                <option value="{{ $c->id }}" {{ old('customer_id') == $c->id ? 'selected' : '' }}>{{ $c->organization ?? $c->name }}</option>
+                                @endforeach
+                            </select>
+                        @endif
                     </div>
                     <div>
                         <label class="block font-medium text-stone-700 mb-1">Mitra Armada Kurir *</label>
                         <select name="carrier_id" required class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800">
                             @foreach($carriers as $car)
-                            <option value="{{ $car->id }}" {{ old('carrier_id') == $car->id ? 'selected' : '' }}>{{ $car->name }}</option>
+                            <option value="{{ $car->id }}" {{ old('carrier_id') == $car->id ? 'selected' : '' }}>
+                                [{{ $car->transport_type === 'land' ? 'DARAT' : 'UDARA' }}] {{ $car->name }}
+                            </option>
                             @endforeach
                         </select>
                     </div>
