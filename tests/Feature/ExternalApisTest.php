@@ -142,7 +142,7 @@ class ExternalApisTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Radar Global');
         $response->assertSee('Konversi Valas');
-        $response->assertSee('Peta Cuaca Tiap Negara');
-        $response->assertSee('Peringatan Logistik');
+        $response->assertSee('Peta Cuaca');
+        $response->assertSee('Berita Logistik');
     }
 }

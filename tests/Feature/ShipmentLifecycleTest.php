@@ -210,6 +210,7 @@ class ShipmentLifecycleTest extends TestCase
     {
         $response = $this->actingAs($this->customer)->get(route('dashboard'));
         $response->assertStatus(200);
-        $response->assertSee('Jadwal Kedatangan Konsinyasi Vaksin Saya');
+        $response->assertSee('Portal Penerima Medis');
+        $response->assertSee('Pengiriman Masuk');
     }
 }
