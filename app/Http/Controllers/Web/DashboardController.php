@@ -57,7 +57,7 @@ class DashboardController extends Controller
         ];
 
         // 2. Role-Tailored Metrics & Visualizations (Strict Data Integrity)
-        $carrierChartColors = ['#0d9488', '#059669', '#64748b', '#8b5cf6', '#f59e0b'];
+        $carrierChartColors = ['#0284C7', '#0EA5E9', '#38BDF8', '#0369A1', '#7DD3FC'];
 
         if ($isCustomer) {
             // Consignee (UNICEF): Cold-Chain Quality & Temperature Integrity
@@ -84,28 +84,28 @@ class DashboardController extends Controller
                 $carrierMetricValue = $complianceRate.'%';
                 $carrierMetricLabel = 'Integritas';
                 $carrierBenchmark = $complianceRate >= 95.0
-                    ? '<span class="text-emerald-600 font-semibold font-mono">Standar WHO: Terpenuhi (&gt; 95%)</span>'
+                    ? '<span class="text-brand-600 font-semibold font-mono">Standar WHO: Terpenuhi (&gt; 95%)</span>'
                     : '<span class="text-rose-600 font-semibold font-mono">Standar WHO: Sub-optimal (&lt; 95%)</span>';
 
                 $carrierChartLabels = ['Rentang Aman', 'Penyimpangan Suhu'];
                 $carrierChartData = [$complianceRate, max($excursionRate, 0.1)];
-                $carrierChartColors = ['#0d9488', '#f43f5e'];
+                $carrierChartColors = ['#0284C7', '#F43F5E'];
 
                 $carrierLegendItems = [
-                    ['label' => "Rentang Aman ({$inRangeCount}/{$totalValidReadings})", 'value' => $complianceRate.'%', 'color' => '#0d9488'],
-                    ['label' => 'Peringatan Suhu', 'value' => $excursionRate.'%', 'color' => '#f43f5e'],
+                    ['label' => "Rentang Aman ({$inRangeCount}/{$totalValidReadings})", 'value' => $complianceRate.'%', 'color' => '#0284C7'],
+                    ['label' => 'Peringatan Suhu', 'value' => $excursionRate.'%', 'color' => '#F43F5E'],
                 ];
             } else {
                 $carrierMetricValue = 'N/A';
                 $carrierMetricLabel = 'Belum Ada Data';
-                $carrierBenchmark = '<span class="text-slate-400 font-mono">Data Suhu Belum Tersedia (No Temperature Data Available)</span>';
+                $carrierBenchmark = '<span class="text-stone-400 font-mono">Data Suhu Belum Tersedia (No Temperature Data Available)</span>';
 
                 $carrierChartLabels = ['Belum Ada Data'];
                 $carrierChartData = [100];
-                $carrierChartColors = ['#cbd5e1'];
+                $carrierChartColors = ['#0284C7'];
 
                 $carrierLegendItems = [
-                    ['label' => 'Data Suhu Belum Tersedia', 'value' => 'N/A', 'color' => '#cbd5e1'],
+                    ['label' => 'Data Suhu Belum Tersedia', 'value' => 'N/A', 'color' => '#0284C7'],
                 ];
             }
         } elseif ($user->isOperator()) {
@@ -141,9 +141,9 @@ class DashboardController extends Controller
             if (empty($carrierChartData)) {
                 $carrierChartLabels = ['Tidak Ada Pengiriman Aktif'];
                 $carrierChartData = [100];
-                $carrierChartColors = ['#cbd5e1'];
+                $carrierChartColors = ['#0284C7'];
                 $carrierLegendItems = [
-                    ['label' => 'Tidak Ada Pengiriman Mitra', 'value' => '0', 'color' => '#cbd5e1'],
+                    ['label' => 'Tidak Ada Pengiriman Mitra', 'value' => '0', 'color' => '#0284C7'],
                 ];
             }
         } else {
@@ -152,7 +152,7 @@ class DashboardController extends Controller
             $carrierChartSubtitle = 'Distribusi insiden keterlambatan pengiriman antar mitra logistik';
             $carrierMetricValue = $averageDelayRate.'%';
             $carrierMetricLabel = 'Rata-rata Delay';
-            $carrierBenchmark = '<span class="text-emerald-600 font-semibold font-mono">&lt; Ambang Batas Aman 15%</span>';
+            $carrierBenchmark = '<span class="text-brand-600 font-semibold font-mono">&lt; Ambang Batas Aman 15%</span>';
 
             $carriers = Carrier::withCount(['shipments', 'shipments as delayed_count' => function ($q) {
                 $q->where('is_delayed', true);
@@ -179,9 +179,9 @@ class DashboardController extends Controller
             if (empty($carrierChartData)) {
                 $carrierChartLabels = ['Tidak Ada Pengiriman Aktif'];
                 $carrierChartData = [100];
-                $carrierChartColors = ['#cbd5e1'];
+                $carrierChartColors = ['#0284C7'];
                 $carrierLegendItems = [
-                    ['label' => 'Tidak Ada Pengiriman Mitra', 'value' => '0', 'color' => '#cbd5e1'],
+                    ['label' => 'Tidak Ada Pengiriman Mitra', 'value' => '0', 'color' => '#0284C7'],
                 ];
             }
         }
@@ -261,7 +261,7 @@ class DashboardController extends Controller
             $activeDispatchQueue = Shipment::with(['origin', 'destination', 'carrier', 'latestTrackingEvent', 'items'])
                 ->whereIn('current_status', ['PICKED_UP', 'IN_TRANSIT', 'OUT_FOR_DELIVERY'])
                 ->latest()
-                ->take(6)
+                ->take(3)
                 ->get();
         } elseif ($isCustomer) {
             $customerVials = (int) ShipmentItem::whereHas('shipment', function ($q) use ($user) {
@@ -278,7 +278,7 @@ class DashboardController extends Controller
                 ->where('customer_id', $user->id)
                 ->whereIn('current_status', ['PICKED_UP', 'IN_TRANSIT', 'OUT_FOR_DELIVERY'])
                 ->latest()
-                ->take(5)
+                ->take(3)
                 ->get();
         }
 

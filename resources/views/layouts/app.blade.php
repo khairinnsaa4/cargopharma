@@ -19,21 +19,69 @@
                 extend: {
                     colors: {
                         clinical: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            200: '#99f6e4',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
-                            800: '#115e59',
-                            900: '#134e4a',
-                            950: '#042f2e',
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            200: '#BAE6FD',
+                            300: '#7DD3FC',
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                            800: '#075985',
+                            900: '#0C4A6E',
+                            950: '#082F49',
                         },
                         brand: {
-                            50: '#f0fdfa',
-                            500: '#0d9488',
-                            600: '#0f766e',
-                            700: '#115e59',
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            200: '#BAE6FD',
+                            300: '#7DD3FC',
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                            800: '#075985',
+                            900: '#0C4A6E',
+                            950: '#082F49',
+                        },
+                        stone: {
+                            50: '#FAFAF9',
+                            100: '#F5F5F4',
+                            200: '#E7E5E4',
+                            300: '#D6D3D1',
+                            400: '#A8A29E',
+                            500: '#78716C',
+                            600: '#57534E',
+                            700: '#44403C',
+                            800: '#292524',
+                            900: '#1C1917',
+                            950: '#0C0A09',
+                        },
+                        amber: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            200: '#FDE68A',
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309',
+                            800: '#92400E',
+                            900: '#78350F',
+                            950: '#451A03',
+                        },
+                        rose: {
+                            50: '#FFF1F2',
+                            100: '#FFE4E6',
+                            200: '#FECDD3',
+                            300: '#FDA4AF',
+                            400: '#FB7185',
+                            500: '#F43F5E',
+                            600: '#E11D48',
+                            700: '#BE123C',
+                            800: '#9F1239',
+                            900: '#881337',
+                            950: '#4C0519',
                         }
                     },
                     fontFamily: {
@@ -68,70 +116,105 @@
         body { font-family: 'Inter', 'Twemoji Country Flags', sans-serif; }
         .font-mono { font-family: 'JetBrains Mono', 'Twemoji Country Flags', monospace; }
 
-        /* ── Animated background: teal gradient + particle network ── */
-        @keyframes bgShift {
-            0%   { background-position: 0% 50%, 100% 50%, 50% 0%, 0 0, 0 0; }
-            50%  { background-position: 100% 50%, 0% 50%, 50% 100%, 0 0, 0 0; }
-            100% { background-position: 0% 50%, 100% 50%, 50% 0%, 0 0, 0 0; }
+        /* ── White and light-blue theme ── */
+        :root {
+            --bg-main: #F8FAFC;
+            --bg-surface: #FFFFFF;
+            --border-subtle: #DBEAFE;
+            --brand-primary: #0284C7;
+            --brand-soft: #F0F9FF;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            --accent-brand: #38BDF8;
+            --accent-crimson: #C83E3B;
+        }
+
+        html, body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
         }
 
         .main-bg {
             position: relative;
-            background-color: #04070d;
-            background-image:
-                radial-gradient(ellipse 70% 55% at 10% 8%,  rgba(14, 165, 233, 0.16) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 50% at 90% 90%, rgba(245, 158, 11, 0.11) 0%, transparent 58%),
-                radial-gradient(ellipse 48% 42% at 50% 45%, rgba(37, 99, 235, 0.10) 0%, transparent 66%),
-                linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
-            background-size: 200% 200%, 200% 200%, 160% 160%, 48px 48px, 48px 48px;
-            background-attachment: fixed;
-            animation: bgShift 16s ease-in-out infinite;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            isolation: isolate;
         }
 
-        /* Canvas particle network — fixed behind everything */
         #bg-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
+            display: none;
         }
 
-        /* Konten di atas canvas tanpa menjebak modal z-50 di dalam stacking context <main> */
         header.topbar {
             position: sticky;
             top: 0;
             z-index: 30;
+            background: #FFFFFF;
+            border-bottom: 1px solid #DBEAFE;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
         }
+
         .app-shell-content {
             position: relative;
+            z-index: 1;
         }
+
+        @keyframes ambientDrift {
+            from { transform: translate3d(-1.5%, 0, 0) scale(1); }
+            to { transform: translate3d(1.5%, -2%, 0) scale(1.08); }
+        }
+
+        .site-ambient-background,
+        .site-ambient-glow {
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 18% 28%, rgba(56, 189, 248, 0.12), transparent 38%),
+                radial-gradient(ellipse at 78% 72%, rgba(147, 197, 253, 0.12), transparent 42%);
+            animation: ambientDrift 28s ease-in-out infinite alternate;
+        }
+
+        .site-ambient-background {
+            position: fixed;
+            inset: -8%;
+            z-index: 0;
+        }
+
+        .site-ambient-glow {
+            position: absolute;
+            inset: -8%;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .site-ambient-background,
+            .site-ambient-glow {
+                animation: none;
+            }
+        }
+
         main [id] {
             scroll-margin-top: 5.5rem;
         }
 
-        /* ── Scrollbar: orbital cyan/amber ── */
+        /* ── Scrollbar: clean clinical blue ── */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #04070d; }
-        ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.42); border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.72); }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38BDF8; }
 
         /* ── MapLibre 3D Globe / Space backdrop & orbital controls/popups ── */
         .earth-space-backdrop {
-            background-color: #020409 !important;
+            background-color: #07182C !important;
             background-image:
-                radial-gradient(1.5px 1.5px at 8% 16%, rgba(224, 242, 254, 0.85) 50%, transparent 100%),
-                radial-gradient(1px 1px at 18% 68%, rgba(148, 163, 184, 0.55) 50%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 26% 24%, rgba(56, 189, 248, 0.72) 50%, transparent 100%),
-                radial-gradient(1px 1px at 38% 84%, rgba(251, 191, 36, 0.65) 50%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 54% 12%, rgba(186, 230, 253, 0.78) 50%, transparent 100%),
-                radial-gradient(1px 1px at 66% 76%, rgba(148, 163, 184, 0.50) 50%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 78% 22%, rgba(56, 189, 248, 0.75) 50%, transparent 100%),
-                radial-gradient(1px 1px at 88% 58%, rgba(253, 230, 138, 0.58) 50%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 93% 14%, rgba(224, 242, 254, 0.75) 50%, transparent 100%),
-                radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.16) 0%, rgba(6, 13, 28, 0.78) 55%, #020409 100%) !important;
+                radial-gradient(1.5px 1.5px at 8% 16%, rgba(219, 234, 254, 0.85) 50%, transparent 100%),
+                radial-gradient(1px 1px at 18% 68%, rgba(56, 189, 248, 0.55) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 26% 24%, rgba(239, 246, 255, 0.72) 50%, transparent 100%),
+                radial-gradient(1px 1px at 38% 84%, rgba(125, 211, 252, 0.65) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 54% 12%, rgba(239, 246, 255, 0.78) 50%, transparent 100%),
+                radial-gradient(1px 1px at 66% 76%, rgba(56, 189, 248, 0.50) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 78% 22%, rgba(239, 246, 255, 0.75) 50%, transparent 100%),
+                radial-gradient(1px 1px at 88% 58%, rgba(147, 197, 253, 0.58) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 93% 14%, rgba(219, 234, 254, 0.75) 50%, transparent 100%),
+                radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.12) 0%, rgba(7, 24, 44, 0.88) 55%, #07182C 100%) !important;
         }
         .maplibregl-map {
             font-family: 'Inter', 'Twemoji Country Flags', sans-serif !important;
@@ -148,43 +231,43 @@
             visibility: hidden !important;
         }
         .maplibregl-ctrl-group {
-            background: rgba(5, 9, 18, 0.92) !important;
-            border: 1px solid rgba(56, 189, 248, 0.30) !important;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55) !important;
+            background: rgba(255, 255, 255, 0.96) !important;
+            border: 1px solid rgba(14, 165, 233, 0.25) !important;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16) !important;
         }
         .maplibregl-ctrl-group button + button {
-            border-top: 1px solid rgba(56, 189, 248, 0.24) !important;
+            border-top: 1px solid rgba(14, 165, 233, 0.20) !important;
         }
         .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
-            filter: brightness(0) saturate(100%) invert(78%) sepia(42%) saturate(1200%) hue-rotate(174deg) brightness(102%);
+            filter: none;
         }
         .maplibregl-ctrl-attrib {
-            background: rgba(4, 7, 15, 0.78) !important;
-            color: #94a3b8 !important;
+            background: rgba(255, 255, 255, 0.92) !important;
+            color: #334155 !important;
             font-size: 10px !important;
             border-radius: 6px 0 0 0;
         }
         .maplibregl-ctrl-attrib a {
-            color: #38bdf8 !important;
+            color: #0369A1 !important;
         }
         .maplibregl-popup {
             z-index: 450 !important;
         }
         .maplibregl-popup-content {
-            background: #070c17 !important;
-            color: #e2e8f0 !important;
-            border: 1px solid rgba(56, 189, 248, 0.38) !important;
+            background: #FFFFFF !important;
+            color: #1E293B !important;
+            border: 1px solid rgba(14, 165, 233, 0.32) !important;
             border-radius: 10px !important;
             padding: 0 !important;
-            box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.72), 0 0 20px rgba(14, 165, 233, 0.22) !important;
+            box-shadow: 0 12px 30px -5px rgba(15, 23, 42, 0.24), 0 0 20px rgba(56, 189, 248, 0.12) !important;
             overflow: hidden;
         }
-        .maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: #070c17 !important; }
-        .maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: #070c17 !important; }
-        .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: #070c17 !important; }
-        .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: #070c17 !important; }
+        .maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: #FFFFFF !important; }
+        .maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: #FFFFFF !important; }
+        .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: #FFFFFF !important; }
+        .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: #FFFFFF !important; }
         .maplibregl-popup-close-button {
-            color: #7dd3fc !important;
+            color: #334155 !important;
             font-size: 16px !important;
             line-height: 1 !important;
             padding: 4px 8px !important;
@@ -193,249 +276,122 @@
             z-index: 10;
         }
         .maplibregl-popup-close-button:hover {
-            background: rgba(56, 189, 248, 0.22) !important;
-            color: #ffffff !important;
+            background: rgba(14, 165, 233, 0.10) !important;
+            color: #0369A1 !important;
             border-radius: 6px;
         }
         .cargopharma-hover-tooltip {
             position: absolute;
             z-index: 430;
             pointer-events: none;
-            background: rgba(5, 9, 18, 0.95);
-            color: #e0f2fe;
-            border: 1px solid rgba(56, 189, 248, 0.44);
+            background: rgba(255, 255, 255, 0.96);
+            color: #1E293B;
+            border: 1px solid rgba(14, 165, 233, 0.32);
             border-radius: 8px;
             padding: 6px 9px;
             font-size: 11px;
             line-height: 1.35;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.20);
             backdrop-filter: blur(8px);
             max-width: 240px;
             display: none;
         }
         .earth-hud-panel {
-            background: rgba(5, 9, 18, 0.88);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(56, 189, 248, 0.30);
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(14, 165, 233, 0.14);
+            border: 1px solid rgba(14, 165, 233, 0.24);
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18), 0 0 18px rgba(56, 189, 248, 0.10);
         }
         .earth-hud-btn {
-            background: rgba(56, 189, 248, 0.10);
-            color: #e0f2fe;
-            border: 1px solid rgba(56, 189, 248, 0.20);
+            background: rgba(224, 242, 254, 0.88);
+            color: #334155;
+            border: 1px solid rgba(14, 165, 233, 0.22);
             transition: all 0.15s ease;
         }
         .earth-hud-btn:hover {
-            background: rgba(14, 165, 233, 0.30);
-            color: #ffffff;
-            border-color: rgba(56, 189, 248, 0.60);
+            background: rgba(186, 230, 253, 0.95);
+            color: #075985;
+            border-color: rgba(14, 165, 233, 0.45);
         }
         .earth-hud-btn-active {
-            background: linear-gradient(135deg, #0284c7, #06b6d4) !important;
-            color: #ffffff !important;
-            border-color: rgba(125, 211, 252, 0.78) !important;
-            box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
+            background: linear-gradient(135deg, #38BDF8, #0284C7) !important;
+            color: #FFFFFF !important;
+            border-color: rgba(255, 255, 255, 0.78) !important;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.28);
         }
         .earth-hud-btn-accent {
-            background: rgba(245, 158, 11, 0.18);
-            color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.42);
+            background: rgba(224, 242, 254, 0.92);
+            color: #0369A1;
+            border: 1px solid rgba(14, 165, 233, 0.34);
             transition: all 0.15s ease;
         }
         .earth-hud-btn-accent:hover {
-            background: #d97706;
-            color: #ffffff;
+            background: #0284C7;
+            color: #FFFFFF;
         }
         .earth-hud-select {
-            background: rgba(4, 7, 15, 0.94) !important;
-            color: #e0f2fe !important;
-            border: 1px solid rgba(56, 189, 248, 0.32) !important;
+            background: rgba(255, 255, 255, 0.98) !important;
+            color: #1E293B !important;
+            border: 1px solid rgba(14, 165, 233, 0.28) !important;
         }
         .earth-hud-divider {
             width: 1px;
             height: 16px;
-            background: rgba(56, 189, 248, 0.26);
+            background: rgba(14, 165, 233, 0.20);
             margin: 0 2px;
         }
 
-        /* ══════════════════════════════════════════════
-           ORBITAL MISSION CONTROL THEME — AEROSPACE TELEMETRY
-           Palet obsidian angkasa + orbital cyan + mission amber
-        ══════════════════════════════════════════════ */
+        /* ── White and light-blue theme ── */
 
-        html, body { color: #e2e8f0; }
-
-        /* ── Topbar: aerospace command glass ── */
-        header.topbar {
-            background: rgba(5, 8, 16, 0.90);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-            box-shadow: 0 6px 28px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(245, 158, 11, 0.14);
-        }
-
-        /* ── Override latar putih & terang → aerospace carbon glass ── */
-        .bg-white,
-        .bg-white\/95,
-        .bg-white\/90,
-        .bg-white\/80 {
-            background: rgba(9, 14, 24, 0.92) !important;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-color: rgba(56, 189, 248, 0.22) !important;
-        }
-        .bg-slate-50,
-        .bg-slate-50\/50,
-        .bg-slate-50\/60,
-        .bg-slate-50\/80,
-        .bg-gray-50 {
-            background: rgba(6, 10, 19, 0.90) !important;
-        }
-        .bg-slate-100,
-        .bg-gray-100 {
-            background: rgba(56, 189, 248, 0.12) !important;
-        }
-        .bg-slate-200,
-        .bg-slate-200\/70,
-        .bg-gray-200 {
-            background: rgba(11, 18, 32, 0.88) !important;
-        }
-        .bg-teal-50\/20,
-        .bg-teal-50\/40,
-        .bg-teal-50\/60,
-        .bg-teal-50\/70,
-        .bg-teal-50\/80,
-        .bg-emerald-50\/40,
-        .bg-emerald-50\/50 {
-            background: rgba(10, 18, 32, 0.92) !important;
-        }
-
-        /* ── Light Gradient Boxes → Orbital Cyan / Amber Telemetry Gradient ── */
-        [class*="from-teal-50"],
-        [class*="from-slate-50"],
-        [class*="from-emerald-50"],
-        [class*="from-cyan-50"] {
-            background-image: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(245, 158, 11, 0.10)) !important;
-            background-color: rgba(9, 14, 24, 0.92) !important;
-            border-color: rgba(56, 189, 248, 0.28) !important;
-        }
-
-        /* ── Hover, focus & active states ── */
-        .hover\:bg-white:hover,
-        .hover\:bg-slate-50:hover,
-        .hover\:bg-slate-50\/60:hover,
-        .hover\:bg-slate-50\/80:hover,
-        .hover\:bg-slate-100:hover,
-        .hover\:bg-slate-200:hover,
-        .hover\:bg-teal-50:hover,
-        .hover\:bg-teal-50\/20:hover,
-        .hover\:bg-teal-50\/80:hover,
-        .hover\:bg-teal-100:hover,
-        .hover\:bg-slate-850:hover {
-            background: rgba(14, 165, 233, 0.20) !important;
-        }
-        .active\:bg-gray-100:active,
-        .active\:bg-white:active,
-        .focus\:bg-white:focus {
-            background: rgba(14, 165, 233, 0.24) !important;
-        }
-        .hover\:bg-rose-50:hover {
-            background: rgba(244, 63, 94, 0.22) !important;
-        }
-        .hover\:bg-rose-100:hover {
-            background: rgba(244, 63, 94, 0.28) !important;
-        }
-        .hover\:text-teal-700:hover,
-        .hover\:text-teal-900:hover {
-            color: #38bdf8 !important;
-        }
-        .hover\:text-slate-900:hover,
-        .hover\:text-slate-800:hover,
-        .hover\:text-slate-600:hover,
-        .hover\:text-gray-500:hover,
-        .hover\:text-gray-400:hover,
-        .active\:text-gray-700:active {
-            color: #f8fafc !important;
-        }
-
-        /* ── Border & Divider overrides ── */
-        .border-slate-100,
-        .border-slate-200,
-        .border-slate-200\/60,
-        .border-slate-200\/80,
-        .border-slate-200\/90,
-        .border-slate-300,
-        .border-gray-200,
-        .border-gray-300 {
-            border-color: rgba(56, 189, 248, 0.20) !important;
-        }
-        .divide-slate-100 > * + *,
-        .divide-slate-200 > * + * {
-            border-color: rgba(56, 189, 248, 0.14) !important;
-        }
-
-        /* ── Text overrides (crisp telemetry typography) ── */
-        .text-slate-900, .text-gray-900 { color: #f8fafc !important; }
-        .text-slate-800, .text-gray-800 { color: #e2e8f0 !important; }
-        .text-slate-700, .text-gray-700 { color: #cbd5e1 !important; }
-        .text-slate-600, .text-gray-600 { color: #94a3b8 !important; }
-        .text-slate-500, .text-gray-500 { color: #94a3b8 !important; }
-        .text-slate-400, .text-gray-400 { color: #64748b !important; }
-        .text-slate-300 { color: #e2e8f0 !important; }
-        .text-teal-950, .text-teal-900, .text-teal-800, .text-teal-700, .text-teal-600,
-        .text-teal-400, .text-teal-300, .text-teal-200 { color: #38bdf8 !important; }
-        .text-indigo-900, .text-indigo-800, .text-indigo-700 { color: #a5b4fc !important; }
-        .text-blue-900, .text-blue-800, .text-blue-700 { color: #7dd3fc !important; }
-        .text-sky-800, .text-sky-700 { color: #38bdf8 !important; }
-        .text-orange-600, .text-orange-700 { color: #fb923c !important; }
-
-        /* ── Tables: aerospace telemetry matrix ── */
+        /* ── Tables: clean readable matrix ── */
         table { border-collapse: separate; border-spacing: 0; width: 100%; }
-        thead tr { background: rgba(4, 7, 15, 0.94) !important; }
+        thead tr { background-color: #F1F5F9; }
         thead th {
-            background: transparent !important;
-            color: #38bdf8 !important;
-            font-size: 0.68rem;
-            letter-spacing: 0.08em;
+            color: #334155;
+            font-size: 0.6875rem;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             font-weight: 700;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.25) !important;
-            padding: 10px 12px;
+            border-bottom: 1px solid #DBEAFE;
         }
-        tbody tr { background: rgba(9, 14, 24, 0.72) !important; transition: background 0.15s; }
+        tbody tr {
+            background-color: #FFFFFF;
+            transition: background-color 0.15s ease;
+        }
         tbody tr:hover,
-        tbody tr:focus,
-        tbody tr:active,
-        tbody tr:focus-within { background: rgba(14, 165, 233, 0.16) !important; }
+        tbody tr.active,
+        tbody tr[data-active="true"] {
+            background-color: #F0F9FF !important;
+        }
         tbody td {
-            border-bottom: 1px solid rgba(56, 189, 248, 0.11) !important;
-            color: #e2e8f0 !important;
-            padding: 10px 12px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        tbody tr:last-child td {
+            border-bottom: none;
         }
 
         /* ── Pagination links ── */
         nav[role="navigation"] a,
         nav[role="navigation"] span[aria-current="page"] > span,
         nav[role="navigation"] span[aria-disabled="true"] > span {
-            background: rgba(7, 11, 20, 0.92) !important;
-            border-color: rgba(56, 189, 248, 0.26) !important;
-            color: #e0f2fe !important;
+            background-color: #FFFFFF !important;
+            border-color: #DBEAFE !important;
+            color: #334155 !important;
         }
         nav[role="navigation"] a:hover,
-        nav[role="navigation"] a:active,
         nav[role="navigation"] a:focus {
-            background: rgba(14, 165, 233, 0.26) !important;
-            color: #ffffff !important;
+            background-color: #E0F2FE !important;
+            color: #0369A1 !important;
         }
         nav[role="navigation"] span[aria-current="page"] > span {
-            background: rgba(2, 132, 199, 0.58) !important;
-            border-color: rgba(56, 189, 248, 0.72) !important;
-            color: #ffffff !important;
+            background-color: #0284C7 !important;
+            border-color: #0284C7 !important;
+            color: #FFFFFF !important;
             font-weight: 700;
         }
 
-        /* ── Form inputs: aerospace telemetry console ── */
+        /* ── Form inputs: crisp light controls ── */
         input[type="text"],
         input[type="email"],
         input[type="password"],
@@ -445,311 +401,182 @@
         input[type="datetime-local"],
         select,
         textarea {
-            background: rgba(5, 8, 16, 0.92) !important;
-            border-color: rgba(56, 189, 248, 0.26) !important;
-            color: #f8fafc !important;
             border-radius: 0.5rem;
         }
-        input::placeholder, textarea::placeholder { color: rgba(148, 163, 184, 0.55) !important; }
         input:focus, select:focus, textarea:focus {
-            border-color: rgba(56, 189, 248, 0.80) !important;
-            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22) !important;
+            border-color: #0284C7 !important;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.20) !important;
             outline: none !important;
-            background: rgba(6, 11, 22, 0.98) !important;
         }
-        select option { background: #070b15; color: #f8fafc; }
-        label { color: #7dd3fc !important; }
-
-        /* ── Cards & panels: carbon telemetry glass ── */
-        .rounded-xl, .rounded-2xl {
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.50),
-                        0 0 0 1px rgba(56, 189, 248, 0.16),
-                        inset 0 1px 0 rgba(186, 230, 253, 0.08);
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-        .rounded-xl:hover, .rounded-2xl:hover {
-            box-shadow: 0 10px 34px rgba(0, 0, 0, 0.60),
-                        0 0 0 1px rgba(56, 189, 248, 0.34),
-                        0 0 22px rgba(14, 165, 233, 0.12),
-                        inset 0 1px 0 rgba(186, 230, 253, 0.14);
-        }
-
-        /* ── Stat card & tinted icon containers ── */
-        .bg-teal-50   { background: rgba(14, 165, 233, 0.16) !important; }
-        .bg-emerald-50 { background: rgba(16, 185, 129, 0.18) !important; }
-        .bg-cyan-50    { background: rgba(6, 182, 212, 0.18) !important; }
-        .bg-sky-50     { background: rgba(14, 165, 233, 0.20) !important; }
-        .bg-rose-50, .bg-rose-50\/50, .bg-rose-50\/60 { background: rgba(244, 63, 94, 0.18) !important; }
-        .bg-amber-50   { background: rgba(245, 158, 11, 0.20) !important; }
-        .bg-orange-50  { background: rgba(249, 115, 22, 0.20) !important; }
-        .bg-indigo-50  { background: rgba(99, 102, 241, 0.20) !important; }
-        .bg-violet-50  { background: rgba(139, 92, 246, 0.20) !important; }
-        .bg-blue-50    { background: rgba(59, 130, 246, 0.20) !important; }
-
-        /* ── Badges ── */
-        .bg-emerald-100 { background: rgba(16, 185, 129, 0.20) !important; }
-        .text-emerald-600, .text-emerald-700, .text-emerald-800 { color: #34d399 !important; }
-        .bg-rose-100   { background: rgba(244, 63, 94, 0.22) !important; }
-        .text-rose-600, .text-rose-700, .text-rose-800, .text-rose-900 { color: #fda4af !important; }
-        .bg-amber-100  { background: rgba(245, 158, 11, 0.22) !important; }
-        .text-amber-600, .text-amber-700, .text-amber-800 { color: #fbbf24 !important; }
-        .bg-cyan-100   { background: rgba(6, 182, 212, 0.22) !important; }
-        .text-cyan-600, .text-cyan-700, .text-cyan-800 { color: #38bdf8 !important; }
-        .bg-blue-100   { background: rgba(59, 130, 246, 0.22) !important; }
-        .bg-indigo-100 { background: rgba(99, 102, 241, 0.22) !important; }
-        .bg-teal-100, .bg-teal-100\/70 { background: rgba(14, 165, 233, 0.20) !important; }
-
-        .border-emerald-100, .border-emerald-200, .border-emerald-300 { border-color: rgba(16, 185, 129, 0.35) !important; }
-        .border-rose-100, .border-rose-200, .border-rose-200\/60 { border-color: rgba(244, 63, 94, 0.35) !important; }
-        .border-amber-100, .border-amber-200 { border-color: rgba(245, 158, 11, 0.38) !important; }
-        .border-orange-100, .border-orange-200 { border-color: rgba(249, 115, 22, 0.35) !important; }
-        .border-teal-100, .border-teal-200, .border-teal-200\/80, .border-teal-200\/90, .border-teal-300,
-        .border-teal-500\/20, .border-teal-500\/30, .border-teal-700 { border-color: rgba(56, 189, 248, 0.34) !important; }
-        .border-cyan-100, .border-cyan-200 { border-color: rgba(6, 182, 212, 0.35) !important; }
-        .border-sky-100, .border-sky-200 { border-color: rgba(56, 189, 248, 0.38) !important; }
-        .border-indigo-100, .border-indigo-200, .border-indigo-300 { border-color: rgba(99, 102, 241, 0.35) !important; }
-        .border-blue-100, .border-blue-200, .border-blue-300 { border-color: rgba(59, 130, 246, 0.35) !important; }
-
-        /* ── Buttons: electric orbital cyan glow ── */
-        .bg-teal-600 {
-            background: linear-gradient(135deg, #0284c7, #0ea5e9) !important;
-            box-shadow: 0 2px 16px rgba(14, 165, 233, 0.34);
-        }
-        .bg-teal-600:hover, .bg-teal-500:hover {
-            box-shadow: 0 0 24px rgba(56, 189, 248, 0.58);
-            transform: translateY(-1px);
-        }
-        .bg-rose-500:hover, .bg-red-500:hover {
-            box-shadow: 0 0 18px rgba(244, 63, 94, 0.48);
-        }
-
-        /* ── Page headings ── */
-        h1, h2, h3, h4 { color: #f8fafc !important; }
-        p { color: #cbd5e1; }
 
         /* ── Flash notifications ── */
         .flash-success {
-            background: rgba(16, 185, 129, 0.16) !important;
-            border-color: rgba(16, 185, 129, 0.40) !important;
-            color: #6ee7b7 !important;
+            background-color: #ECFDF5;
+            border-color: #A7F3D0;
+            color: #047857;
         }
         .flash-warning {
-            background: rgba(245, 158, 11, 0.16) !important;
-            border-color: rgba(245, 158, 11, 0.45) !important;
-            color: #fcd34d !important;
+            background-color: #FFFBEB;
+            border-color: #FDE68A;
+            color: #92400E;
         }
         .flash-error {
-            background: rgba(244, 63, 94, 0.16) !important;
-            border-color: rgba(244, 63, 94, 0.40) !important;
-            color: #fda4af !important;
+            background-color: #FFF1F2;
+            border-color: #FECDD3;
+            color: #BE123C;
         }
 
-        /* ── Live badge: Mission Control Telemetry Amber ── */
+        /* ── Live badge: crisp clinical brand ── */
         .live-badge {
-            background: rgba(245, 158, 11, 0.14);
-            border: 1px solid rgba(245, 158, 11, 0.45);
-            color: #fcd34d;
-            box-shadow: 0 0 14px rgba(245, 158, 11, 0.20);
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            color: #0369A1;
         }
 
         /* ── Topbar search ── */
         .search-topbar {
-            background: rgba(4, 7, 15, 0.85) !important;
-            border: 1px solid rgba(56, 189, 248, 0.28) !important;
-            color: #f8fafc !important;
+            background: #FFFFFF;
+            border: 1px solid #DBEAFE;
+            color: #334155;
         }
-        .search-topbar::placeholder { color: rgba(148, 163, 184, 0.55) !important; }
+        .search-topbar::placeholder { color: #94A3B8; }
         .search-topbar:focus {
-            background: rgba(6, 11, 22, 0.98) !important;
-            border-color: rgba(56, 189, 248, 0.72) !important;
-            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.20) !important;
+            background: #F8FAFC;
+            border-color: #0284C7 !important;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.20) !important;
         }
 
-        /* ── Top Navigation Links & Dropdown Glass ── */
+        /* ── White and light-blue navigation ── */
         .topnav-link {
-            color: #cbd5e1;
+            color: #334155;
             border: 1px solid transparent;
         }
         .topnav-link:hover {
-            color: #f8fafc;
-            background: rgba(14, 165, 233, 0.14);
-            border-color: rgba(56, 189, 248, 0.24);
+            color: #0369A1;
+            background: #F0F9FF;
+            border-color: #DBEAFE;
         }
         .topnav-link-active {
-            background: linear-gradient(135deg, rgba(2, 132, 199, 0.94), rgba(6, 182, 212, 0.85)) !important;
-            color: #ffffff !important;
-            border: 1px solid rgba(125, 211, 252, 0.48);
-            box-shadow: 0 2px 16px rgba(14, 165, 233, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+            background: #0284C7 !important;
+            color: #FFFFFF !important;
+            border: 1px solid #0284C7 !important;
+            box-shadow: 0 2px 6px rgba(14, 165, 233, 0.22);
         }
         .topnav-dropdown {
-            background: rgba(6, 10, 20, 0.97) !important;
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(56, 189, 248, 0.30) !important;
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75), 0 0 24px rgba(14, 165, 233, 0.14) !important;
+            background: #FFFFFF;
+            border: 1px solid #DBEAFE;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
         }
         .topnav-dropdown-item {
-            color: #cbd5e1;
+            color: #334155;
             border: 1px solid transparent;
         }
         .topnav-dropdown-item:hover {
-            color: #ffffff;
-            background: rgba(14, 165, 233, 0.16);
-            border-color: rgba(56, 189, 248, 0.24);
+            color: #0369A1;
+            background: #F0F9FF;
+            border-color: #DBEAFE;
         }
         .topnav-dropdown-item-active {
-            color: #ffffff;
-            background: rgba(14, 165, 233, 0.24);
-            border: 1px solid rgba(56, 189, 248, 0.40);
+            color: #0369A1;
+            background: #E0F2FE;
+            border: 1px solid #BAE6FD;
         }
         .topnav-dropdown-logout {
-            color: #cbd5e1;
+            color: #334155;
         }
         .topnav-dropdown-logout:hover {
-            color: #fda4af;
-            background: rgba(244, 63, 94, 0.16);
+            color: #DC2626;
+            background: #FEF2F2;
         }
         .topbar-icon-btn {
-            color: #cbd5e1;
-            background: rgba(7, 11, 20, 0.86);
-            border: 1px solid rgba(56, 189, 248, 0.26);
+            color: #334155;
+            background: #FFFFFF;
+            border: 1px solid #DBEAFE;
         }
         .topbar-icon-btn:hover {
-            color: #ffffff;
-            background: rgba(14, 165, 233, 0.20);
-            border-color: rgba(56, 189, 248, 0.55);
+            color: #0369A1;
+            background: #F0F9FF;
+            border-color: #BAE6FD;
         }
         .topbar-icon-btn-active {
-            color: #7dd3fc;
-            background: rgba(14, 165, 233, 0.24);
-            border: 1px solid rgba(56, 189, 248, 0.58);
+            color: #0369A1;
+            background: #E0F2FE;
+            border: 1px solid #7DD3FC;
         }
 
         /* ── Smooth card entry animation ── */
         @keyframes cardIn {
-            from { opacity: 0; transform: translateY(8px); }
+            from { opacity: 0; transform: translateY(6px); }
             to   { opacity: 1; transform: translateY(0); }
         }
-        .rounded-xl, .rounded-2xl { animation: cardIn 0.4s ease both; }
+        .rounded-xl, .rounded-2xl { animation: cardIn 0.35s ease both; }
+        table tbody tr td,
+        table tbody tr td span:not([class*="brand"]):not([class*="rose"]):not([class*="amber"]),
+        table tbody tr td div,
+        table tbody tr td p,
+        table tbody tr td a {
+            color: #334155 !important;
+        }
+        table tbody tr td .text-stone-400,
+        table tbody tr td .text-stone-500 {
+            color: #64748B !important;
+        }
+        table tbody tr td code,
+        table tbody tr td span.font-mono,
+        table tbody tr td .font-mono.rounded {
+            background-color: #F0F9FF !important;
+            border: 1px solid #DBEAFE !important;
+            color: #0369A1 !important;
+        }
+        [class~="bg-white/40"],
+        [class~="bg-white/50"],
+        [class~="bg-white/55"],
+        [class~="bg-white/60"],
+        [class~="bg-white/70"],
+        [class~="bg-white/75"],
+        [class~="bg-white/80"],
+        [class~="bg-white/90"],
+        [class~="bg-white/95"] {
+            background-color: rgba(255, 255, 255, 0.88) !important;
+        }
+        [class~="border-white"],
+        [class~="border-white/5"],
+        [class~="border-white/10"],
+        [class~="border-white/20"],
+        [class~="border-white/30"],
+        [class~="border-white/40"],
+        [class~="border-white/50"],
+        [class~="border-white/60"] {
+            border-color: rgba(14, 165, 233, 0.20) !important;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-clip main-bg">
-
-    <!-- PARTICLE NETWORK CANVAS BACKGROUND -->
-    <canvas id="bg-canvas"></canvas>
-    <script>
-    (function() {
-        const canvas = document.getElementById('bg-canvas');
-        const ctx    = canvas.getContext('2d');
-
-        const CFG = {
-            count:       62,
-            connectDist: 165,
-            speed:       0.38,
-            dotR:        2.1,
-            lineAlpha:   0.16,
-            dotAlpha:    0.50,
-            colors:      ['#38bdf8','#22d3ee','#f59e0b','#60a5fa','#fbbf24','#e2e8f0'],
-        };
-
-        let W, H, particles = [];
-
-        function resize() {
-            W = canvas.width  = window.innerWidth;
-            H = canvas.height = window.innerHeight;
-        }
-
-        function rand(min, max) { return Math.random() * (max - min) + min; }
-
-        function spawn() {
-            return {
-                x:  rand(0, W), y:  rand(0, H),
-                vx: rand(-CFG.speed, CFG.speed) || 0.1,
-                vy: rand(-CFG.speed, CFG.speed) || 0.1,
-                r:  rand(1.4, CFG.dotR),
-                color: CFG.colors[Math.floor(Math.random() * CFG.colors.length)],
-                pulse: rand(0, Math.PI * 2),
-            };
-        }
-
-        function init() {
-            resize();
-            particles = Array.from({ length: CFG.count }, spawn);
-        }
-
-        function draw() {
-            ctx.clearRect(0, 0, W, H);
-
-            // Update & draw particles
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
-                p.x += p.vx; p.y += p.vy;
-                p.pulse += 0.025;
-
-                // Bounce off edges
-                if (p.x < 0 || p.x > W) p.vx *= -1;
-                if (p.y < 0 || p.y > H) p.vy *= -1;
-
-                // Draw node with pulse glow
-                const glow = 1 + 0.3 * Math.sin(p.pulse);
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r * glow, 0, Math.PI * 2);
-                ctx.fillStyle = p.color;
-                ctx.globalAlpha = CFG.dotAlpha * glow;
-                ctx.fill();
-
-                // Draw connections
-                for (let j = i + 1; j < particles.length; j++) {
-                    const q   = particles[j];
-                    const dx  = p.x - q.x, dy = p.y - q.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < CFG.connectDist) {
-                        const alpha = CFG.lineAlpha * (1 - dist / CFG.connectDist);
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(q.x, q.y);
-                        ctx.strokeStyle = p.color;
-                        ctx.globalAlpha = alpha;
-                        ctx.lineWidth   = 0.8;
-                        ctx.stroke();
-                    }
-                }
-            }
-
-            ctx.globalAlpha = 1;
-            requestAnimationFrame(draw);
-        }
-
-        window.addEventListener('resize', init);
-        init();
-        draw();
-    })();
-    </script>
+    <div class="site-ambient-background" aria-hidden="true"></div>
 
     @php
         $authUser = Auth::user();
         $isShipmentsActive = request()->routeIs('shipments.index', 'shipments.show', 'shipments.create');
+        $isCargoActive = $isShipmentsActive || request()->routeIs('tracking.index');
         $isOperationsActive = request()->routeIs('carriers.index', 'locations.index', 'reports.index');
         $isSystemActive = request()->routeIs('users.index', 'audit-logs.index');
     @endphp
 
-    <!-- TOP NAVIGATION HEADER (Glowing Dark-Teal Glass Navbar) -->
+    <!-- TOP NAVIGATION HEADER (White and Light Blue) -->
     <header class="topbar w-full" id="app-topbar">
         <div class="w-full px-3 sm:px-6 h-16 flex items-center justify-between gap-2 xl:gap-3">
             <!-- Left: Brand + Horizontal Primary Menus -->
             <div class="flex items-center gap-2.5 2xl:gap-3.5 min-w-0">
                 <!-- Brand -->
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
-                    <div class="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center text-white shadow-xs transition-transform group-hover:scale-105">
-                        <i data-lucide="shield-plus" class="w-5 h-5"></i>
-                    </div>
+                    <img src="{{ asset('images/cargopharma-route-mark.png') }}" alt="" class="w-10 h-8 object-contain shrink-0 transition-transform group-hover:scale-105">
                     <div class="leading-tight">
-                        <span class="font-bold text-white text-sm sm:text-base tracking-tight block">CargoPharma</span>
-                        <span class="block text-[9px] sm:text-[10px] text-amber-400 font-mono tracking-wider uppercase font-semibold">Cold-Chain &bull; Orbital</span>
+                        <span class="font-bold italic text-[#0D4F4A] text-sm sm:text-base tracking-tight block">CargoPharma</span>
+                        <span class="block text-[9px] sm:text-[10px] text-[#64748B] font-mono tracking-wider uppercase font-semibold">Logistik Farmasi Multimoda</span>
                     </div>
                 </a>
 
-                <div class="hidden xl:block h-6 w-px bg-sky-500/20 shrink-0"></div>
+                <div class="hidden xl:block h-6 w-px bg-[#DBEAFE] shrink-0"></div>
 
                 <!-- Desktop Navigation -->
                 <nav aria-label="Menu Utama" class="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
@@ -760,25 +587,11 @@
                         <span>Dasbor</span>
                     </a>
 
-                    <!-- 2. Pengiriman -->
-                    <a href="{{ route('shipments.index') }}"
-                        class="px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap {{ $isShipmentsActive ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
-                        <i data-lucide="package" class="w-3.5 h-3.5 hidden xl:block shrink-0"></i>
-                        <span>Pengiriman</span>
-                    </a>
-
-                    <!-- 3. Pelacakan -->
+                    <!-- 2. Kargo & Lacak: globe and shipment list -->
                     <a href="{{ route('tracking.index') }}"
-                        class="px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap {{ request()->routeIs('tracking.index') ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
-                        <i data-lucide="map-pin" class="w-3.5 h-3.5 hidden xl:block shrink-0"></i>
-                        <span>Pelacakan</span>
-                    </a>
-
-                    <!-- 4. Insiden -->
-                    <a href="{{ route('exceptions.index') }}"
-                        class="px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap {{ request()->routeIs('exceptions.index') ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
-                        <i data-lucide="alert-triangle" class="w-3.5 h-3.5 hidden xl:block shrink-0"></i>
-                        <span>Insiden</span>
+                        class="px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap {{ $isCargoActive ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
+                        <i data-lucide="globe-2" class="w-3.5 h-3.5 hidden xl:block shrink-0"></i>
+                        <span>Kargo &amp; Lacak</span>
                     </a>
 
                     <!-- 5. Radar Global -->
@@ -799,38 +612,38 @@
                         </button>
 
                         <div id="nav-dropdown-operasional" data-dropdown-menu class="hidden topnav-dropdown absolute left-0 top-full mt-2 w-60 rounded-xl p-1.5 z-50">
-                            <div class="px-3 py-1.5 text-[10px] uppercase font-mono tracking-wider text-teal-400/80 font-semibold">Operasional</div>
+                            <div class="px-3 py-1.5 text-[10px] uppercase font-mono tracking-wider text-[#0369A1] font-bold">Operasional</div>
 
                             <a href="{{ route('carriers.index') }}"
                                 class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg transition-all {{ request()->routeIs('carriers.index') ? 'topnav-dropdown-item-active' : 'topnav-dropdown-item' }}">
-                                <span class="w-7 h-7 rounded-md bg-teal-500/15 text-teal-300 border border-teal-500/25 flex items-center justify-center shrink-0 mt-0.5">
+                                <span class="w-7 h-7 rounded-md bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center shrink-0 mt-0.5">
                                     <i data-lucide="truck" class="w-3.5 h-3.5"></i>
                                 </span>
                                 <span class="min-w-0">
                                     <span class="block text-xs font-semibold leading-tight">Armada</span>
-                                    <span class="block text-[11px] text-slate-400 leading-snug mt-0.5">Mitra udara, darat &amp; laut</span>
+                                    <span class="block text-[11px] text-stone-500 leading-snug mt-0.5">Mitra udara, darat &amp; laut</span>
                                 </span>
                             </a>
 
                             <a href="{{ route('locations.index') }}"
                                 class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg transition-all {{ request()->routeIs('locations.index') ? 'topnav-dropdown-item-active' : 'topnav-dropdown-item' }}">
-                                <span class="w-7 h-7 rounded-md bg-teal-500/15 text-teal-300 border border-teal-500/25 flex items-center justify-center shrink-0 mt-0.5">
+                                <span class="w-7 h-7 rounded-md bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center shrink-0 mt-0.5">
                                     <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
                                 </span>
                                 <span class="min-w-0">
                                     <span class="block text-xs font-semibold leading-tight">Lokasi</span>
-                                    <span class="block text-[11px] text-slate-400 leading-snug mt-0.5">Hub transit &amp; gudang dingin</span>
+                                    <span class="block text-[11px] text-stone-500 leading-snug mt-0.5">Hub transit &amp; gudang dingin</span>
                                 </span>
                             </a>
 
                             <a href="{{ route('reports.index') }}"
                                 class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg transition-all {{ request()->routeIs('reports.index') ? 'topnav-dropdown-item-active' : 'topnav-dropdown-item' }}">
-                                <span class="w-7 h-7 rounded-md bg-teal-500/15 text-teal-300 border border-teal-500/25 flex items-center justify-center shrink-0 mt-0.5">
+                                <span class="w-7 h-7 rounded-md bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center shrink-0 mt-0.5">
                                     <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
                                 </span>
                                 <span class="min-w-0">
                                     <span class="block text-xs font-semibold leading-tight">Laporan</span>
-                                    <span class="block text-[11px] text-slate-400 leading-snug mt-0.5">Analitik kinerja &amp; ekspor CSV</span>
+                                    <span class="block text-[11px] text-stone-500 leading-snug mt-0.5">Analitik kinerja &amp; ekspor CSV</span>
                                 </span>
                             </a>
                         </div>
@@ -848,27 +661,27 @@
                         </button>
 
                         <div id="nav-dropdown-sistem" data-dropdown-menu class="hidden topnav-dropdown absolute left-0 top-full mt-2 w-60 rounded-xl p-1.5 z-50">
-                            <div class="px-3 py-1.5 text-[10px] uppercase font-mono tracking-wider text-teal-400/80 font-semibold">Sistem</div>
+                            <div class="px-3 py-1.5 text-[10px] uppercase font-mono tracking-wider text-[#0369A1] font-bold">Sistem</div>
 
                             <a href="{{ route('users.index') }}"
                                 class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg transition-all {{ request()->routeIs('users.index') ? 'topnav-dropdown-item-active' : 'topnav-dropdown-item' }}">
-                                <span class="w-7 h-7 rounded-md bg-teal-500/15 text-teal-300 border border-teal-500/25 flex items-center justify-center shrink-0 mt-0.5">
+                                <span class="w-7 h-7 rounded-md bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center shrink-0 mt-0.5">
                                     <i data-lucide="users" class="w-3.5 h-3.5"></i>
                                 </span>
                                 <span class="min-w-0">
                                     <span class="block text-xs font-semibold leading-tight">Pengguna</span>
-                                    <span class="block text-[11px] text-slate-400 leading-snug mt-0.5">Akun &amp; hak akses peran</span>
+                                    <span class="block text-[11px] text-stone-500 leading-snug mt-0.5">Akun &amp; hak akses peran</span>
                                 </span>
                             </a>
 
                             <a href="{{ route('audit-logs.index') }}"
                                 class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg transition-all {{ request()->routeIs('audit-logs.index') ? 'topnav-dropdown-item-active' : 'topnav-dropdown-item' }}">
-                                <span class="w-7 h-7 rounded-md bg-teal-500/15 text-teal-300 border border-teal-500/25 flex items-center justify-center shrink-0 mt-0.5">
+                                <span class="w-7 h-7 rounded-md bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center shrink-0 mt-0.5">
                                     <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                                 </span>
                                 <span class="min-w-0">
                                     <span class="block text-xs font-semibold leading-tight">Audit Log</span>
-                                    <span class="block text-[11px] text-slate-400 leading-snug mt-0.5">Jejak aktivitas sistem</span>
+                                    <span class="block text-[11px] text-stone-500 leading-snug mt-0.5">Jejak aktivitas sistem</span>
                                 </span>
                             </a>
                         </div>
@@ -881,7 +694,7 @@
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <!-- Inline Search (very wide viewports >= 1680px) -->
                 <form action="{{ route('shipments.index') }}" method="GET" class="hidden min-[1680px]:block w-52 relative">
-                    <i data-lucide="search" class="w-3.5 h-3.5 text-teal-400/80 absolute left-3 top-2.5 pointer-events-none"></i>
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-3 top-2.5 pointer-events-none"></i>
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari resi, kurir, rute..."
                         class="search-topbar w-full pl-8 pr-3 py-1.5 rounded-lg text-xs transition-all">
                 </form>
@@ -889,37 +702,37 @@
                 <!-- Search Popover Trigger (< 1680px) -->
                 <button type="button" id="topbar-search-toggle" aria-expanded="false" aria-controls="topbar-search-panel" title="Cari resi, kurir, rute..."
                     class="min-[1680px]:hidden w-8 h-8 rounded-lg topbar-icon-btn transition-all flex items-center justify-center text-xs cursor-pointer shrink-0">
-                    <i data-lucide="search" class="w-3.5 h-3.5 text-teal-400"></i>
+                    <i data-lucide="search" class="w-3.5 h-3.5"></i>
                 </button>
 
                 <!-- Live Monitoring Status -->
-                <div class="live-badge hidden sm:flex items-center gap-1.5 px-2 xl:px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 font-mono">
-                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <div class="live-badge hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 font-mono">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
                     <span class="min-[1680px]:hidden">Live</span>
                     <span class="hidden min-[1680px]:inline">Telemetry Live</span>
                 </div>
 
                 <!-- User Profile Dropdown -->
-                <div class="relative pl-1.5 sm:pl-2 border-l border-teal-700/40" data-dropdown>
+                <div class="relative pl-1.5 sm:pl-2 border-l border-[#DBEAFE]" data-dropdown>
                     <button type="button" data-dropdown-toggle="nav-dropdown-user" aria-expanded="false" aria-haspopup="true"
-                        class="flex items-center gap-1.5 sm:gap-2 py-1 px-1 sm:px-1.5 rounded-lg hover:bg-teal-500/15 border border-transparent hover:border-teal-500/25 transition-all cursor-pointer">
-                        <div class="w-8 h-8 rounded-full bg-teal-500/20 text-teal-300 font-bold flex items-center justify-center text-xs border border-teal-500/40 shadow-sm shrink-0">
+                        class="flex items-center gap-1.5 sm:gap-2 py-1 px-1 sm:px-1.5 rounded-lg hover:bg-stone-100 border border-transparent hover:border-stone-200 transition-all cursor-pointer">
+                        <div class="w-8 h-8 rounded-full bg-[#E0F2FE] text-[#0369A1] font-bold flex items-center justify-center text-xs border border-[#BAE6FD] shadow-2xs shrink-0">
                             {{ strtoupper(substr($authUser->name, 0, 2)) }}
                         </div>
                         <div class="hidden xl:block text-left min-w-0">
-                            <div class="text-xs font-semibold text-slate-200 leading-tight max-w-[96px] 2xl:max-w-[128px] truncate">{{ $authUser->name }}</div>
-                            <div class="text-[10px] text-teal-400 font-bold uppercase leading-tight">{{ $authUser->role }}</div>
+                            <div class="text-xs font-semibold text-stone-900 leading-tight max-w-[96px] 2xl:max-w-[128px] truncate">{{ $authUser->name }}</div>
+                            <div class="text-[10px] text-[#0369A1] font-bold uppercase leading-tight">{{ $authUser->role }}</div>
                         </div>
-                        <i data-lucide="chevron-down" data-dropdown-chevron class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                        <i data-lucide="chevron-down" data-dropdown-chevron class="w-3.5 h-3.5 text-stone-500 transition-transform duration-200 shrink-0"></i>
                     </button>
 
                     <div id="nav-dropdown-user" data-dropdown-menu class="hidden topnav-dropdown absolute right-0 top-full mt-2 w-64 rounded-xl p-1.5 z-50">
-                        <div class="px-3 py-2.5 border-b border-teal-500/20 mb-1">
+                        <div class="px-3 py-2.5 border-b border-stone-100 mb-1">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs font-bold text-white truncate">{{ $authUser->name }}</span>
-                                <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-teal-500/20 text-teal-300 border border-teal-400/30 shrink-0">{{ $authUser->role }}</span>
+                                <span class="text-xs font-bold text-stone-900 truncate">{{ $authUser->name }}</span>
+                                <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD] shrink-0">{{ $authUser->role }}</span>
                             </div>
-                            <div class="text-[11px] text-slate-400 truncate mt-0.5">{{ $authUser->email }}</div>
+                            <div class="text-[11px] text-stone-500 truncate mt-0.5">{{ $authUser->email }}</div>
                         </div>
 
                         <form method="POST" action="{{ route('logout') }}">
@@ -934,7 +747,7 @@
 
                 <!-- Mobile Hamburger Toggle (< lg) -->
                 <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Buka menu navigasi"
-                    class="lg:hidden w-9 h-9 rounded-lg border border-sky-500/30 bg-[#050912]/90 text-sky-200 hover:text-white hover:bg-sky-500/20 flex items-center justify-center transition-all cursor-pointer shrink-0">
+                    class="lg:hidden w-9 h-9 rounded-lg topbar-icon-btn flex items-center justify-center transition-all cursor-pointer shrink-0">
                     <i data-lucide="menu" id="mobile-menu-icon-open" class="w-5 h-5"></i>
                     <i data-lucide="x" id="mobile-menu-icon-close" class="w-5 h-5 hidden"></i>
                 </button>
@@ -942,67 +755,59 @@
         </div>
 
         <!-- Expandable Topbar Search Panel (< 1680px) -->
-        <div id="topbar-search-panel" class="hidden min-[1680px]:hidden border-t border-sky-500/20 bg-[#04070f]/95 backdrop-blur-xl px-4 sm:px-6 py-3">
+        <div id="topbar-search-panel" class="hidden min-[1680px]:hidden border-t border-[#DBEAFE] bg-white px-4 sm:px-6 py-3 shadow-sm">
             <form action="{{ route('shipments.index') }}" method="GET" class="max-w-2xl mx-auto flex items-center gap-2">
                 <div class="relative flex-1">
-                    <i data-lucide="search" class="w-4 h-4 text-teal-400/80 absolute left-3 top-2.5 pointer-events-none"></i>
+                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-2.5 pointer-events-none"></i>
                     <input type="text" id="topbar-search-input" name="search" value="{{ request('search') }}" placeholder="Cari resi, kurir, rute..."
                         class="search-topbar w-full pl-9 pr-4 py-2 rounded-lg text-xs transition-all">
                 </div>
-                <button type="submit" class="px-3.5 py-2 rounded-lg bg-teal-600 text-white text-xs font-semibold hover:bg-teal-500 transition-all cursor-pointer shrink-0">
+                <button type="submit" class="px-3.5 py-2 rounded-lg bg-[#0284C7] text-white text-xs font-semibold hover:bg-[#0369A1] transition-all cursor-pointer shrink-0">
                     Cari
                 </button>
                 <button type="button" id="topbar-search-close" aria-label="Tutup pencarian"
-                    class="w-8 h-8 rounded-lg border border-teal-500/25 text-slate-400 hover:text-white hover:bg-teal-500/15 flex items-center justify-center transition-all cursor-pointer shrink-0">
+                    class="w-8 h-8 rounded-lg border border-stone-200 text-stone-500 hover:text-stone-900 hover:bg-stone-100 flex items-center justify-center transition-all cursor-pointer shrink-0">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </form>
         </div>
 
         <!-- Mobile / Tablet Navigation Drawer (< lg) -->
-        <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-sky-500/20 bg-[#050811]/98 backdrop-blur-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-[#DBEAFE] bg-white max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg">
             <div class="px-4 py-4 space-y-4">
                 <!-- Mobile Search -->
                 <form action="{{ route('shipments.index') }}" method="GET" class="relative">
-                    <i data-lucide="search" class="w-4 h-4 text-teal-400/80 absolute left-3 top-2.5 pointer-events-none"></i>
+                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-2.5 pointer-events-none"></i>
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari resi, kurir, rute..."
                         class="search-topbar w-full pl-9 pr-4 py-2 rounded-lg text-xs transition-all">
                 </form>
 
                 <!-- Primary Menu -->
                 <div class="space-y-1">
-                    <div class="px-2 pb-1 text-[10px] uppercase font-mono tracking-wider text-teal-400/80 font-semibold">Menu Utama</div>
+                    <div class="px-2 pb-1 text-[10px] uppercase font-mono tracking-wider text-[#0369A1] font-bold">Menu Utama</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
                         <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all {{ request()->routeIs('dashboard') ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
                             <i data-lucide="activity" class="w-4 h-4"></i>
                             <span>Dasbor</span>
                         </a>
-                        <a href="{{ route('shipments.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all {{ $isShipmentsActive ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
-                            <i data-lucide="package" class="w-4 h-4"></i>
-                            <span>Pengiriman</span>
-                        </a>
-                        <a href="{{ route('tracking.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all {{ request()->routeIs('tracking.index') ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
-                            <i data-lucide="map-pin" class="w-4 h-4"></i>
-                            <span>Pelacakan</span>
-                        </a>
-                        <a href="{{ route('exceptions.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all {{ request()->routeIs('exceptions.index') ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
-                            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-                            <span>Insiden</span>
+                        <a href="{{ route('tracking.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all {{ $isCargoActive ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
+                            <i data-lucide="globe-2" class="w-4 h-4"></i>
+                            <span>Kargo &amp; Lacak</span>
                         </a>
                         <a href="{{ route('global-radar.index') }}" class="sm:col-span-2 flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-medium transition-all {{ request()->routeIs('global-radar.index') ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
                             <span class="flex items-center gap-3">
                                 <i data-lucide="globe-2" class="w-4 h-4"></i>
                                 <span>Radar Global</span>
                             </span>
-                            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-teal-900/80 text-teal-200 border border-teal-700/50">Cuaca &amp; Valas</span>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD]">Cuaca &amp; Valas</span>
                         </a>
                     </div>
                 </div>
 
                 @if(!$authUser->isCustomer())
                 <!-- Operations -->
-                <div class="space-y-1 pt-2 border-t border-teal-500/15">
-                    <div class="px-2 pb-1 text-[10px] uppercase font-mono tracking-wider text-teal-400/80 font-semibold">Operasional</div>
+                <div class="space-y-1 pt-2 border-t border-stone-100">
+                    <div class="px-2 pb-1 text-[10px] uppercase font-mono tracking-wider text-[#0369A1] font-bold">Operasional</div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">
                         <a href="{{ route('carriers.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all {{ request()->routeIs('carriers.index') ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
                             <i data-lucide="truck" class="w-4 h-4"></i>
@@ -1022,8 +827,8 @@
 
                 @if($authUser->isAdmin())
                 <!-- System -->
-                <div class="space-y-1 pt-2 border-t border-teal-500/15">
-                    <div class="px-2 pb-1 text-[10px] uppercase font-mono tracking-wider text-teal-400/80 font-semibold">Sistem</div>
+                <div class="space-y-1 pt-2 border-t border-stone-100">
+                    <div class="px-2 pb-1 text-[10px] uppercase font-mono tracking-wider text-[#0369A1] font-bold">Sistem</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
                         <a href="{{ route('users.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all {{ request()->routeIs('users.index') ? 'topnav-link-active font-semibold' : 'topnav-link' }}">
                             <i data-lucide="users" class="w-4 h-4"></i>
@@ -1038,19 +843,19 @@
                 @endif
 
                 <!-- Mobile Footer: Status & Logout -->
-                <div class="pt-3 border-t border-teal-500/20 flex items-center justify-between gap-3">
+                <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-8 h-8 rounded-full bg-teal-500/20 text-teal-300 font-bold flex items-center justify-center text-xs border border-teal-500/40 shrink-0">
+                        <div class="w-8 h-8 rounded-full bg-[#E0F2FE] text-[#0369A1] font-bold flex items-center justify-center text-xs border border-[#BAE6FD] shrink-0">
                             {{ strtoupper(substr($authUser->name, 0, 2)) }}
                         </div>
                         <div class="min-w-0">
-                            <div class="text-xs font-semibold text-white truncate">{{ $authUser->name }}</div>
-                            <div class="text-[10px] text-teal-400 font-bold uppercase">{{ $authUser->role }}</div>
+                            <div class="text-xs font-semibold text-stone-900 truncate">{{ $authUser->name }}</div>
+                            <div class="text-[10px] text-[#0369A1] font-bold uppercase">{{ $authUser->role }}</div>
                         </div>
                     </div>
                     <form method="POST" action="{{ route('logout') }}" class="shrink-0">
                         @csrf
-                        <button type="submit" class="px-3 py-2 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer">
+                        <button type="submit" class="px-3 py-2 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer">
                             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                             <span>Keluar</span>
                         </button>

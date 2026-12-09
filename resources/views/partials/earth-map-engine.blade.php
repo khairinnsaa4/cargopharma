@@ -6,8 +6,8 @@
             layerIds: ['bm-satellite-pure', 'bm-esri-labels'],
             sky: {
                 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 6, 0],
-                'sky-color': '#030916',
-                'horizon-color': '#38bdf8',
+                'sky-color': '#DCEEFF',
+                'horizon-color': '#EAF6FF',
                 'sky-horizon-blend': 0.55
             }
         },
@@ -16,8 +16,8 @@
             layerIds: ['bm-satellite-pure'],
             sky: {
                 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 6, 0],
-                'sky-color': '#020712',
-                'horizon-color': '#38bdf8',
+                'sky-color': '#DCEEFF',
+                'horizon-color': '#EAF6FF',
                 'sky-horizon-blend': 0.55
             }
         },
@@ -26,8 +26,8 @@
             layerIds: ['bm-dark-base', 'bm-dark-ref'],
             sky: {
                 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 6, 0],
-                'sky-color': '#02050d',
-                'horizon-color': '#0ea5e9',
+                'sky-color': '#07182C',
+                'horizon-color': '#7DD3FC',
                 'sky-horizon-blend': 0.48
             }
         },
@@ -36,8 +36,8 @@
             layerIds: ['bm-ocean-base', 'bm-ocean-ref'],
             sky: {
                 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 6, 0],
-                'sky-color': '#030b1a',
-                'horizon-color': '#38bdf8',
+                'sky-color': '#DCEEFF',
+                'horizon-color': '#EAF6FF',
                 'sky-horizon-blend': 0.50
             }
         },
@@ -46,8 +46,8 @@
             layerIds: ['bm-topo-relief'],
             sky: {
                 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 6, 0],
-                'sky-color': '#040c1a',
-                'horizon-color': '#60a5fa',
+                'sky-color': '#DCEEFF',
+                'horizon-color': '#EAF6FF',
                 'sky-horizon-blend': 0.50
             }
         },
@@ -56,8 +56,8 @@
             layerIds: ['bm-street-atlas'],
             sky: {
                 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 6, 0],
-                'sky-color': '#0a2538',
-                'horizon-color': '#7dd3fc',
+                'sky-color': '#DCEEFF',
+                'horizon-color': '#EAF6FF',
                 'sky-horizon-blend': 0.50
             }
         }
@@ -82,7 +82,7 @@
         return {
             version: 8,
             projection: { type: isGlobeShape ? 'globe' : 'mercator' },
-            sky: isGlobeShape ? activeConfig.sky : undefined,
+            brand: isGlobeShape ? activeConfig.brand : undefined,
             sources: {
                 'src-esri-imagery': {
                     type: 'raster',
@@ -238,7 +238,7 @@
             container.classList.add('earth-space-backdrop');
 
             if (typeof maplibregl === 'undefined') {
-                container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs font-mono text-teal-300 p-4 text-center">Peta 3D tidak dapat dimuat (library peta belum tersedia).</div>';
+                container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs font-mono text-brand-300 p-4 text-center">Peta 3D tidak dapat dimuat (library peta belum tersedia).</div>';
                 return null;
             }
 
@@ -265,7 +265,7 @@
                     touchPitch: true
                 });
             } catch (err) {
-                container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs font-mono text-teal-300 p-4 text-center">WebGL tidak aktif di browser ini untuk menampilkan Bumi 3D.</div>';
+                container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs font-mono text-brand-300 p-4 text-center">WebGL tidak aktif di browser ini untuk menampilkan Bumi 3D.</div>';
                 return null;
             }
 

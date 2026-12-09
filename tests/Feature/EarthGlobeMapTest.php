@@ -109,6 +109,21 @@ class EarthGlobeMapTest extends TestCase
         $response->assertSee('CargoEarthMap.create(\'dashboard-mini-map\'', false);
     }
 
+    public function test_all_role_dashboards_render_without_a_sliding_carousel(): void
+    {
+        $this->fakeExternalTelemetryApis();
+
+        foreach (['admin', 'operator', 'customer'] as $role) {
+            $user = User::factory()->create(['role' => $role, 'is_active' => true]);
+            $response = $this->actingAs($user)->get(route('dashboard'));
+
+            $response->assertOk();
+            $response->assertSee('id="dashboard-overview"', false);
+            $response->assertDontSee('dashboard-carousel', false);
+            $response->assertDontSee('aria-roledescription="carousel"', false);
+        }
+    }
+
     public function test_tracking_page_renders_3d_globe_and_multiple_map_forms_with_shipments(): void
     {
         $this->fakeExternalTelemetryApis();

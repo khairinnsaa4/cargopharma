@@ -1,37 +1,52 @@
 @extends('layouts.app')
 
 @section('content')
+@php
+    $shipmentSteps = [
+        'CREATED' => 'Dibuat',
+        'BOOKED' => 'Dipesan',
+        'PICKED_UP' => 'Dijemput',
+        'IN_TRANSIT' => 'Dalam perjalanan',
+        'DELIVERED' => 'Terkirim',
+    ];
+    $shipmentStepIndex = array_search($shipment->current_status, array_keys($shipmentSteps), true);
+    $shipmentStatusLabel = $shipmentSteps[$shipment->current_status] ?? $shipment->current_status;
+@endphp
 <div class="space-y-6">
 
     <!-- BREADCRUMB & HEADER -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-200">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-stone-200">
         <div>
-            <div class="flex items-center gap-2 mb-1 text-xs text-slate-500 font-medium">
-                <a href="{{ route('shipments.index') }}" class="hover:text-teal-700">Daftar Pengiriman</a>
+            <div class="flex items-center gap-2 mb-1 text-xs text-stone-500 font-medium">
+                <a href="{{ route('shipments.index') }}" class="hover:text-brand-700">Daftar Pengiriman</a>
                 <span>/</span>
-                <span class="text-slate-800 font-mono font-bold">{{ $shipment->shipment_number }}</span>
+                <span class="text-stone-800 font-mono font-bold">{{ $shipment->shipment_number }}</span>
             </div>
             <div class="flex items-center gap-3">
-                <h1 class="text-xl font-bold text-slate-900 font-mono">{{ $shipment->shipment_number }}</h1>
-                @if($shipment->is_delayed)
+                <h1 class="text-xl font-bold text-stone-900 font-mono">{{ $shipment->shipment_number }}</h1>
+                @if($shipment->current_status === 'CANCELLED')
+                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-stone-200 text-stone-700">
+                        DIBATALKAN
+                    </span>
+                @elseif($shipment->is_delayed)
                     <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-rose-600 text-white shadow-xs">
                         TERTUNDA (+{{ $shipment->delay_duration_hours }} Jam)
                     </span>
                 @elseif($shipment->current_status === 'DELIVERED')
-                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-600 text-white shadow-xs">
-                        TERKIRIM
+                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-600 text-white shadow-xs">
+                        Terkirim
                     </span>
                 @elseif($shipment->current_status === 'IN_TRANSIT')
-                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-teal-600 text-white shadow-xs">
-                        DALAM PERJALANAN
+                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-600 text-white shadow-xs">
+                        Dalam perjalanan
                     </span>
                 @else
-                    <span class="px-2.5 py-0.5 rounded text-[11px] font-medium bg-slate-200 text-slate-700">
-                        {{ $shipment->current_status }}
+                    <span class="px-2.5 py-0.5 rounded text-[11px] font-medium bg-stone-200 text-stone-700">
+                        {{ $shipmentStatusLabel }}
                     </span>
                 @endif
             </div>
-            <p class="text-xs text-slate-500 mt-1">Penerima: <span class="font-semibold text-slate-700">{{ $shipment->customer->organization ?? $shipment->customer->name }}</span> • Kurir: <span class="text-slate-700 font-medium">{{ $shipment->carrier->name ?? 'Armada Standar' }}</span></p>
+            <p class="text-xs text-stone-500 mt-1">Penerima: <span class="font-semibold text-stone-700">{{ $shipment->customer->organization ?? $shipment->customer->name }}</span> • Kurir: <span class="text-stone-700 font-medium">{{ $shipment->carrier->name ?? 'Armada Standar' }}</span></p>
         </div>
 
         <!-- OPERATOR / ADMIN ACTION TOOLBAR -->
@@ -42,121 +57,169 @@
             <form method="POST" action="{{ route('shipments.status.update', $shipment->id) }}">
                 @csrf @method('PATCH')
                 <input type="hidden" name="new_status" value="BOOKED">
-                <button type="submit" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium text-xs flex items-center gap-1.5 shadow-xs">
-                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Dipesan
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Konfirmasi pemesanan
                 </button>
             </form>
             @elseif($shipment->current_status === 'BOOKED')
             <form method="POST" action="{{ route('shipments.status.update', $shipment->id) }}">
                 @csrf @method('PATCH')
                 <input type="hidden" name="new_status" value="PICKED_UP">
-                <button type="submit" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium text-xs flex items-center gap-1.5 shadow-xs">
-                    <i data-lucide="truck" class="w-3.5 h-3.5"></i> Dijemput
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="truck" class="w-3.5 h-3.5"></i> Konfirmasi penjemputan
                 </button>
             </form>
             @elseif($shipment->current_status === 'PICKED_UP')
             <form method="POST" action="{{ route('shipments.status.update', $shipment->id) }}">
                 @csrf @method('PATCH')
                 <input type="hidden" name="new_status" value="IN_TRANSIT">
-                <button type="submit" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium text-xs flex items-center gap-1.5 shadow-xs">
-                    <i data-lucide="plane" class="w-3.5 h-3.5"></i> Dalam Perjalanan
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="plane" class="w-3.5 h-3.5"></i> Mulai perjalanan
                 </button>
             </form>
             @elseif($shipment->current_status === 'IN_TRANSIT')
             <form method="POST" action="{{ route('shipments.status.update', $shipment->id) }}">
                 @csrf @method('PATCH')
                 <input type="hidden" name="new_status" value="DELIVERED">
-                <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs flex items-center gap-1.5 shadow-xs">
-                    <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Terkirim
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Konfirmasi barang tiba
                 </button>
             </form>
             @endif
 
-            @if($shipment->current_status !== 'DELIVERED')
-            <button onclick="document.getElementById('modal-checkpoint').classList.remove('hidden')" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium text-xs flex items-center gap-1.5">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-600"></i> Transit
+            @if($shipment->current_status !== 'DELIVERED' && $shipment->current_status !== 'CANCELLED')
+            <button onclick="document.getElementById('modal-checkpoint').classList.remove('hidden')" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-medium text-xs flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-600"></i> Catat transit
             </button>
 
             <button onclick="document.getElementById('modal-exception').classList.remove('hidden'); updateCauseOptions();" class="px-3 py-1.5 rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium text-xs flex items-center gap-1.5">
-                <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-rose-600"></i> Insiden
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-rose-600"></i> Laporkan insiden
             </button>
             @endif
         </div>
         @endif
     </div>
 
+    @if($shipment->current_status === 'CANCELLED')
+        <div class="flex items-center gap-3 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-800" role="status">
+            <i data-lucide="circle-x" class="w-5 h-5 shrink-0"></i>
+            <span class="text-sm font-semibold">Pengiriman dibatalkan.</span>
+        </div>
+    @elseif($shipmentStepIndex !== false)
+        <section class="p-4 rounded-xl bg-white border border-stone-200/90 shadow-xs" aria-label="Progres pengiriman">
+            <div class="flex items-center justify-between gap-3">
+                <h2 class="text-sm font-bold text-stone-900">Progres pengiriman</h2>
+                <span class="text-xs font-semibold text-brand-700">
+                    @if($shipment->current_status === 'DELIVERED')
+                        Selesai
+                    @else
+                        Langkah {{ $shipmentStepIndex + 1 }} dari {{ count($shipmentSteps) }}
+                    @endif
+                </span>
+            </div>
+            <ol class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4">
+                @foreach($shipmentSteps as $status => $label)
+                    @php
+                        $isStepComplete = $loop->index < $shipmentStepIndex;
+                        $isCurrentStep = $loop->index === $shipmentStepIndex;
+                    @endphp
+                    <li class="flex items-center gap-2 min-w-0" @if($isCurrentStep) aria-current="step" @endif>
+                        <span @class([
+                            'w-7 h-7 rounded-full border flex items-center justify-center shrink-0 text-xs font-bold',
+                            'bg-brand-600 border-brand-600 text-white' => $isCurrentStep,
+                            'bg-brand-50 border-brand-200 text-brand-700' => $isStepComplete,
+                            'bg-stone-100 border-stone-200 text-stone-500' => ! $isCurrentStep && ! $isStepComplete,
+                        ])>
+                            @if($isStepComplete)
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            @else
+                                {{ $loop->iteration }}
+                            @endif
+                        </span>
+                        <span @class([
+                            'text-xs leading-tight',
+                            'font-bold text-stone-900' => $isCurrentStep,
+                            'font-medium text-stone-700' => $isStepComplete,
+                            'text-stone-500' => ! $isCurrentStep && ! $isStepComplete,
+                        ])>{{ $label }}</span>
+                    </li>
+                @endforeach
+            </ol>
+        </section>
+    @endif
+
     <!-- 4 CORPORATE TELEMETRY TILES -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- 1. Cold-Chain Sensor Status -->
-        <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
-            <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+        <div class="p-4 rounded-xl bg-white border border-stone-200/90 shadow-xs">
+            <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
                 <span>Suhu Dalam Kotak</span>
-                <span class="text-emerald-600 font-semibold flex items-center gap-1 text-[11px]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Sensor Normal
+                <span class="text-brand-600 font-semibold flex items-center gap-1 text-[11px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span> Sensor Normal
                 </span>
             </div>
             @php
                 $currentTemp = $latestEvent?->container_temperature ?? $shipment->target_temp_min;
             @endphp
             <div class="flex items-baseline gap-2">
-                <span class="text-2xl font-bold font-mono text-slate-900">{{ number_format($currentTemp, 1) }}°C</span>
-                <span class="text-xs text-slate-500">{{ $shipment->target_temp_min }}°C s/d {{ $shipment->target_temp_max }}°C</span>
+                <span class="text-2xl font-bold font-mono text-stone-900">{{ number_format($currentTemp, 1) }}°C</span>
+                <span class="text-xs text-stone-500">{{ $shipment->target_temp_min }}°C s/d {{ $shipment->target_temp_max }}°C</span>
             </div>
-            <div class="mt-2 text-xs text-slate-600 truncate">
-                Kotak Pendingin: <span class="font-medium text-slate-800">{{ $shipment->items->first()->container_type ?? 'Kotak Pendingin Standar' }}</span>
+            <div class="mt-2 text-xs text-stone-600 truncate">
+                Kotak Pendingin: <span class="font-medium text-stone-800">{{ $shipment->items->first()->container_type ?? 'Kotak Pendingin Standar' }}</span>
             </div>
         </div>
 
         <!-- 2. Atmospheric Weather at Hub -->
-        <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
-            <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
-                <span class="flex items-center gap-1 text-slate-700 font-medium">
-                    <i data-lucide="cloud-sun" class="w-3.5 h-3.5 text-teal-600"></i> Cuaca Lokasi Saat Ini
+        <div class="p-4 rounded-xl bg-white border border-stone-200/90 shadow-xs">
+            <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span class="flex items-center gap-1 text-stone-700 font-medium">
+                    <i data-lucide="cloud-sun" class="w-3.5 h-3.5 text-brand-600"></i> Cuaca Lokasi Saat Ini
                 </span>
-                <span class="text-[11px] text-slate-400">Suhu Luar</span>
+                <span class="text-[11px] text-stone-400">Suhu Luar</span>
             </div>
             <div class="flex items-baseline gap-2">
-                <span class="text-2xl font-bold font-mono text-slate-900">{{ number_format($weatherData['temp'], 1) }}°C</span>
-                <span class="text-xs text-slate-600 truncate">{{ $weatherData['condition'] }} • {{ $weatherData['city'] }}</span>
+                <span class="text-2xl font-bold font-mono text-stone-900">{{ number_format($weatherData['temp'], 1) }}°C</span>
+                <span class="text-xs text-stone-600 truncate">{{ $weatherData['condition'] }} • {{ $weatherData['city'] }}</span>
             </div>
-            <div class="mt-2 text-xs text-slate-600 flex items-center justify-between">
+            <div class="mt-2 text-xs text-stone-600 flex items-center justify-between">
                 <span>Kelembapan: {{ $weatherData['humidity'] }}%</span>
                 @if($weatherData['is_extreme_heat'])
                 <span class="text-amber-700 font-semibold">Peringatan Suhu Panas</span>
                 @else
-                <span class="text-emerald-600 font-medium">Kondisi Optimal</span>
+                <span class="text-brand-600 font-medium">Kondisi Optimal</span>
                 @endif
             </div>
         </div>
 
         <!-- 3. Schedule & Routing ETA -->
-        <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
-            <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+        <div class="p-4 rounded-xl bg-white border border-stone-200/90 shadow-xs">
+            <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
                 <span>Jadwal Pengiriman</span>
-                <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-stone-400"></i>
             </div>
-            <div class="text-base font-bold text-slate-900 font-mono">
+            <div class="text-base font-bold text-stone-900 font-mono">
                 ETA: {{ $shipment->expected_arrival->format('d M Y') }}
             </div>
-            <div class="mt-2 text-xs text-slate-600">
-                Keberangkatan: <span class="font-mono text-slate-800">{{ $shipment->expected_departure->format('d M, H:i') }}</span>
+            <div class="mt-2 text-xs text-stone-600">
+                Keberangkatan: <span class="font-mono text-stone-800">{{ $shipment->expected_departure->format('d M, H:i') }}</span>
             </div>
         </div>
 
         <!-- 4. Declared Valuation (Live ECB FX Rates) -->
-        <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
-            <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
-                <span class="flex items-center gap-1 text-slate-700 font-medium">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i> Perkiraan Nilai Barang &amp; Asuransi
+        <div class="p-4 rounded-xl bg-white border border-stone-200/90 shadow-xs">
+            <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span class="flex items-center gap-1 text-stone-700 font-medium">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-600"></i> Perkiraan Nilai Barang &amp; Asuransi
                 </span>
-                <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-slate-600">Kurs ECB</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-stone-100 text-stone-600">Kurs ECB</span>
             </div>
-            <div class="text-xl font-bold font-mono text-slate-900">
-                ${{ number_format($declaredUsd, 0) }} <span class="text-xs font-sans text-slate-500 font-normal">USD</span>
+            <div class="text-xl font-bold font-mono text-stone-900">
+                ${{ number_format($declaredUsd, 0) }} <span class="text-xs font-sans text-stone-500 font-normal">USD</span>
             </div>
-            <div class="mt-2 text-xs text-slate-600 flex items-center justify-between font-mono">
-                <span class="text-emerald-700 font-semibold">Rp {{ number_format($declaredIdr / 1000000000, 2) }} Milyar</span>
-                <span class="text-slate-400">€{{ number_format($declaredEur, 0) }}</span>
+            <div class="mt-2 text-xs text-stone-600 flex items-center justify-between font-mono">
+                <span class="text-brand-700 font-semibold">Rp {{ number_format($declaredIdr / 1000000000, 2) }} Milyar</span>
+                <span class="text-stone-400">€{{ number_format($declaredEur, 0) }}</span>
             </div>
         </div>
     </div>
@@ -167,37 +230,37 @@
         <!-- LEFT 2 COLS: MAP & PRODUCT SPECIFICATION -->
         <div class="lg:col-span-2 space-y-6">
             <!-- Leaflet Map Card -->
-            <div class="rounded-xl bg-white border border-slate-200/90 shadow-xs overflow-hidden">
-                <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="rounded-xl bg-white border border-stone-200/90 shadow-xs overflow-hidden">
+                <div class="p-4 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-                            <h3 class="text-sm font-bold text-slate-900">Peta Rute Koridor</h3>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase font-mono bg-teal-50 text-teal-800 border border-teal-200 inline-flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                            <h3 class="text-sm font-bold text-stone-900">Peta Rute Koridor</h3>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase font-mono bg-brand-50 text-brand-800 border border-brand-200 inline-flex items-center gap-1">
                                 <i data-lucide="{{ $shipment->carrier->transport_type === 'land' ? 'truck' : ($shipment->carrier->transport_type === 'sea' ? 'ship' : 'plane') }}" class="w-3 h-3"></i>
                                 {{ $shipment->carrier->transport_type === 'land' ? 'Jalur Darat' : ($shipment->carrier->transport_type === 'sea' ? 'Jalur Laut' : 'Jalur Udara') }}
                             </span>
                         </div>
-                        <p class="text-[11px] text-slate-500 mt-0.5 font-mono">
+                        <p class="text-[11px] text-stone-500 mt-0.5 font-mono">
                             {{ $shipment->origin->name }} ({{ $shipment->origin->city }}, {{ $shipment->origin->country }}) 
                             &rarr; 
                             {{ $shipment->destination->name }} ({{ $shipment->destination->city }}, {{ $shipment->destination->country }})
                         </p>
                     </div>
 
-                    <div class="flex items-center gap-3 text-[11px] text-slate-500">
+                    <div class="flex items-center gap-3 text-[11px] text-stone-500">
                         <span class="inline-flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-teal-800"></span>
+                            <span class="w-2 h-2 rounded-full bg-brand-800"></span>
                             @if($shipment->carrier->transport_type === 'sea') Pelabuhan Asal @elseif($shipment->carrier->transport_type === 'land') Gudang Asal @else Bandara Asal @endif
                         </span>
                         <span class="inline-flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-teal-500"></span> Titik Transit
+                            <span class="w-2 h-2 rounded-full bg-brand-500"></span> Titik Transit
                         </span>
                         <span class="inline-flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                            <span class="w-2 h-2 rounded-full bg-brand-600"></span>
                             @if($shipment->carrier->transport_type === 'sea') Pelabuhan Tujuan @elseif($shipment->carrier->transport_type === 'land') Fasilitas Tujuan @else Bandara Tujuan @endif
                         </span>
-                        <button type="button" onclick="window.recenterShipmentMap && window.recenterShipmentMap()" class="px-2 py-1 text-[10px] font-bold rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition-colors ml-1 inline-flex items-center gap-1">
+                        <button type="button" onclick="window.recenterShipmentMap && window.recenterShipmentMap()" class="px-2 py-1 text-[10px] font-bold rounded bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition-colors ml-1 inline-flex items-center gap-1">
                             <i data-lucide="crosshair" class="w-3 h-3"></i> Pusatkan
                         </button>
                     </div>
@@ -211,25 +274,25 @@
             </div>
 
             <!-- Manifest Specifications -->
-            <div class="p-5 rounded-xl bg-white border border-slate-200/90 shadow-xs space-y-3">
-                <h3 class="text-sm font-bold text-slate-900">Rincian Barang Medis</h3>
+            <div class="p-5 rounded-xl bg-white border border-stone-200/90 shadow-xs space-y-3">
+                <h3 class="text-sm font-bold text-stone-900">Rincian Barang Medis</h3>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                        <span class="text-slate-400 text-[11px] block">Nama Barang</span>
-                        <span class="font-semibold text-slate-800 block truncate">{{ $shipment->items->first()->product_name ?? $shipment->cargo_type }}</span>
+                    <div class="p-3 rounded-lg bg-stone-50 border border-stone-100">
+                        <span class="text-stone-400 text-[11px] block">Nama Barang</span>
+                        <span class="font-semibold text-stone-800 block truncate">{{ $shipment->items->first()->product_name ?? $shipment->cargo_type }}</span>
                     </div>
-                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                        <span class="text-slate-400 text-[11px] block">Kode Produksi (Batch)</span>
-                        <span class="font-mono font-semibold text-teal-700 block">{{ $shipment->items->first()->batch_number ?? 'BF-LOT-001' }}</span>
+                    <div class="p-3 rounded-lg bg-stone-50 border border-stone-100">
+                        <span class="text-stone-400 text-[11px] block">Kode Produksi (Batch)</span>
+                        <span class="font-mono font-semibold text-brand-700 block">{{ $shipment->items->first()->batch_number ?? 'BF-LOT-001' }}</span>
                     </div>
-                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                        <span class="text-slate-400 text-[11px] block">Jumlah Botol / Kemasan</span>
-                        <span class="font-semibold text-slate-800 block">{{ number_format($shipment->items->first()->quantity_vials ?? 0) }}</span>
+                    <div class="p-3 rounded-lg bg-stone-50 border border-stone-100">
+                        <span class="text-stone-400 text-[11px] block">Jumlah Botol / Kemasan</span>
+                        <span class="font-semibold text-stone-800 block">{{ number_format($shipment->items->first()->quantity_vials ?? 0) }}</span>
                     </div>
-                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                        <span class="text-slate-400 text-[11px] block">Berat Total</span>
-                        <span class="font-semibold text-slate-800 block">{{ number_format($shipment->total_weight_kg) }} kg</span>
+                    <div class="p-3 rounded-lg bg-stone-50 border border-stone-100">
+                        <span class="text-stone-400 text-[11px] block">Berat Total</span>
+                        <span class="font-semibold text-stone-800 block">{{ number_format($shipment->total_weight_kg) }} kg</span>
                     </div>
                 </div>
             </div>
@@ -248,15 +311,15 @@
                     @foreach($shipment->exceptions as $exc)
                     <div class="p-3.5 rounded-lg bg-rose-50/50 border border-rose-100 space-y-2 text-xs">
                         <div class="flex items-center justify-between">
-                            <span class="font-bold text-slate-900">{{ str_replace('_', ' ', $exc->exception_type) }}</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ $exc->status === 'RESOLVED' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' }}">
+                            <span class="font-bold text-stone-900">{{ str_replace('_', ' ', $exc->exception_type) }}</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ $exc->status === 'RESOLVED' ? 'bg-brand-100 text-brand-800' : 'bg-rose-100 text-rose-800' }}">
                                 {{ $exc->status }}
                             </span>
                         </div>
-                        <p class="text-slate-700">{{ $exc->root_cause }}</p>
+                        <p class="text-stone-700">{{ $exc->root_cause }}</p>
                         @if($exc->resolution_notes)
-                        <div class="p-2.5 rounded bg-white border border-slate-200 text-slate-600 text-[11px]">
-                            <span class="font-semibold text-emerald-700">Tindakan Penyelesaian:</span> {{ $exc->resolution_notes }}
+                        <div class="p-2.5 rounded bg-white border border-stone-200 text-stone-600 text-[11px]">
+                            <span class="font-semibold text-brand-700">Tindakan Penyelesaian:</span> {{ $exc->resolution_notes }}
                         </div>
                         @endif
 
@@ -265,11 +328,11 @@
                             @csrf @method('PATCH')
                             <input type="hidden" name="status" value="RESOLVED">
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">
+                                <label class="block text-[11px] font-semibold text-stone-700 mb-1">
                                     Pilih Solusi Penanganan Masalah:
                                 </label>
                                 <select onchange="applyResolutionOption(this, 'res-input-{{ $exc->id }}')" 
-                                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-700 focus:outline-none focus:border-teal-600">
+                                    class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs text-stone-700 focus:outline-none focus:border-brand-600">
                                     <option value="">-- Pilih Contoh Solusi Penanganan (Klik untuk Mengisi Otomatis) --</option>
                                     <option value="Penambahan es kering (dry-ice) dan pemindahan barang medis ke ruang pendingin 2-8°C.">
                                         Tambah Es Kering &amp; Pindahkan ke Ruang Dingin 2-8°C
@@ -296,8 +359,8 @@
                             <div class="flex items-center gap-2">
                                 <input type="text" id="res-input-{{ $exc->id }}" name="resolution_notes" required 
                                     placeholder="Tindakan penyelesaian (otomatis terisi dari pilihan di atas atau ketik manual)..." 
-                                    class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:border-teal-600">
-                                <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-xs shrink-0 flex items-center gap-1.5">
+                                    class="flex-1 px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs focus:outline-none focus:border-brand-600">
+                                <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs shadow-xs shrink-0 flex items-center gap-1.5">
                                     <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
                                     <span>Selesaikan Insiden</span>
                                 </button>
@@ -313,35 +376,35 @@
 
         <!-- RIGHT 1 COL: CHRONOLOGICAL TIMELINE -->
         <div class="space-y-4">
-            <div class="p-5 rounded-xl bg-white border border-slate-200/90 shadow-xs space-y-4">
-                <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <h3 class="text-sm font-bold text-slate-900">Riwayat Titik Transit</h3>
-                    <span class="text-xs text-slate-500 font-mono">{{ $shipment->trackingEvents->count() }} Peristiwa</span>
+            <div class="p-5 rounded-xl bg-white border border-stone-200/90 shadow-xs space-y-4">
+                <div class="flex items-center justify-between pb-2 border-b border-stone-100">
+                    <h3 class="text-sm font-bold text-stone-900">Riwayat Titik Transit</h3>
+                    <span class="text-xs text-stone-500 font-mono">{{ $shipment->trackingEvents->count() }} Peristiwa</span>
                 </div>
 
-                <div class="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+                <div class="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-stone-200">
                     @forelse($shipment->trackingEvents as $event)
                     <div class="relative">
-                        <div class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-white border-2 {{ $event->event_type === 'EXCEPTION_OCCURRED' ? 'border-rose-600' : ($event->event_type === 'DELIVERED' ? 'border-emerald-600' : 'border-teal-600') }}"></div>
+                        <div class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-white border-2 {{ $event->event_type === 'EXCEPTION_OCCURRED' ? 'border-rose-600' : ($event->event_type === 'DELIVERED' ? 'border-brand-600' : 'border-brand-600') }}"></div>
                         <div class="text-xs">
                             <div class="flex items-center justify-between mb-0.5">
-                                <span class="font-bold text-slate-900">{{ $event->event_type }}</span>
-                                <span class="text-[10px] text-slate-400 font-mono">{{ $event->event_time->format('d M, H:i') }}</span>
+                                <span class="font-bold text-stone-900">{{ $event->event_type }}</span>
+                                <span class="text-[10px] text-stone-400 font-mono">{{ $event->event_time->format('d M, H:i') }}</span>
                             </div>
-                            <div class="font-medium text-teal-700 text-xs mb-1">
+                            <div class="font-medium text-brand-700 text-xs mb-1">
                                 {{ $event->status_snapshot }}
                             </div>
-                            <p class="text-slate-600 text-xs leading-relaxed">
+                            <p class="text-stone-600 text-xs leading-relaxed">
                                 {{ $event->description }}
                             </p>
-                            <div class="flex items-center gap-2 mt-1.5 text-[10px] font-mono text-slate-500">
+                            <div class="flex items-center gap-2 mt-1.5 text-[10px] font-mono text-stone-500">
                                 @if($event->container_temperature !== null)
-                                <span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">
+                                <span class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200">
                                     Suhu Kotak: {{ $event->container_temperature }}°C
                                 </span>
                                 @endif
                                 @if($event->ambient_temperature !== null)
-                                <span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">
+                                <span class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200">
                                     Suhu Luar: {{ $event->ambient_temperature }}°C
                                 </span>
                                 @endif
@@ -349,7 +412,7 @@
                         </div>
                     </div>
                     @empty
-                    <div class="text-slate-400 text-xs py-4 text-center">
+                    <div class="text-stone-400 text-xs py-4 text-center">
                         Belum ada catatan titik transit.
                     </div>
                     @endforelse
@@ -364,29 +427,29 @@
 <!-- MODAL CHECKPOINT -->
 <div id="modal-checkpoint" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
     <div class="w-full max-w-lg bg-white rounded-xl p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center justify-between border-b border-stone-100 pb-3">
             <div>
-                <h3 class="text-sm font-bold text-slate-900">Catat Telemetri Titik Transit</h3>
-                <p class="text-[11px] text-slate-500">Tambahkan titik transit baru ke garis waktu dengan data telemetri valid</p>
+                <h3 class="text-sm font-bold text-stone-900">Catat Telemetri Titik Transit</h3>
+                <p class="text-[11px] text-stone-500">Tambah titik transit dan telemetri.</p>
             </div>
-            <button onclick="document.getElementById('modal-checkpoint').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
+            <button onclick="document.getElementById('modal-checkpoint').classList.add('hidden')" class="text-stone-400 hover:text-stone-600">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
         </div>
 
         <!-- LIVE OPENSTREETMAP GEOCODING SEARCH -->
-        <div class="p-3.5 rounded-xl bg-gradient-to-r from-teal-50/90 to-emerald-50/50 border border-teal-200/90 space-y-2.5 text-xs">
+        <div class="p-3.5 rounded-xl bg-gradient-to-r from-brand-50/90 to-brand-50/50 border border-brand-200/90 space-y-2.5 text-xs">
             <div class="flex items-center justify-between">
-                <label class="font-bold text-teal-950 flex items-center gap-1.5">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-600"></i> Pencarian Lokasi Live (OpenStreetMap)
+                <label class="font-bold text-brand-950 flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-600"></i> Pencarian Lokasi Live (OpenStreetMap)
                 </label>
-                <span class="text-[10px] font-mono font-semibold text-teal-700 bg-teal-100/70 px-1.5 py-0.5 rounded">Nominatim API</span>
+                <span class="text-[10px] font-mono font-semibold text-brand-700 bg-brand-100/70 px-1.5 py-0.5 rounded">Nominatim API</span>
             </div>
             
             <div class="flex gap-2">
-                <input type="text" id="geocode-search-input" placeholder="Cari bandara, pelabuhan, atau hub (contoh: Soekarno Hatta, Dubai DXB, Changi)..." 
-                    class="flex-1 p-2 rounded-lg border border-slate-200 bg-white text-slate-800 text-xs focus:outline-none focus:border-teal-600 shadow-2xs">
-                <button type="button" id="btn-geocode-search" class="px-3.5 py-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-lg shrink-0 flex items-center gap-1 shadow-2xs cursor-pointer">
+                <input type="text" id="geocode-search-input" placeholder="Cari kota, bandara, atau pelabuhan..."
+                    class="flex-1 p-2 rounded-lg border border-stone-200 bg-white text-stone-800 text-xs focus:outline-none focus:border-brand-600 shadow-2xs">
+                <button type="button" id="btn-geocode-search" class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg shrink-0 flex items-center gap-1 shadow-2xs cursor-pointer">
                     <i data-lucide="search" class="w-3.5 h-3.5"></i> Cari
                 </button>
             </div>
@@ -394,57 +457,57 @@
             <!-- OPSI CEPAT PILIHAN LOKASI POPULER (ONE-CLICK LOCATION PRESET) -->
             <div class="space-y-1.5 pt-1">
                 <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-bold text-teal-900 uppercase tracking-wider flex items-center gap-1">
-                        <i data-lucide="sparkles" class="w-3 h-3 text-teal-600"></i> Opsi Cepat Lokasi Populer:
+                    <span class="text-[10px] font-bold text-brand-900 uppercase tracking-wider flex items-center gap-1">
+                        <i data-lucide="sparkles" class="w-3 h-3 text-brand-600"></i> Opsi Cepat Lokasi Populer:
                     </span>
-                    <span class="text-[9px] text-teal-700">Klik opsi untuk langsung menerapkan GPS</span>
+                    <span class="text-[9px] text-brand-700">Klik opsi untuk langsung menerapkan GPS</span>
                 </div>
                 
                 <div class="flex items-center gap-1.5 flex-wrap">
                     <!-- Bandara Utama Internasional -->
-                    <button type="button" onclick="selectQuickLocation('Bandara Soekarno-Hatta (CGK)', -6.1256, 106.6559)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>CGK Jakarta</span>
+                    <button type="button" onclick="selectQuickLocation('Bandara Soekarno-Hatta (CGK)', -6.1256, 106.6559)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-brand-400"></i><span>CGK Jakarta</span>
                     </button>
-                    <button type="button" onclick="selectQuickLocation('Bandara Internasional Dubai (DXB)', 25.2532, 55.3657)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>DXB Dubai</span>
+                    <button type="button" onclick="selectQuickLocation('Bandara Internasional Dubai (DXB)', 25.2532, 55.3657)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-brand-400"></i><span>DXB Dubai</span>
                     </button>
-                    <button type="button" onclick="selectQuickLocation('Bandara Changi (SIN)', 1.3644, 103.9915)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>SIN Singapura</span>
+                    <button type="button" onclick="selectQuickLocation('Bandara Changi (SIN)', 1.3644, 103.9915)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-brand-400"></i><span>SIN Singapura</span>
                     </button>
-                    <button type="button" onclick="selectQuickLocation('Bandara Frankfurt Main (FRA)', 50.0379, 8.5622)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>FRA Frankfurt</span>
+                    <button type="button" onclick="selectQuickLocation('Bandara Frankfurt Main (FRA)', 50.0379, 8.5622)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-brand-400"></i><span>FRA Frankfurt</span>
                     </button>
-                    <button type="button" onclick="selectQuickLocation('Bandara Kopenhagen UNICEF Hub (CPH)', 55.6180, 12.6508)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>CPH Kopenhagen</span>
+                    <button type="button" onclick="selectQuickLocation('Bandara Kopenhagen UNICEF Hub (CPH)', 55.6180, 12.6508)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-brand-400"></i><span>CPH Kopenhagen</span>
                     </button>
-                    <button type="button" onclick="selectQuickLocation('Bandara Tokyo Narita (NRT)', 35.7720, 140.3929)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>NRT Tokyo</span>
+                    <button type="button" onclick="selectQuickLocation('Bandara Tokyo Narita (NRT)', 35.7720, 140.3929)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-brand-400"></i><span>NRT Tokyo</span>
                     </button>
-                    <button type="button" onclick="selectQuickLocation('Bandara Hamad Doha (DOH)', 25.2731, 51.6081)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>DOH Doha</span>
+                    <button type="button" onclick="selectQuickLocation('Bandara Hamad Doha (DOH)', 25.2731, 51.6081)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-brand-400"></i><span>DOH Doha</span>
                     </button>
-                    <button type="button" onclick="selectQuickLocation('Bandara Schiphol Amsterdam (AMS)', 52.3105, 4.7683)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-sky-400"></i><span>AMS Amsterdam</span>
+                    <button type="button" onclick="selectQuickLocation('Bandara Schiphol Amsterdam (AMS)', 52.3105, 4.7683)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-brand-400"></i><span>AMS Amsterdam</span>
                     </button>
 
                     <!-- Pelabuhan & Fasilitas Farmasi -->
-                    <button type="button" onclick="selectQuickLocation('Pelabuhan Tanjung Priok (Jakarta)', -6.1017, 106.8837)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="anchor" class="w-3 h-3 text-teal-400"></i><span>Tanjung Priok</span>
+                    <button type="button" onclick="selectQuickLocation('Pelabuhan Tanjung Priok (Jakarta)', -6.1017, 106.8837)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="anchor" class="w-3 h-3 text-brand-400"></i><span>Tanjung Priok</span>
                     </button>
-                    <button type="button" onclick="selectQuickLocation('Pelabuhan Port of Singapore', 1.2644, 103.8222)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="anchor" class="w-3 h-3 text-teal-400"></i><span>Port of Singapore</span>
+                    <button type="button" onclick="selectQuickLocation('Pelabuhan Port of Singapore', 1.2644, 103.8222)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="anchor" class="w-3 h-3 text-brand-400"></i><span>Port of Singapore</span>
                     </button>
-                    <button type="button" onclick="selectQuickLocation('Pabrik Utama Bio Farma (Bandung)', -6.8996, 107.5997)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                    <button type="button" onclick="selectQuickLocation('Pabrik Utama Bio Farma (Bandung)', -6.8996, 107.5997)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
                         <i data-lucide="factory" class="w-3 h-3 text-amber-400"></i><span>Bio Farma Pasteur</span>
                     </button>
-                    <button type="button" onclick="selectQuickLocation('RSUP Dr. Hasan Sadikin (Bandung)', -6.8943, 107.5985)" class="px-2 py-1 rounded-md bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-teal-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="hospital" class="w-3 h-3 text-emerald-400"></i><span>RS Hasan Sadikin</span>
+                    <button type="button" onclick="selectQuickLocation('RSUP Dr. Hasan Sadikin (Bandung)', -6.8943, 107.5985)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="hospital" class="w-3 h-3 text-brand-400"></i><span>RS Hasan Sadikin</span>
                     </button>
                 </div>
             </div>
 
-            <div id="geocode-results" class="hidden space-y-1 max-h-36 overflow-y-auto border border-teal-200 rounded-lg p-1.5 bg-white text-xs"></div>
-            <div id="geocode-live-feedback" class="hidden text-[11px] text-emerald-700 font-medium flex items-center gap-1 bg-emerald-50 p-2 rounded-lg border border-emerald-200">
+            <div id="geocode-results" class="hidden space-y-1 max-h-36 overflow-y-auto border border-brand-200 rounded-lg p-1.5 bg-white text-xs"></div>
+            <div id="geocode-live-feedback" class="hidden text-[11px] text-brand-700 font-medium flex items-center gap-1 bg-brand-50 p-2 rounded-lg border border-brand-200">
                 <i data-lucide="check-circle" class="w-3.5 h-3.5 shrink-0"></i> <span id="geocode-feedback-text"></span>
             </div>
         </div>
@@ -454,48 +517,48 @@
         @endphp
 
         <!-- OPSI CEPAT SKENARIO TITIK TRANSIT -->
-        <div class="p-3 rounded-lg bg-teal-50/70 border border-teal-200 space-y-2">
+        <div class="p-3 rounded-lg bg-brand-50/70 border border-brand-200 space-y-2">
             <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-teal-900 uppercase tracking-wider flex items-center gap-1.5">
-                    <i data-lucide="zap" class="w-3.5 h-3.5 text-teal-600"></i> Opsi Cepat Skenario Checkpoint
+                <span class="text-[11px] font-bold text-brand-900 uppercase tracking-wider flex items-center gap-1.5">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 text-brand-600"></i> Opsi Cepat Skenario Checkpoint
                 </span>
-                <span class="text-[10px] text-teal-700">Klik skenario untuk otomatis mengisi formulir</span>
+                <span class="text-[10px] text-brand-700">Klik skenario untuk otomatis mengisi formulir</span>
             </div>
             
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                <button type="button" onclick="applyCheckpointPreset('takeoff')" class="p-2 rounded bg-white hover:bg-teal-600 hover:text-white text-left border border-teal-200 transition-all shadow-2xs group cursor-pointer">
-                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1.5">
-                        <i data-lucide="plane-takeoff" class="w-3.5 h-3.5 text-teal-400"></i><span>Lepas Landas</span>
+                <button type="button" onclick="applyCheckpointPreset('takeoff')" class="p-2 rounded bg-white hover:bg-brand-600 hover:text-white text-left border border-brand-200 transition-all shadow-2xs group cursor-pointer">
+                    <div class="font-bold text-[11px] text-stone-800 group-hover:text-white flex items-center gap-1.5">
+                        <i data-lucide="plane-takeoff" class="w-3.5 h-3.5 text-brand-400"></i><span>Lepas Landas</span>
                     </div>
-                    <p class="text-[9px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Berangkat menuju transit</p>
+                    <p class="text-[9px] text-stone-500 group-hover:text-brand-100 line-clamp-1">Berangkat menuju transit</p>
                 </button>
 
-                <button type="button" onclick="applyCheckpointPreset('hub_arrive')" class="p-2 rounded bg-white hover:bg-teal-600 hover:text-white text-left border border-teal-200 transition-all shadow-2xs group cursor-pointer">
-                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1.5">
-                        <i data-lucide="package" class="w-3.5 h-3.5 text-teal-400"></i><span>Tiba di Hub Transit</span>
+                <button type="button" onclick="applyCheckpointPreset('hub_arrive')" class="p-2 rounded bg-white hover:bg-brand-600 hover:text-white text-left border border-brand-200 transition-all shadow-2xs group cursor-pointer">
+                    <div class="font-bold text-[11px] text-stone-800 group-hover:text-white flex items-center gap-1.5">
+                        <i data-lucide="package" class="w-3.5 h-3.5 text-brand-400"></i><span>Tiba di Hub Transit</span>
                     </div>
-                    <p class="text-[9px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Masuk terminal kargo transit</p>
+                    <p class="text-[9px] text-stone-500 group-hover:text-brand-100 line-clamp-1">Masuk terminal kargo transit</p>
                 </button>
 
-                <button type="button" onclick="applyCheckpointPreset('customs')" class="p-2 rounded bg-white hover:bg-teal-600 hover:text-white text-left border border-teal-200 transition-all shadow-2xs group cursor-pointer">
-                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1.5">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-teal-400"></i><span>Lolos Pemeriksaan</span>
+                <button type="button" onclick="applyCheckpointPreset('customs')" class="p-2 rounded bg-white hover:bg-brand-600 hover:text-white text-left border border-brand-200 transition-all shadow-2xs group cursor-pointer">
+                    <div class="font-bold text-[11px] text-stone-800 group-hover:text-white flex items-center gap-1.5">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-400"></i><span>Lolos Pemeriksaan</span>
                     </div>
-                    <p class="text-[9px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Pemeriksaan dokumen &amp; izin aman</p>
+                    <p class="text-[9px] text-stone-500 group-hover:text-brand-100 line-clamp-1">Pemeriksaan dokumen &amp; izin aman</p>
                 </button>
 
-                <button type="button" onclick="applyCheckpointPreset('temp_check')" class="p-2 rounded bg-white hover:bg-teal-600 hover:text-white text-left border border-teal-200 transition-all shadow-2xs group cursor-pointer">
-                    <div class="font-bold text-[11px] text-slate-800 group-hover:text-white flex items-center gap-1.5">
-                        <i data-lucide="snowflake" class="w-3.5 h-3.5 text-cyan-400"></i><span>Cek Suhu Rutin</span>
+                <button type="button" onclick="applyCheckpointPreset('temp_check')" class="p-2 rounded bg-white hover:bg-brand-600 hover:text-white text-left border border-brand-200 transition-all shadow-2xs group cursor-pointer">
+                    <div class="font-bold text-[11px] text-stone-800 group-hover:text-white flex items-center gap-1.5">
+                        <i data-lucide="snowflake" class="w-3.5 h-3.5 text-brand-400"></i><span>Cek Suhu Rutin</span>
                     </div>
-                    <p class="text-[9px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Pengecekan alat pengukur suhu</p>
+                    <p class="text-[9px] text-stone-500 group-hover:text-brand-100 line-clamp-1">Pengecekan alat pengukur suhu</p>
                 </button>
 
-                <button type="button" onclick="applyCheckpointPreset('delivered')" class="p-2 rounded bg-white hover:bg-emerald-600 hover:text-white text-left border border-emerald-300 transition-all shadow-2xs group cursor-pointer sm:col-span-2">
-                    <div class="font-bold text-[11px] text-emerald-800 group-hover:text-white flex items-center gap-1.5">
-                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i><span>Tiba di Tujuan (Selesai)</span>
+                <button type="button" onclick="applyCheckpointPreset('delivered')" class="p-2 rounded bg-white hover:bg-brand-600 hover:text-white text-left border border-brand-300 transition-all shadow-2xs group cursor-pointer sm:col-span-2">
+                    <div class="font-bold text-[11px] text-brand-800 group-hover:text-white flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-brand-400"></i><span>Tiba di Tujuan (Selesai)</span>
                     </div>
-                    <p class="text-[9px] text-slate-500 group-hover:text-emerald-100 line-clamp-1">Barang diterima oleh fasilitas kesehatan</p>
+                    <p class="text-[9px] text-stone-500 group-hover:text-brand-100 line-clamp-1">Barang diterima oleh fasilitas kesehatan</p>
                 </button>
             </div>
         </div>
@@ -503,8 +566,8 @@
         <form method="POST" action="{{ route('tracking.store', $shipment->id) }}" class="space-y-3 text-xs">
             @csrf
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Tipe Peristiwa *</label>
-                <select name="event_type" id="checkpoint-event-type" required class="w-full p-2 rounded-lg border border-slate-200 text-slate-800">
+                <label class="block font-medium text-stone-700 mb-1">Tipe Peristiwa *</label>
+                <select name="event_type" id="checkpoint-event-type" required class="w-full p-2 rounded-lg border border-stone-200 text-stone-800">
                     <option value="IN_TRANSIT">IN_TRANSIT (Dalam Perjalanan / Sedang Mengudara)</option>
                     <option value="TRANSIT_HUB">TRANSIT_HUB (Tiba di Bandara / Pelabuhan Transit)</option>
                     <option value="CUSTOMS_INSPECTION">CUSTOMS_INSPECTION (Pemeriksaan Bea Cukai &amp; Kesehatan)</option>
@@ -513,8 +576,8 @@
             </div>
 
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Pilih Master Lokasi (Opsional)</label>
-                <select name="location_id" id="checkpoint-location-id" class="w-full p-2 rounded-lg border border-slate-200 text-slate-800">
+                <label class="block font-medium text-stone-700 mb-1">Pilih Master Lokasi (Opsional)</label>
+                <select name="location_id" id="checkpoint-location-id" class="w-full p-2 rounded-lg border border-stone-200 text-stone-800">
                     <option value="">Otomatis / Koordinat Hasil Pencarian</option>
                     @foreach($locations as $loc)
                     <option value="{{ $loc->id }}" data-lat="{{ $loc->latitude }}" data-lng="{{ $loc->longitude }}">{{ $loc->name }} ({{ $loc->city }})</option>
@@ -525,45 +588,45 @@
             <!-- GEODATA COORDINATES -->
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Garis Lintang (Latitude)</label>
-                    <input type="text" name="recorded_lat" id="checkpoint-lat" placeholder="-6.8996" class="w-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-mono">
+                    <label class="block font-medium text-stone-700 mb-1">Garis Lintang (Latitude)</label>
+                    <input type="text" name="recorded_lat" id="checkpoint-lat" placeholder="-6.8996" class="w-full p-2 rounded-lg border border-stone-200 bg-stone-50 text-stone-800 font-mono">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Garis Bujur (Longitude)</label>
-                    <input type="text" name="recorded_lng" id="checkpoint-lng" placeholder="107.5997" class="w-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-mono">
+                    <label class="block font-medium text-stone-700 mb-1">Garis Bujur (Longitude)</label>
+                    <input type="text" name="recorded_lng" id="checkpoint-lng" placeholder="107.5997" class="w-full p-2 rounded-lg border border-stone-200 bg-stone-50 text-stone-800 font-mono">
                 </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Suhu Kontainer (°C) *</label>
-                    <input type="number" step="0.1" name="container_temperature" id="checkpoint-temp-input" value="{{ $idealMidTemp }}" required class="w-full p-2 rounded-lg border border-slate-200 text-slate-800 font-mono">
+                    <label class="block font-medium text-stone-700 mb-1">Suhu Kontainer (°C) *</label>
+                    <input type="number" step="0.1" name="container_temperature" id="checkpoint-temp-input" value="{{ $idealMidTemp }}" required class="w-full p-2 rounded-lg border border-stone-200 text-stone-800 font-mono">
                     <!-- OPSI CEPAT SUHU -->
                     <div class="flex items-center gap-1 flex-wrap mt-1">
-                        <button type="button" onclick="setCheckpointTemp({{ $idealMidTemp }})" class="px-1.5 py-0.5 rounded bg-teal-100 hover:bg-teal-600 hover:text-white text-[9px] font-bold text-teal-800 cursor-pointer">Target ({{ $idealMidTemp }}°C)</button>
-                        <button type="button" onclick="setCheckpointTemp({{ $shipment->target_temp_min }})" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 cursor-pointer">Min ({{ $shipment->target_temp_min }}°C)</button>
-                        <button type="button" onclick="setCheckpointTemp({{ $shipment->target_temp_max }})" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 cursor-pointer">Max ({{ $shipment->target_temp_max }}°C)</button>
+                        <button type="button" onclick="setCheckpointTemp({{ $idealMidTemp }})" class="px-1.5 py-0.5 rounded bg-brand-100 hover:bg-brand-600 hover:text-white text-[9px] font-bold text-brand-800 cursor-pointer">Target ({{ $idealMidTemp }}°C)</button>
+                        <button type="button" onclick="setCheckpointTemp({{ $shipment->target_temp_min }})" class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[9px] text-stone-700 cursor-pointer">Min ({{ $shipment->target_temp_min }}°C)</button>
+                        <button type="button" onclick="setCheckpointTemp({{ $shipment->target_temp_max }})" class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[9px] text-stone-700 cursor-pointer">Max ({{ $shipment->target_temp_max }}°C)</button>
                     </div>
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Waktu Kejadian *</label>
-                    <input type="datetime-local" name="event_time" value="{{ now()->format('Y-m-d\TH:i') }}" required class="w-full p-2 rounded-lg border border-slate-200 text-slate-800 font-mono">
+                    <label class="block font-medium text-stone-700 mb-1">Waktu Kejadian *</label>
+                    <input type="datetime-local" name="event_time" value="{{ now()->format('Y-m-d\TH:i') }}" required class="w-full p-2 rounded-lg border border-stone-200 text-stone-800 font-mono">
                 </div>
             </div>
 
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Ringkasan Status *</label>
-                <input type="text" name="status_snapshot" id="checkpoint-headline" required placeholder="Contoh: Lolos pemeriksaan transit di Bandara Dubai DXB" class="w-full p-2 rounded-lg border border-slate-200 text-slate-800">
+                <label class="block font-medium text-stone-700 mb-1">Ringkasan Status *</label>
+                <input type="text" name="status_snapshot" id="checkpoint-headline" required placeholder="Contoh: Lolos pemeriksaan transit di Bandara Dubai DXB" class="w-full p-2 rounded-lg border border-stone-200 text-stone-800">
             </div>
 
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Detail Observasi &amp; Catatan</label>
-                <textarea name="description" rows="2" required placeholder="Es kering masih aman, suhu kotak diperiksa normal..." class="w-full p-2 rounded-lg border border-slate-200 text-slate-800"></textarea>
+                <label class="block font-medium text-stone-700 mb-1">Detail Observasi &amp; Catatan</label>
+                <textarea name="description" rows="2" required placeholder="Es kering masih aman, suhu kotak diperiksa normal..." class="w-full p-2 rounded-lg border border-stone-200 text-stone-800"></textarea>
             </div>
 
             <div class="pt-3 flex justify-end gap-2">
-                <button type="button" onclick="document.getElementById('modal-checkpoint').classList.add('hidden')" class="px-4 py-2 rounded-lg border border-slate-200 text-slate-600 font-medium">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold">Simpan Titik Transit</button>
+                <button type="button" onclick="document.getElementById('modal-checkpoint').classList.add('hidden')" class="px-4 py-2 rounded-lg border border-stone-200 text-stone-600 font-medium">Batal</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold">Simpan Titik Transit</button>
             </div>
         </form>
     </div>
@@ -572,14 +635,14 @@
 <!-- MODAL EXCEPTION -->
 <div id="modal-exception" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
     <div class="w-full max-w-lg bg-white rounded-xl p-6 shadow-xl space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center justify-between border-b border-stone-100 pb-3">
             <div>
                 <h3 class="text-sm font-bold text-rose-700 flex items-center gap-1.5">
                     <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i> Laporkan Insiden &amp; Kendala Pengiriman
                 </h3>
-                <p class="text-[11px] text-slate-500">Pilih contoh kendala yang sering terjadi atau ketik detail kejadian</p>
+                <p class="text-[11px] text-stone-500">Pilih kendala atau tulis detail kejadian.</p>
             </div>
-            <button onclick="document.getElementById('modal-exception').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
+            <button onclick="document.getElementById('modal-exception').classList.add('hidden')" class="text-stone-400 hover:text-stone-600">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
         </div>
@@ -587,8 +650,8 @@
         <form method="POST" action="{{ route('exceptions.store', $shipment->id) }}" class="space-y-3.5 text-xs">
             @csrf
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Kategori Insiden *</label>
-                <select name="exception_type" id="exception-type-select" required onchange="updateCauseOptions()" class="w-full p-2.5 rounded-lg border border-slate-200 text-slate-800 focus:outline-none focus:border-rose-500 bg-white">
+                <label class="block font-semibold text-stone-700 mb-1">Kategori Insiden *</label>
+                <select name="exception_type" id="exception-type-select" required onchange="updateCauseOptions()" class="w-full p-2.5 rounded-lg border border-stone-200 text-stone-800 focus:outline-none focus:border-rose-500 bg-white">
                     <option value="TEMPERATURE_BREACH">Penyimpangan Suhu (TEMPERATURE_BREACH)</option>
                     <option value="WEATHER_DELAY">Keterlambatan Cuaca (WEATHER_DELAY)</option>
                     <option value="CUSTOMS_HOLD">Tertahan Bea Cukai (CUSTOMS_HOLD)</option>
@@ -601,16 +664,16 @@
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Tingkat Keparahan (Severity) *</label>
-                    <select name="severity" required class="w-full p-2 rounded-lg border border-slate-200 text-slate-800 bg-white">
+                    <label class="block font-semibold text-stone-700 mb-1">Tingkat Keparahan (Severity) *</label>
+                    <select name="severity" required class="w-full p-2 rounded-lg border border-stone-200 text-stone-800 bg-white">
                         <option value="LOW">LOW (Rendah)</option>
                         <option value="MEDIUM" selected>MEDIUM (Sedang)</option>
                         <option value="HIGH">HIGH (Tinggi)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Waktu Terdeteksi *</label>
-                    <input type="datetime-local" name="detected_at" value="{{ now()->format('Y-m-d\TH:i') }}" required class="w-full p-2 rounded-lg border border-slate-200 text-slate-800 font-mono">
+                    <label class="block font-semibold text-stone-700 mb-1">Waktu Terdeteksi *</label>
+                    <input type="datetime-local" name="detected_at" value="{{ now()->format('Y-m-d\TH:i') }}" required class="w-full p-2 rounded-lg border border-stone-200 text-stone-800 font-mono">
                 </div>
             </div>
 
@@ -622,13 +685,13 @@
                     </label>
                     <span class="text-[10px] text-rose-700 font-mono font-medium">Panduan Standar</span>
                 </div>
-                <select id="quick-cause-select" onchange="applyCauseOption(this.value)" class="w-full p-2 rounded-lg border border-rose-200 bg-white text-slate-800 text-xs focus:outline-none focus:border-rose-500">
+                <select id="quick-cause-select" onchange="applyCauseOption(this.value)" class="w-full p-2 rounded-lg border border-rose-200 bg-white text-stone-800 text-xs focus:outline-none focus:border-rose-500">
                     <!-- Populated dynamically via JS -->
                 </select>
 
                 <!-- Quick clickable pill chips -->
                 <div>
-                    <span class="text-[10px] text-slate-500 block mb-1">Pilihan Cepat 1-Klik:</span>
+                    <span class="text-[10px] text-stone-500 block mb-1">Pilihan Cepat 1-Klik:</span>
                     <div id="cause-chips-container" class="flex flex-wrap gap-1.5">
                         <!-- Populated dynamically via JS -->
                     </div>
@@ -636,12 +699,12 @@
             </div>
 
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Penjelasan Penyebab Utama (Bisa Disesuaikan) *</label>
-                <textarea name="root_cause" id="root-cause-textarea" rows="3" required placeholder="Pilih opsi standar di atas atau ketik rincian penyebab kejadian di sini..." class="w-full p-2.5 rounded-lg border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-rose-500"></textarea>
+                <label class="block font-semibold text-stone-700 mb-1">Penjelasan Penyebab Utama (Bisa Disesuaikan) *</label>
+                <textarea name="root_cause" id="root-cause-textarea" rows="3" required placeholder="Pilih opsi standar di atas atau ketik rincian penyebab kejadian di sini..." class="w-full p-2.5 rounded-lg border border-stone-200 text-stone-800 text-xs focus:outline-none focus:border-rose-500"></textarea>
             </div>
 
-            <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
-                <button type="button" onclick="document.getElementById('modal-exception').classList.add('hidden')" class="px-4 py-2 rounded-lg border border-slate-200 text-slate-600 font-medium hover:bg-slate-50">Batal</button>
+            <div class="pt-3 flex justify-end gap-2 border-t border-stone-100">
+                <button type="button" onclick="document.getElementById('modal-exception').classList.add('hidden')" class="px-4 py-2 rounded-lg border border-stone-200 text-stone-600 font-medium hover:bg-stone-50">Batal</button>
                 <button type="submit" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold shadow-xs">Kirim Laporan Insiden</button>
             </div>
         </form>
@@ -696,62 +759,62 @@
             const destEmoji = mode === 'sea' ? svgAnchor : svgPin;
             const originTitle = mode === 'sea' ? 'Pelabuhan Muat Asal' : (mode === 'land' ? 'Gudang / Titik Asal' : 'Bandara / Titik Asal');
             const destTitle = mode === 'sea' ? 'Pelabuhan Bongkar Tujuan' : (mode === 'land' ? 'Fasilitas / Titik Tujuan' : 'Bandara / Titik Tujuan');
-            const routeColor = s.is_delayed ? '#f59e0b' : (mode === 'sea' ? '#0d9488' : (mode === 'land' ? '#d97706' : '#0284c7'));
+            const routeColor = s.is_delayed ? '#F59E0B' : (mode === 'sea' ? '#38BDF8' : (mode === 'land' ? '#64748B' : '#0284C7'));
 
             function createPointPopup(nodeType, title, locationName, cityCountry, temp, timestamp) {
                 let tempHtml = '';
                 if (temp !== null && temp !== undefined) {
                     const isSafe = temp >= s.target_temp_min && temp <= s.target_temp_max;
                     tempHtml = `
-                        <div class="p-2 rounded bg-teal-50 border border-teal-200/80 flex items-center justify-between text-xs">
+                        <div class="p-2 rounded bg-brand-50 border border-brand-200/80 flex items-center justify-between text-xs">
                             <div>
-                                <span class="text-[10px] text-teal-800 font-semibold block">Suhu Kontainer:</span>
-                                <span class="font-mono font-bold text-sm text-teal-950">${temp}&deg;C</span>
-                                <span class="text-[10px] font-semibold ml-1 ${isSafe ? 'text-emerald-700' : 'text-rose-600'}">
+                                <span class="text-[10px] text-brand-800 font-semibold block">Suhu Kontainer:</span>
+                                <span class="font-mono font-bold text-sm text-brand-950">${temp}&deg;C</span>
+                                <span class="text-[10px] font-semibold ml-1 ${isSafe ? 'text-brand-700' : 'text-rose-600'}">
                                     ${isSafe ? 'Batas Aman' : 'DI LUAR BATAS AMAN'}
                                 </span>
                             </div>
-                            <div class="text-right text-[10px] text-slate-500">
+                            <div class="text-right text-[10px] text-stone-500">
                                 <span class="block">Target:</span>
-                                <span class="font-mono font-bold text-slate-700">${s.target_temp_min}&deg;C ~ ${s.target_temp_max}&deg;C</span>
+                                <span class="font-mono font-bold text-stone-700">${s.target_temp_min}&deg;C ~ ${s.target_temp_max}&deg;C</span>
                             </div>
                         </div>
                     `;
                 }
 
                 return `
-                    <div class="font-sans text-slate-800 text-xs p-3 space-y-2 min-w-[240px]">
-                        <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
-                            <div class="flex items-center gap-1.5 font-bold text-slate-900">
+                    <div class="font-sans text-stone-800 text-xs p-3 space-y-2 min-w-[240px]">
+                        <div class="flex items-center justify-between pb-1.5 border-b border-stone-100">
+                            <div class="flex items-center gap-1.5 font-bold text-stone-900">
                                 <span class="text-sm">${modeIcon}</span>
-                                <span class="font-mono text-xs text-teal-800 font-bold">${s.shipment_number}</span>
+                                <span class="font-mono text-xs text-brand-800 font-bold">${s.shipment_number}</span>
                             </div>
-                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${s.is_delayed ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${s.is_delayed ? 'bg-amber-100 text-amber-800' : 'bg-brand-100 text-brand-800'}">
                                 ${s.current_status}
                             </span>
                         </div>
 
-                        <div class="text-[11px] text-slate-700 bg-slate-50 p-2 rounded border border-slate-200/80">
-                            <span class="text-[10px] uppercase font-bold text-teal-700 block">${title}</span>
-                            <div class="font-semibold text-slate-900">${locationName}</div>
-                            ${cityCountry ? `<div class="text-slate-500 text-[10px]">${cityCountry}</div>` : ''}
-                            ${timestamp ? `<div class="text-[10px] font-mono text-slate-400 mt-0.5">${timestamp}</div>` : ''}
+                        <div class="text-[11px] text-stone-700 bg-stone-50 p-2 rounded border border-stone-200/80">
+                            <span class="text-[10px] uppercase font-bold text-brand-700 block">${title}</span>
+                            <div class="font-semibold text-stone-900">${locationName}</div>
+                            ${cityCountry ? `<div class="text-stone-500 text-[10px]">${cityCountry}</div>` : ''}
+                            ${timestamp ? `<div class="text-[10px] font-mono text-stone-400 mt-0.5">${timestamp}</div>` : ''}
                         </div>
 
                         <div class="space-y-0.5">
-                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Muatan Barang Medis</span>
-                            <div class="font-bold text-slate-900 text-xs">${s.product_name}</div>
-                            <div class="flex items-center gap-2 text-[11px] text-slate-600">
-                                <span>Kode Produksi: <b class="font-mono text-teal-900">${s.batch_number}</b></span>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-stone-400 block">Muatan Barang Medis</span>
+                            <div class="font-bold text-stone-900 text-xs">${s.product_name}</div>
+                            <div class="flex items-center gap-2 text-[11px] text-stone-600">
+                                <span>Kode Produksi: <b class="font-mono text-brand-900">${s.batch_number}</b></span>
                                 <span>&bull;</span>
-                                <span><b class="text-slate-800">${Number(s.quantity_vials).toLocaleString()} botol/kemasan</b></span>
+                                <span><b class="text-stone-800">${Number(s.quantity_vials).toLocaleString()} botol/kemasan</b></span>
                             </div>
                         </div>
 
                         ${tempHtml}
 
-                        <div class="pt-1 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
-                            <span>Carrier: <b class="text-slate-700">${s.carrier_name}</b></span>
+                        <div class="pt-1 border-t border-stone-100 flex items-center justify-between text-[10px] text-stone-500">
+                            <span>Carrier: <b class="text-stone-700">${s.carrier_name}</b></span>
                             <span class="uppercase font-mono font-semibold">${s.transport_type} FREIGHT</span>
                         </div>
                     </div>
@@ -776,7 +839,7 @@
             const boundLngLats = [];
 
             // 1. Origin Marker
-            const originEl = makeEl(`<div class="w-8 h-8 rounded-full bg-teal-800 text-white flex items-center justify-center font-bold text-sm shadow-md border-2 border-white ring-2 ring-teal-900/30 cursor-pointer">${originEmoji}</div>`);
+            const originEl = makeEl(`<div class="w-8 h-8 rounded-full bg-brand-800 text-white flex items-center justify-center font-bold text-sm shadow-md border-2 border-white ring-2 ring-brand-900/30 cursor-pointer">${originEmoji}</div>`);
             new maplibregl.Marker({ element: originEl, anchor: 'center' })
                 .setLngLat([originLng, originLat])
                 .setPopup(createPopup(createPointPopup('ORIGIN', originTitle, s.origin.name, `${s.origin.city}, ${s.origin.country}`, null, null)))
@@ -802,7 +865,7 @@
                     lastEventTime = ev.formatted_time;
 
                     const isAlert = ev.event_type === 'EXCEPTION_OCCURRED' || (ev.container_temperature !== null && (ev.container_temperature < s.target_temp_min || ev.container_temperature > s.target_temp_max));
-                    const cpEl = makeEl(`<div class="w-6 h-6 rounded-full ${isAlert ? 'bg-rose-600' : 'bg-teal-600'} text-white flex items-center justify-center text-xs shadow-md border-2 border-white font-bold cursor-pointer">${isAlert ? svgAlert : '<span class="w-2 h-2 rounded-full bg-white"></span>'}</div>`);
+                    const cpEl = makeEl(`<div class="w-6 h-6 rounded-full ${isAlert ? 'bg-rose-600' : 'bg-brand-600'} text-white flex items-center justify-center text-xs shadow-md border-2 border-white font-bold cursor-pointer">${isAlert ? svgAlert : '<span class="w-2 h-2 rounded-full bg-white"></span>'}</div>`);
 
                     new maplibregl.Marker({ element: cpEl, anchor: 'center' })
                         .setLngLat([evLng, evLat])
@@ -819,7 +882,7 @@
             });
 
             // 3. Destination Marker
-            const destEl = makeEl(`<div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-md border-2 border-white ring-2 ring-emerald-900/30 cursor-pointer">${destEmoji}</div>`);
+            const destEl = makeEl(`<div class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-md border-2 border-white ring-2 ring-brand-900/30 cursor-pointer">${destEmoji}</div>`);
             new maplibregl.Marker({ element: destEl, anchor: 'center' })
                 .setLngLat([destLng, destLat])
                 .setPopup(createPopup(createPointPopup('DESTINATION', destTitle, s.destination.name, `${s.destination.city}, ${s.destination.country}`, null, null)))
@@ -830,7 +893,7 @@
             // 4. Active Vehicle Marker
             if (s.current_status === 'IN_TRANSIT' || s.current_status === 'PICKED_UP') {
                 const vehicleCoord = lastValidCoord || [(originLat + destLat) / 2, (originLng + destLng) / 2];
-                const vehicleEl = makeEl(`<div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-teal-600 text-white shadow-xl text-base border-2 border-white ring-2 ring-teal-500/40 cursor-pointer"><span class="animate-ping absolute inset-0 rounded-full bg-teal-400 opacity-60"></span><span class="relative z-10">${modeIcon}</span></div>`);
+                const vehicleEl = makeEl(`<div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-brand-600 text-white shadow-xl text-base border-2 border-white ring-2 ring-brand-500/40 cursor-pointer"><span class="animate-ping absolute inset-0 rounded-full bg-brand-400 opacity-60"></span><span class="relative z-10">${modeIcon}</span></div>`);
                 const vMarker = new maplibregl.Marker({ element: vehicleEl, anchor: 'center' })
                     .setLngLat([Number(vehicleCoord[1]), Number(vehicleCoord[0])])
                     .setPopup(createPopup(createPointPopup(
@@ -917,13 +980,13 @@
 
                         data.data.forEach(item => {
                             const row = document.createElement('div');
-                            row.className = 'p-2 hover:bg-teal-50 rounded-lg cursor-pointer border-b border-slate-100 last:border-b-0 flex items-start justify-between gap-2';
+                            row.className = 'p-2 hover:bg-brand-50 rounded-lg cursor-pointer border-b border-stone-100 last:border-b-0 flex items-start justify-between gap-2';
                             row.innerHTML = `
                                 <div class="flex-1">
-                                    <div class="font-semibold text-slate-900">${item.name}</div>
-                                    <div class="text-[10px] text-slate-400 truncate max-w-xs">${item.display_name}</div>
+                                    <div class="font-semibold text-stone-900">${item.name}</div>
+                                    <div class="text-[10px] text-stone-400 truncate max-w-xs">${item.display_name}</div>
                                 </div>
-                                <span class="text-[10px] font-mono font-bold text-teal-700 bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded shrink-0">
+                                <span class="text-[10px] font-mono font-bold text-brand-700 bg-brand-50 border border-brand-200 px-1.5 py-0.5 rounded shrink-0">
                                     ${item.lat.toFixed(4)}, ${item.lng.toFixed(4)}
                                 </span>
                             `;
@@ -940,7 +1003,7 @@
                             geocodeResults.appendChild(row);
                         });
                     } else {
-                        geocodeResults.innerHTML = '<div class="p-2 text-slate-400 text-center text-xs">Koordinat tidak ditemukan untuk pencarian tersebut.</div>';
+                        geocodeResults.innerHTML = '<div class="p-2 text-stone-400 text-center text-xs">Koordinat tidak ditemukan untuk pencarian tersebut.</div>';
                         geocodeResults.classList.remove('hidden');
                     }
                 } catch (err) {
@@ -1150,7 +1213,7 @@
                 if (chipsContainer && idx < 3) {
                     const chip = document.createElement('button');
                     chip.type = 'button';
-                    chip.className = 'px-2 py-1 rounded bg-white hover:bg-rose-100 hover:text-rose-800 text-[10px] text-slate-700 border border-rose-200 transition-colors text-left truncate max-w-full font-medium';
+                    chip.className = 'px-2 py-1 rounded bg-white hover:bg-rose-100 hover:text-rose-800 text-[10px] text-stone-700 border border-rose-200 transition-colors text-left truncate max-w-full font-medium';
                     chip.textContent = (opt.length > 42 ? opt.substring(0, 39) + '...' : opt);
                     chip.title = opt;
                     chip.onclick = function () {

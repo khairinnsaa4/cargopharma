@@ -94,7 +94,7 @@
     <div {{ $attributes->merge(['class' => 'earth-hud-panel absolute top-3 left-3 z-[400] flex flex-wrap items-center gap-1.5 rounded-xl p-1.5 max-w-[calc(100%-1.5rem)]']) }}>
         <!-- Map Form / Shape Selector -->
         <div class="inline-flex items-center gap-0.5">
-            <span class="text-[10px] font-bold text-teal-300/80 uppercase px-1.5 hidden md:inline tracking-wider">Bentuk:</span>
+            <span class="text-[10px] font-bold text-brand-300/80 uppercase px-1.5 hidden md:inline tracking-wider">Bentuk:</span>
             <button type="button" data-earth-shape-btn="{{ $mapId }}" data-shape="globe"
                 onclick="window.CargoEarthMap.setShape('{{ $mapId }}', 'globe')"
                 title="Globe 3D (Bola Bumi)"
@@ -130,7 +130,7 @@
 
         <!-- Earth Map Style Selector -->
         <div class="inline-flex items-center gap-1">
-            <i data-lucide="layers" class="w-3.5 h-3.5 text-teal-400 ml-1 shrink-0 hidden sm:block"></i>
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-brand-400 ml-1 shrink-0 hidden sm:block"></i>
             <select data-earth-style-select="{{ $mapId }}"
                 onchange="window.CargoEarthMap.setBasemap('{{ $mapId }}', this.value)"
                 aria-label="Pilih Gaya Peta Bumi"

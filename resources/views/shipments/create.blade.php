@@ -4,64 +4,64 @@
 <div class="max-w-4xl mx-auto space-y-6">
 
     <!-- HEADER -->
-    <div class="pb-3 border-b border-slate-200">
-        <div class="flex items-center gap-2 mb-1 text-xs text-slate-500 font-medium">
-            <a href="{{ route('shipments.index') }}" class="hover:text-teal-700">Pengiriman</a>
+    <div class="pb-3 border-b border-stone-200">
+        <div class="flex items-center gap-2 mb-1 text-xs text-stone-500 font-medium">
+            <a href="{{ route('shipments.index') }}" class="hover:text-brand-700">Pengiriman</a>
             <span>/</span>
-            <span class="text-slate-800 font-bold">Baru</span>
+            <span class="text-stone-800 font-bold">Baru</span>
         </div>
-        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Pengiriman Baru</h1>
+        <h1 class="text-xl font-bold text-stone-900 tracking-tight">Pengiriman Baru</h1>
     </div>
 
     <!-- FORM CARD -->
-    <div class="p-6 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-6">
+    <div class="p-6 rounded-xl bg-white border border-stone-200/90 shadow-sm space-y-6">
 
         <!-- QUICK PRESET TEMPLATES BANNER (OPSI SIAP PAKAI) -->
-        <div class="p-4 rounded-xl bg-gradient-to-r from-teal-50 via-slate-50 to-emerald-50/40 border border-teal-200 shadow-xs space-y-3">
+        <div class="p-4 rounded-xl bg-gradient-to-r from-brand-50 via-stone-50 to-brand-50/40 border border-brand-200 shadow-xs space-y-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <span class="p-1.5 rounded-lg bg-teal-600 text-white shadow-2xs">
+                    <span class="p-1.5 rounded-lg bg-brand-600 text-white shadow-2xs">
                         <i data-lucide="zap" class="w-4 h-4"></i>
                     </span>
                     <div>
-                        <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Pilihan Cepat Contoh Barang Medis</h4>
-                        <p class="text-[11px] text-slate-600">Tidak perlu mengetik manual — cukup klik salah satu contoh barang medis di bawah untuk langsung mengisi formulir:</p>
+                        <h4 class="text-xs font-bold text-stone-900 uppercase tracking-wider">Contoh Barang (Opsional)</h4>
+                        <p class="text-[11px] text-stone-600">Pilih contoh untuk mengisi formulir.</p>
                     </div>
                 </div>
             </div>
 
             <!-- PRESET BUTTONS / CARDS -->
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
-                <button type="button" onclick="applyPreset('nopv2')" class="p-3 rounded-lg border border-teal-300 bg-white hover:bg-teal-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
+                <button type="button" onclick="applyPreset('nopv2')" class="p-3 rounded-lg border border-brand-300 bg-white hover:bg-brand-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-bold group-hover:text-white text-slate-900 inline-flex items-center gap-1.5"><i data-lucide="snowflake" class="w-3.5 h-3.5 text-cyan-400"></i> Vaksin Polio Anak</span>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-100 text-cyan-800 group-hover:bg-white/20 group-hover:text-white">-20°C</span>
+                        <span class="text-xs font-bold group-hover:text-white text-stone-900 inline-flex items-center gap-1.5"><i data-lucide="snowflake" class="w-3.5 h-3.5 text-brand-400"></i> Vaksin Polio Anak</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-100 text-brand-800 group-hover:bg-white/20 group-hover:text-white">-20°C</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 group-hover:text-teal-100 line-clamp-1">Vaksin Beku (50.000 Botol)</p>
+                    <p class="text-[11px] text-stone-500 group-hover:text-brand-100 line-clamp-1">50.000 botol</p>
                 </button>
 
-                <button type="button" onclick="applyPreset('hepb')" class="p-3 rounded-lg border border-emerald-300 bg-white hover:bg-emerald-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
+                <button type="button" onclick="applyPreset('hepb')" class="p-3 rounded-lg border border-brand-300 bg-white hover:bg-brand-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-bold group-hover:text-white text-slate-900 inline-flex items-center gap-1.5"><i data-lucide="syringe" class="w-3.5 h-3.5 text-emerald-400"></i> Vaksin Hepatitis B</span>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 group-hover:bg-white/20 group-hover:text-white">+2°C s/d +8°C</span>
+                        <span class="text-xs font-bold group-hover:text-white text-stone-900 inline-flex items-center gap-1.5"><i data-lucide="syringe" class="w-3.5 h-3.5 text-brand-400"></i> Vaksin Hepatitis B</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-100 text-brand-800 group-hover:bg-white/20 group-hover:text-white">+2°C s/d +8°C</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 group-hover:text-emerald-100 line-clamp-1">Simpan Dingin Kulkas (25.000 Botol)</p>
+                    <p class="text-[11px] text-stone-500 group-hover:text-brand-100 line-clamp-1">25.000 botol</p>
                 </button>
 
-                <button type="button" onclick="applyPreset('insulin')" class="p-3 rounded-lg border border-blue-300 bg-white hover:bg-blue-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
+                <button type="button" onclick="applyPreset('insulin')" class="p-3 rounded-lg border border-brand-300 bg-white hover:bg-brand-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-bold group-hover:text-white text-slate-900 inline-flex items-center gap-1.5"><i data-lucide="pill" class="w-3.5 h-3.5 text-blue-400"></i> Obat Suntik Insulin</span>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-100 text-blue-800 group-hover:bg-white/20 group-hover:text-white">+2°C s/d +8°C</span>
+                        <span class="text-xs font-bold group-hover:text-white text-stone-900 inline-flex items-center gap-1.5"><i data-lucide="pill" class="w-3.5 h-3.5 text-brand-400"></i> Obat Suntik Insulin</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-100 text-brand-800 group-hover:bg-white/20 group-hover:text-white">+2°C s/d +8°C</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 group-hover:text-blue-100 line-clamp-1">Obat Diabetes (15.000 Tabung)</p>
+                    <p class="text-[11px] text-stone-500 group-hover:text-brand-100 line-clamp-1">15.000 tabung</p>
                 </button>
 
-                <button type="button" onclick="applyPreset('mrna')" class="p-3 rounded-lg border border-indigo-300 bg-white hover:bg-indigo-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
+                <button type="button" onclick="applyPreset('mrna')" class="p-3 rounded-lg border border-brand-300 bg-white hover:bg-brand-600 hover:text-white text-left transition-all shadow-2xs group cursor-pointer">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-bold group-hover:text-white text-slate-900 inline-flex items-center gap-1.5"><i data-lucide="thermometer-snowflake" class="w-3.5 h-3.5 text-indigo-400"></i> Vaksin Ekstra Dingin</span>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800 group-hover:bg-white/20 group-hover:text-white">-70°C</span>
+                        <span class="text-xs font-bold group-hover:text-white text-stone-900 inline-flex items-center gap-1.5"><i data-lucide="thermometer-snowflake" class="w-3.5 h-3.5 text-brand-400"></i> Vaksin Ekstra Dingin</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-100 text-brand-800 group-hover:bg-white/20 group-hover:text-white">-70°C</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 group-hover:text-indigo-100 line-clamp-1">Kotak Es Kering (30.000 Botol)</p>
+                    <p class="text-[11px] text-stone-500 group-hover:text-brand-100 line-clamp-1">30.000 botol</p>
                 </button>
             </div>
         </div>
@@ -71,27 +71,28 @@
 
             <!-- 1. Consignment Identity & Routing -->
             <div class="space-y-3">
-                <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider pb-2 border-b border-slate-100 flex items-center gap-2">
-                    <i data-lucide="file-text" class="w-4 h-4 text-teal-600"></i> Rute &amp; Armada
+                <h3 class="text-xs font-bold text-stone-900 uppercase tracking-wider pb-2 border-b border-stone-100 flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-[10px] font-bold">1</span>
+                    <i data-lucide="file-text" class="w-4 h-4 text-brand-600"></i> Rute &amp; Armada
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Nomor Resi / AWB *</label>
+                        <label class="block font-medium text-stone-700 mb-1">Nomor Resi / AWB *</label>
                         <input type="text" name="shipment_number" value="{{ old('shipment_number', 'SHP-' . date('Y') . '-' . rand(100000, 999999)) }}" required 
-                            class="w-full p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-900 font-mono font-bold">
+                            class="w-full p-2.5 rounded-lg border border-stone-200 bg-stone-50 text-stone-900 font-mono font-bold">
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Penerima (Klien / Organisasi) *</label>
-                        <select name="customer_id" required class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800">
+                        <label class="block font-medium text-stone-700 mb-1">Penerima (Klien / Organisasi) *</label>
+                        <select name="customer_id" required class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800">
                             @foreach($customers as $c)
                             <option value="{{ $c->id }}" {{ old('customer_id') == $c->id ? 'selected' : '' }}>{{ $c->organization ?? $c->name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Mitra Armada Kurir *</label>
-                        <select name="carrier_id" required class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800">
+                        <label class="block font-medium text-stone-700 mb-1">Mitra Armada Kurir *</label>
+                        <select name="carrier_id" required class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800">
                             @foreach($carriers as $car)
                             <option value="{{ $car->id }}" {{ old('carrier_id') == $car->id ? 'selected' : '' }}>{{ $car->name }}</option>
                             @endforeach
@@ -101,16 +102,16 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Titik Keberangkatan (Asal) *</label>
-                        <select name="origin_location_id" required class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800">
+                        <label class="block font-medium text-stone-700 mb-1">Titik Keberangkatan (Asal) *</label>
+                        <select name="origin_location_id" required class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800">
                             @foreach($locations as $loc)
                             <option value="{{ $loc->id }}" {{ $loc->code === 'BDO-PLANT' ? 'selected' : '' }}>{{ $loc->name }} ({{ $loc->city }})</option>
                             @endforeach
                         </select>
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Titik Tujuan (Penerima) *</label>
-                        <select name="destination_location_id" required class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800">
+                        <label class="block font-medium text-stone-700 mb-1">Titik Tujuan (Penerima) *</label>
+                        <select name="destination_location_id" required class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800">
                             @foreach($locations as $loc)
                             <option value="{{ $loc->id }}" {{ $loc->code === 'ABV-COLD' ? 'selected' : '' }}>{{ $loc->name }} ({{ $loc->city }})</option>
                             @endforeach
@@ -121,119 +122,120 @@
 
             <!-- 2. Cargo & Thermal Thresholds -->
             <div class="space-y-4 pt-2">
-                <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="package" class="w-4 h-4 text-teal-600"></i> Detail Barang Medis &amp; Suhu
+                <div class="flex items-center justify-between pb-2 border-b border-stone-100">
+                    <h3 class="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-[10px] font-bold">2</span>
+                        <i data-lucide="package" class="w-4 h-4 text-brand-600"></i> Barang &amp; Suhu
                     </h3>
-                    <button type="button" onclick="addItemRow()" class="px-2.5 py-1 rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-semibold flex items-center gap-1 shadow-xs transition-colors">
+                    <button type="button" onclick="addItemRow()" class="px-2.5 py-1 rounded-lg border border-brand-300 bg-brand-50 hover:bg-brand-100 text-brand-800 text-[11px] font-semibold flex items-center gap-1 shadow-xs transition-colors">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Barang
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
                     <div class="sm:col-span-2">
-                        <label class="block font-medium text-slate-700 mb-1">Jenis Barang Medis *</label>
+                        <label class="block font-medium text-stone-700 mb-1">Jenis Barang Medis *</label>
                         <input type="text" name="cargo_type" value="Vaksin Polio Anak (Simpan Beku)" required 
-                            class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800">
+                            class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800">
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Batas Suhu Terdingin (°C) *</label>
+                        <label class="block font-medium text-stone-700 mb-1">Batas Suhu Terdingin (°C) *</label>
                         <input type="number" step="0.5" name="target_temp_min" id="target_temp_min" value="-25.0" required 
-                            class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                            class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Batas Suhu Terhangat (°C) *</label>
+                        <label class="block font-medium text-stone-700 mb-1">Batas Suhu Terhangat (°C) *</label>
                         <input type="number" step="0.5" name="target_temp_max" id="target_temp_max" value="-15.0" required 
-                            class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                            class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                     </div>
                 </div>
 
                 <!-- OPSI CEPAT RENTANG SUHU STANDAR FARMASI -->
-                <div class="flex items-center gap-1.5 flex-wrap p-2 rounded-lg bg-slate-50 border border-slate-200/80">
-                    <span class="text-[10px] text-slate-600 font-bold uppercase flex items-center gap-1">
-                        <i data-lucide="thermometer-snowflake" class="w-3.5 h-3.5 text-teal-600"></i> Pilih Suhu Penyimpanan:
+                <div class="flex items-center gap-1.5 flex-wrap p-2 rounded-lg bg-stone-50 border border-stone-200/80">
+                    <span class="text-[10px] text-stone-600 font-bold uppercase flex items-center gap-1">
+                        <i data-lucide="thermometer-snowflake" class="w-3.5 h-3.5 text-brand-600"></i> Pilih Suhu Penyimpanan:
                     </span>
-                    <button type="button" onclick="setTempRange(-25, -15)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
-                        <i data-lucide="snowflake" class="w-3 h-3 text-cyan-400"></i> Beku (-25°C s/d -15°C)
+                    <button type="button" onclick="setTempRange(-25, -15)" class="px-2 py-0.5 rounded bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-stone-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="snowflake" class="w-3 h-3 text-brand-400"></i> Beku (-25°C s/d -15°C)
                     </button>
-                    <button type="button" onclick="setTempRange(2, 8)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
-                        <i data-lucide="thermometer" class="w-3 h-3 text-emerald-400"></i> Dingin Kulkas (+2°C s/d +8°C)
+                    <button type="button" onclick="setTempRange(2, 8)" class="px-2 py-0.5 rounded bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-stone-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="thermometer" class="w-3 h-3 text-brand-400"></i> Dingin Kulkas (+2°C s/d +8°C)
                     </button>
-                    <button type="button" onclick="setTempRange(-80, -60)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
-                        <i data-lucide="thermometer-snowflake" class="w-3 h-3 text-indigo-400"></i> Ekstra Beku (-80°C s/d -60°C)
+                    <button type="button" onclick="setTempRange(-80, -60)" class="px-2 py-0.5 rounded bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-stone-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="thermometer-snowflake" class="w-3 h-3 text-brand-400"></i> Ekstra Beku (-80°C s/d -60°C)
                     </button>
-                    <button type="button" onclick="setTempRange(15, 25)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                    <button type="button" onclick="setTempRange(15, 25)" class="px-2 py-0.5 rounded bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-stone-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
                         <i data-lucide="sun" class="w-3 h-3 text-amber-400"></i> Suhu Ruang Sejuk (+15°C s/d +25°C)
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Total Berat Barang (kg) *</label>
+                        <label class="block font-medium text-stone-700 mb-1">Total Berat Barang (kg) *</label>
                         <input type="number" step="0.1" name="total_weight_kg" value="850.0" required 
-                            class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                            class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Volume Ruang / Ukuran (m³)</label>
+                        <label class="block font-medium text-stone-700 mb-1">Volume Ruang / Ukuran (m³)</label>
                         <input type="number" step="0.01" name="total_volume_cbm" value="4.25" 
-                            class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                            class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                     </div>
                 </div>
 
                 <!-- DYNAMIC PHARMACEUTICAL ITEMS REPOSITORY -->
                 <div id="items-container" class="space-y-3 pt-2">
-                    <div class="item-row p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+                    <div class="item-row p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
-                                <i data-lucide="pill" class="w-3.5 h-3.5 text-teal-600"></i> Barang Medis #1
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-800 flex items-center gap-1.5">
+                                <i data-lucide="pill" class="w-3.5 h-3.5 text-brand-600"></i> Barang Medis #1
                             </span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                             <div class="sm:col-span-2">
-                                <label class="block font-medium text-slate-700 mb-1">Nama Barang / Obat / Vaksin *</label>
+                                <label class="block font-medium text-stone-700 mb-1">Nama Barang / Obat / Vaksin *</label>
                                 <input type="text" name="items[0][product_name]" value="Vaksin Polio Tetes Anak (Isi 10 Dosis/Botol)" required 
-                                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800">
+                                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800">
                             </div>
                             <div>
-                                <label class="block font-medium text-slate-700 mb-1">Kode Produksi (Batch) *</label>
+                                <label class="block font-medium text-stone-700 mb-1">Kode Produksi (Batch) *</label>
                                 <input type="text" name="items[0][batch_number]" value="BF-2024-LOT{{ rand(100, 999) }}" required 
-                                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                             </div>
                             <div>
-                                <label class="block font-medium text-slate-700 mb-1">Kode Barang *</label>
+                                <label class="block font-medium text-stone-700 mb-1">Kode Barang *</label>
                                 <input type="text" name="items[0][item_code]" value="BF-NOPV2-10D" required 
-                                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                             <div>
-                                <label class="block font-medium text-slate-700 mb-1">Jumlah Botol / Kemasan *</label>
+                                <label class="block font-medium text-stone-700 mb-1">Jumlah Botol / Kemasan *</label>
                                 <input type="number" name="items[0][quantity_vials]" value="50000" required 
-                                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                             </div>
                             <div>
-                                <label class="block font-medium text-slate-700 mb-1">Isi Dosis per Botol</label>
+                                <label class="block font-medium text-stone-700 mb-1">Isi Dosis per Botol</label>
                                 <input type="number" name="items[0][doses_per_vial]" value="10" required 
-                                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                             </div>
                             <div>
-                                <label class="block font-medium text-slate-700 mb-1">Tanggal Kedaluwarsa *</label>
+                                <label class="block font-medium text-stone-700 mb-1">Tanggal Kedaluwarsa *</label>
                                 <input type="date" name="items[0][expiry_date]" value="{{ date('Y-m-d', strtotime('+2 years')) }}" required 
-                                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                             </div>
                             <div>
-                                <label class="block font-medium text-slate-700 mb-1">Jenis Kotak Pendingin</label>
+                                <label class="block font-medium text-stone-700 mb-1">Jenis Kotak Pendingin</label>
                                 <input type="text" name="items[0][container_type]" value="Kotak Pendingin Listrik -20°C (Envirotainer)" required 
-                                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800">
+                                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800">
                                 <!-- Opsi Cepat Kontainer -->
                                 <div class="flex items-center gap-1 flex-wrap mt-1">
-                                    <span class="text-[9px] text-slate-500 font-semibold">Pilih Cepat:</span>
-                                    <button type="button" onclick="setContainerType(this, 'Kotak Pendingin Listrik -20°C (Envirotainer)')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">Kontainer Listrik -20°C</button>
-                                    <button type="button" onclick="setContainerType(this, 'Kotak Pendingin Khusus 2°-8°C (Cool Box Medis)')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">Cool Box Medis 2°-8°C</button>
-                                    <button type="button" onclick="setContainerType(this, 'Lemari Pendingin Portabel Khusus Obat')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">Pendingin Portabel</button>
-                                    <button type="button" onclick="setContainerType(this, 'Kotak Es Kering Ekstra Dingin (-75°C)')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-teal-600 hover:text-white text-[9px] text-slate-700 border border-slate-200 cursor-pointer">Kotak Es Kering -75°C</button>
+                                    <span class="text-[9px] text-stone-500 font-semibold">Pilih Cepat:</span>
+                                    <button type="button" onclick="setContainerType(this, 'Kotak Pendingin Listrik -20°C (Envirotainer)')" class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[9px] text-stone-700 border border-stone-200 cursor-pointer">Kontainer Listrik -20°C</button>
+                                    <button type="button" onclick="setContainerType(this, 'Kotak Pendingin Khusus 2°-8°C (Cool Box Medis)')" class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[9px] text-stone-700 border border-stone-200 cursor-pointer">Cool Box Medis 2°-8°C</button>
+                                    <button type="button" onclick="setContainerType(this, 'Lemari Pendingin Portabel Khusus Obat')" class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[9px] text-stone-700 border border-stone-200 cursor-pointer">Pendingin Portabel</button>
+                                    <button type="button" onclick="setContainerType(this, 'Kotak Es Kering Ekstra Dingin (-75°C)')" class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[9px] text-stone-700 border border-stone-200 cursor-pointer">Kotak Es Kering -75°C</button>
                                 </div>
                             </div>
                         </div>
@@ -243,51 +245,52 @@
 
             <!-- 3. Departure & Arrival Schedule -->
             <div class="space-y-3 pt-2">
-                <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider pb-2 border-b border-slate-100 flex items-center gap-2">
-                    <i data-lucide="clock" class="w-4 h-4 text-teal-600"></i> Jadwal &amp; ETA
+                <h3 class="text-xs font-bold text-stone-900 uppercase tracking-wider pb-2 border-b border-stone-100 flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-[10px] font-bold">3</span>
+                    <i data-lucide="clock" class="w-4 h-4 text-brand-600"></i> Jadwal &amp; ETA
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Perkiraan Berangkat *</label>
+                        <label class="block font-medium text-stone-700 mb-1">Perkiraan Berangkat *</label>
                         <input type="datetime-local" name="expected_departure" id="expected_departure" value="{{ now()->format('Y-m-d\TH:i') }}" required 
-                            class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                            class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Perkiraan Tiba (ETA) *</label>
+                        <label class="block font-medium text-stone-700 mb-1">Perkiraan Tiba (ETA) *</label>
                         <input type="datetime-local" name="expected_arrival" id="expected_arrival" value="{{ now()->addDays(3)->format('Y-m-d\TH:i') }}" required 
-                            class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                            class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                     </div>
                 </div>
 
                 <!-- OPSI CEPAT ESTIMASI HARI -->
-                <div class="flex items-center gap-1.5 flex-wrap p-2 rounded-lg bg-slate-50 border border-slate-200/80">
-                    <span class="text-[10px] text-slate-600 font-bold uppercase flex items-center gap-1">
-                        <i data-lucide="timer" class="w-3.5 h-3.5 text-teal-600"></i> Pilih Durasi Tiba (ETA):
+                <div class="flex items-center gap-1.5 flex-wrap p-2 rounded-lg bg-stone-50 border border-stone-200/80">
+                    <span class="text-[10px] text-stone-600 font-bold uppercase flex items-center gap-1">
+                        <i data-lucide="timer" class="w-3.5 h-3.5 text-brand-600"></i> Pilih Durasi Tiba (ETA):
                     </span>
-                    <button type="button" onclick="setETA(1)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                    <button type="button" onclick="setETA(1)" class="px-2 py-0.5 rounded bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-stone-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
                         <i data-lucide="zap" class="w-3 h-3 text-amber-400"></i> 1 Hari (Pesawat Kilat)
                     </button>
-                    <button type="button" onclick="setETA(2)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
-                        <i data-lucide="plane" class="w-3 h-3 text-sky-400"></i> 2 Hari (Penerbangan Langsung)
+                    <button type="button" onclick="setETA(2)" class="px-2 py-0.5 rounded bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-stone-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="plane" class="w-3 h-3 text-brand-400"></i> 2 Hari (Penerbangan Langsung)
                     </button>
-                    <button type="button" onclick="setETA(4)" class="px-2 py-0.5 rounded bg-white hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
-                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-teal-400"></i> 4 Hari (Pesawat Transit Hub)
+                    <button type="button" onclick="setETA(4)" class="px-2 py-0.5 rounded bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-stone-200 shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="plane-takeoff" class="w-3 h-3 text-brand-400"></i> 4 Hari (Pesawat Transit Hub)
                     </button>
                 </div>
 
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Catatan</label>
+                    <label class="block font-medium text-stone-700 mb-1">Catatan</label>
                     <textarea name="notes" rows="2" placeholder="Panduan penanganan khusus..." 
-                        class="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800"></textarea>
+                        class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800"></textarea>
                 </div>
             </div>
 
             <!-- ACTIONS -->
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
-                <a href="{{ route('shipments.index') }}" class="px-4 py-2 rounded-lg border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition-all">Batal</a>
-                <button type="submit" class="px-5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold flex items-center gap-1.5 shadow-xs transition-all">
-                    <i data-lucide="check" class="w-4 h-4"></i> Simpan
+            <div class="pt-4 border-t border-stone-100 flex items-center justify-end gap-3">
+                <a href="{{ route('shipments.index') }}" class="px-4 py-2 rounded-lg border border-stone-200 text-stone-600 font-medium hover:bg-stone-50 transition-all">Batal</a>
+                <button type="submit" class="px-5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold flex items-center gap-1.5 shadow-xs transition-all">
+                    <i data-lucide="check" class="w-4 h-4"></i> Buat Pengiriman
                 </button>
             </div>
         </form>
@@ -428,11 +431,11 @@ function addItemRow() {
     itemCount++;
 
     const row = document.createElement('div');
-    row.className = 'item-row p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3 relative';
+    row.className = 'item-row p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-3 relative';
     row.innerHTML = `
         <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
-                <i data-lucide="pill" class="w-3.5 h-3.5 text-teal-600"></i> Barang Medis #${idx + 1}
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-800 flex items-center gap-1.5">
+                <i data-lucide="pill" class="w-3.5 h-3.5 text-brand-600"></i> Barang Medis #${idx + 1}
             </span>
             <button type="button" onclick="this.closest('.item-row').remove()" class="text-rose-600 hover:text-rose-800 text-xs font-semibold flex items-center gap-1">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
@@ -441,42 +444,42 @@ function addItemRow() {
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div class="sm:col-span-2">
-                <label class="block font-medium text-slate-700 mb-1">Nama Barang / Obat / Vaksin *</label>
+                <label class="block font-medium text-stone-700 mb-1">Nama Barang / Obat / Vaksin *</label>
                 <input type="text" name="items[${idx}][product_name]" placeholder="Contoh: Vaksin Polio / Obat Insulin / Vitamin" required 
-                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800">
+                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800">
             </div>
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Kode Produksi (Batch) *</label>
+                <label class="block font-medium text-stone-700 mb-1">Kode Produksi (Batch) *</label>
                 <input type="text" name="items[${idx}][batch_number]" placeholder="BF-2024-LOT..." required 
-                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
             </div>
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Kode Barang *</label>
+                <label class="block font-medium text-stone-700 mb-1">Kode Barang *</label>
                 <input type="text" name="items[${idx}][item_code]" placeholder="BF-RAB-01" required 
-                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
             </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Jumlah Botol / Kemasan *</label>
+                <label class="block font-medium text-stone-700 mb-1">Jumlah Botol / Kemasan *</label>
                 <input type="number" name="items[${idx}][quantity_vials]" value="10000" required 
-                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
             </div>
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Isi Dosis per Botol</label>
+                <label class="block font-medium text-stone-700 mb-1">Isi Dosis per Botol</label>
                 <input type="number" name="items[${idx}][doses_per_vial]" value="1" required 
-                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
             </div>
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Tanggal Kedaluwarsa *</label>
+                <label class="block font-medium text-stone-700 mb-1">Tanggal Kedaluwarsa *</label>
                 <input type="date" name="items[${idx}][expiry_date]" value="{{ date('Y-m-d', strtotime('+2 years')) }}" required 
-                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800 font-mono">
+                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
             </div>
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Jenis Kotak Pendingin</label>
+                <label class="block font-medium text-stone-700 mb-1">Jenis Kotak Pendingin</label>
                 <input type="text" name="items[${idx}][container_type]" value="Kotak Pendingin Listrik -20°C (Envirotainer)" required 
-                    class="w-full p-2 rounded-lg border border-slate-200 bg-white text-slate-800">
+                    class="w-full p-2 rounded-lg border border-stone-200 bg-white text-stone-800">
             </div>
         </div>
     `;
