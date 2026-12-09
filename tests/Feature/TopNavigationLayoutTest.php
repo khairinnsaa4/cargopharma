@@ -25,7 +25,7 @@ class TopNavigationLayoutTest extends TestCase
         $response->assertOk();
         $response->assertSee('id="app-topbar"', false);
         $response->assertDontSee('<aside', false);
-        $response->assertSeeInOrder(['Dasbor', 'Pengiriman', 'Pelacakan', 'Insiden', 'Radar Global']);
+        $response->assertSeeInOrder(['Dasbor', 'Kargo & Lacak', 'Radar Global']);
         $response->assertSee('Operasional');
         $response->assertSee('Armada');
         $response->assertSee('Lokasi');
@@ -70,7 +70,7 @@ class TopNavigationLayoutTest extends TestCase
         $response->assertOk();
         $response->assertSee('id="app-topbar"', false);
         $response->assertDontSee('<aside', false);
-        $response->assertSeeInOrder(['Dasbor', 'Pengiriman', 'Pelacakan', 'Insiden', 'Radar Global']);
+        $response->assertSeeInOrder(['Dasbor', 'Kargo & Lacak', 'Radar Global']);
         $response->assertDontSee('id="nav-dropdown-operasional"', false);
         $response->assertDontSee('id="nav-dropdown-sistem"', false);
         $response->assertDontSee(route('carriers.index'), false);

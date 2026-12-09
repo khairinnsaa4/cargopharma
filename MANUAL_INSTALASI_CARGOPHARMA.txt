@@ -1,0 +1,157 @@
+================================================================================
+MANUAL INSTALASI APLIKASI (INSTALLATION GUIDE)
+CARGOPHARMA — GLOBAL COLD-CHAIN VACCINE & PHARMA VISIBILITY PLATFORM
+================================================================================
+
+Informasi Project:
+- Nama Aplikasi    : CargoPharma (Laravel 13 + PHP 8.3 + MySQL)
+- Repository GitHub: https://github.com/khairinnsaa4/cargopharma
+
+================================================================================
+1. KEBUTUHAN SISTEM (PREREQUISITES)
+================================================================================
+Pastikan perangkat lunak berikut sudah terpasang di komputer Anda:
+1. PHP >= 8.3 (wajib, karena dependensi Composer Laravel 13 mensyaratkan PHP 8.3+)
+   Ekstensi PHP yang harus aktif: pdo_mysql, pdo_sqlite, curl, mbstring,
+   openssl, fileinfo, zip.
+2. Composer 2.x (manajer paket PHP).
+3. Node.js 20+ dan NPM (untuk kompilasi aset Tailwind CSS v4 & Vite).
+4. MySQL 8.0+ / MariaDB (via XAMPP, Laragon, atau TiDB Cloud Serverless).
+5. Git (untuk melakukan clone repository).
+
+================================================================================
+2. LANGKAH INSTALASI LOKAL (STEP-BY-STEP)
+================================================================================
+
+Langkah 1: Clone Repository
+---------------------------
+Buka terminal (PowerShell / Command Prompt / Git Bash), lalu jalankan:
+
+    git clone https://github.com/khairinnsaa4/cargopharma.git
+    cd cargopharma
+
+Langkah 2: Install Dependensi PHP (Composer)
+--------------------------------------------
+Jalankan perintah berikut di dalam folder project:
+
+    composer install
+
+(Catatan Windows: Jika perintah "php" default di terminal Anda masih versi < 8.3,
+gunakan path PHP 8.3 secara eksplisit, misalnya:
+    C:\xampp2\php\php.exe C:\ProgramData\ComposerSetup\bin\composer.phar install
+atau tambahkan folder PHP 8.3 ke PATH terminal Anda.)
+
+Langkah 3: Install & Build Aset Frontend (NPM / Vite)
+-----------------------------------------------------
+    npm install
+    npm run build
+
+Langkah 4: Konfigurasi File Environment (.env)
+----------------------------------------------
+Salin file .env.example menjadi .env, lalu generate APP_KEY:
+
+    copy .env.example .env          (PowerShell / Linux / macOS: cp .env.example .env)
+    php artisan key:generate
+
+Langkah 5: Konfigurasi Database & API Eksternal di .env
+-------------------------------------------------------
+1. Buat database kosong baru di MySQL / phpMyAdmin dengan nama: cargopharma
+2. Buka file .env, sesuaikan bagian konfigurasi database MySQL berikut:
+
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=cargopharma
+    DB_USERNAME=root
+    DB_PASSWORD=
+
+3. Catatan API Eksternal:
+   Seluruh 7 API eksternal (Open-Meteo Weather, Open ExchangeRate, OSM Nominatim
+   Geocoding, UN OCHA ReliefWeb News, OpenSky Aviation, OSRM Routing, dan
+   TimeAPI.io) sudah terkonfigurasi di .env.example menggunakan tier gratis/publik
+   tanpa wajib API key berbayar.
+
+Langkah 6: Migrasi & Seeding Data Awal
+--------------------------------------
+Jalankan migrasi tabel dan seeder (untuk mengisi data akun demo, lokasi,
+kurir, serta data pengiriman vaksin awal):
+
+    php artisan migrate --seed
+
+(Jika ingin mereset ulang seluruh tabel dan mengisi data awal dari nol:
+    php artisan migrate:fresh --seed)
+
+Langkah 7: Menjalankan Aplikasi Lokal
+-------------------------------------
+Opsi A — Menggunakan Laravel Development Server:
+    php artisan serve
+Lalu buka di browser:
+    http://127.0.0.1:8000
+
+Opsi B — Menggunakan Apache XAMPP (jika project berada di C:\xampp2\htdocs\cargopharma):
+Pastikan Apache & MySQL di XAMPP Control Panel aktif, lalu buka di browser:
+    http://localhost/cargopharma/public
+
+================================================================================
+3. AKUN DEMO PENGUJIAN (RBAC 3 ROLE)
+================================================================================
+Setelah proses seeder selesai, aplikasi menyediakan 3 akun demo (atau gunakan
+tombol "Akses Cepat (Demo)" langsung pada halaman Login):
+
+1. Administrator
+   - Email    : admin@cargopharma.com
+   - Password : password
+   - Hak Akses: Kelola seluruh pengiriman, master armada/lokasi, user, audit log.
+
+2. Logistics Operator
+   - Email    : operator@cargopharma.com
+   - Password : password
+   - Hak Akses: Buat pengiriman baru, majukan status lifecycle, catat tracking
+                event & kelola insiden/exception.
+
+3. Consignee (Customer)
+   - Email    : customer@unicef.org
+   - Password : password
+   - Hak Akses: Melihat dan melacak hanya pengiriman (shipment) miliknya sendiri.
+
+================================================================================
+4. MENJALANKAN AUTOMATED TESTS (PHPUNIT)
+================================================================================
+Project dilengkapi 38 automated feature tests (302 assertions) pada folder
+tests/Feature/. Jalankan dengan perintah:
+
+    php artisan test --compact
+
+Jika PHP default Windows < 8.3, jalankan menggunakan binary PHP 8.3:
+
+    C:\xampp2\php\php.exe artisan test --compact
+
+Hasil yang diharapkan:
+    Tests:    38 passed (302 assertions)
+
+================================================================================
+5. PANDUAN SINGKAT DEPLOYMENT CLOUD (VERCEL + TIDB CLOUD)
+================================================================================
+Project sudah memiliki file vercel.json (runtime vercel-php@0.7.3) dan
+api/index.php untuk deployment serverless:
+1. Hubungkan repository GitHub ke dashboard Vercel.
+2. Siapkan database MySQL cloud (misalnya TiDB Cloud Serverless).
+3. Tambahkan Environment Variables di Vercel Dashboard:
+   - APP_KEY, APP_ENV=production, APP_DEBUG=false, APP_URL=<URL_VERCEL_ANDA>
+   - DB_CONNECTION=mysql, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
+4. Setelah deploy selesai (Ready), buka endpoint berikut di browser sekali saja
+   untuk menjalankan migrasi & seeder database cloud:
+   https://<domain-vercel-anda>/run-migrate
+
+================================================================================
+6. TROUBLESHOOTING SINGKAT
+================================================================================
+1. Error "Your Composer dependencies require a PHP version >= 8.3.0":
+   - Jalankan perintah php / artisan menggunakan path PHP 8.3 (contoh di XAMPP:
+     C:\xampp2\php\php.exe artisan ...).
+2. Error "Vite manifest not found" atau tampilan CSS tidak muncul:
+   - Pastikan sudah menjalankan "npm install && npm run build" di folder project.
+3. Error koneksi database ("SQLSTATE[HY000] [1049] Unknown database"):
+   - Pastikan MySQL berjalan dan database "cargopharma" sudah dibuat sesuai
+     nilai DB_DATABASE pada file .env.
+================================================================================
