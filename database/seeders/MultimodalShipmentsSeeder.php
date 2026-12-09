@@ -160,7 +160,7 @@ class MultimodalShipmentsSeeder extends Seeder
         );
 
         // ---------------------------------------------------------------------
-        // 2. LOCATIONS (LENGKAP: FASILITAS, BANDARA, PELABUHAN, GUDANG DINGIN)
+        // 2. LOCATIONS (LENGKAP: FASILITAS, BANDARA, HUB TRANSIT, GUDANG DINGIN)
         // ---------------------------------------------------------------------
 
         // Fasilitas / Pabrik Bio Farma
@@ -252,59 +252,6 @@ class MultimodalShipmentsSeeder extends Seeder
                 'latitude' => 50.0379000,
                 'longitude' => 8.5622000,
                 'location_type' => 'airport',
-                'has_cold_storage' => true,
-            ]
-        );
-
-        // Pelabuhan Laut (Seaports)
-        $priokPort = Location::updateOrCreate(
-            ['code' => 'JKT-PRIOK'],
-            [
-                'name' => 'Pelabuhan Tanjung Priok (JICT Reefer Container Terminal)',
-                'city' => 'Jakarta Utara',
-                'country' => 'Indonesia',
-                'latitude' => -6.1022000,
-                'longitude' => 106.8833000,
-                'location_type' => 'transit_hub',
-                'has_cold_storage' => true,
-            ]
-        );
-
-        $psaSingapore = Location::updateOrCreate(
-            ['code' => 'SGP-PSA'],
-            [
-                'name' => 'Port of Singapore (PSA Reefer Terminals Hub)',
-                'city' => 'Singapore',
-                'country' => 'Singapore',
-                'latitude' => 1.2644000,
-                'longitude' => 103.8222000,
-                'location_type' => 'transit_hub',
-                'has_cold_storage' => true,
-            ]
-        );
-
-        $rotterdamPort = Location::updateOrCreate(
-            ['code' => 'RTM-GATE'],
-            [
-                'name' => 'Port of Rotterdam (Pharma Cold-Chain Gateway Europe)',
-                'city' => 'Rotterdam',
-                'country' => 'Netherlands',
-                'latitude' => 51.9540000,
-                'longitude' => 4.1450000,
-                'location_type' => 'transit_hub',
-                'has_cold_storage' => true,
-            ]
-        );
-
-        $lagosPort = Location::updateOrCreate(
-            ['code' => 'LOS-APAPA'],
-            [
-                'name' => 'Port of Lagos (Apapa Cold-Chain Wharf)',
-                'city' => 'Lagos',
-                'country' => 'Nigeria',
-                'latitude' => 6.4474000,
-                'longitude' => 3.3644000,
-                'location_type' => 'transit_hub',
                 'has_cold_storage' => true,
             ]
         );

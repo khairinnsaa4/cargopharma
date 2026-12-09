@@ -237,8 +237,8 @@
                             <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
                             <h3 class="text-sm font-bold text-stone-900">Peta Rute Koridor</h3>
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase font-mono bg-brand-50 text-brand-800 border border-brand-200 inline-flex items-center gap-1">
-                                <i data-lucide="{{ $shipment->carrier->transport_type === 'land' ? 'truck' : ($shipment->carrier->transport_type === 'sea' ? 'ship' : 'plane') }}" class="w-3 h-3"></i>
-                                {{ $shipment->carrier->transport_type === 'land' ? 'Jalur Darat' : ($shipment->carrier->transport_type === 'sea' ? 'Jalur Laut' : 'Jalur Udara') }}
+                                <i data-lucide="{{ $shipment->carrier->transport_type === 'land' ? 'truck' : 'plane' }}" class="w-3 h-3"></i>
+                                {{ $shipment->carrier->transport_type === 'land' ? 'Jalur Darat' : 'Jalur Udara' }}
                             </span>
                         </div>
                         <p class="text-[11px] text-stone-500 mt-0.5 font-mono">
@@ -251,14 +251,14 @@
                     <div class="flex items-center gap-3 text-[11px] text-stone-500">
                         <span class="inline-flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-brand-800"></span>
-                            @if($shipment->carrier->transport_type === 'sea') Pelabuhan Asal @elseif($shipment->carrier->transport_type === 'land') Gudang Asal @else Bandara Asal @endif
+                            @if($shipment->carrier->transport_type === 'land') Gudang Asal @else Bandara Asal @endif
                         </span>
                         <span class="inline-flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-brand-500"></span> Titik Transit
                         </span>
                         <span class="inline-flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-brand-600"></span>
-                            @if($shipment->carrier->transport_type === 'sea') Pelabuhan Tujuan @elseif($shipment->carrier->transport_type === 'land') Fasilitas Tujuan @else Bandara Tujuan @endif
+                            @if($shipment->carrier->transport_type === 'land') Fasilitas Tujuan @else Bandara Tujuan @endif
                         </span>
                         <button type="button" onclick="window.recenterShipmentMap && window.recenterShipmentMap()" class="px-2 py-1 text-[10px] font-bold rounded bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition-colors ml-1 inline-flex items-center gap-1">
                             <i data-lucide="crosshair" class="w-3 h-3"></i> Pusatkan
@@ -447,7 +447,7 @@
             </div>
             
             <div class="flex gap-2">
-                <input type="text" id="geocode-search-input" placeholder="Cari kota, bandara, atau pelabuhan..."
+                <input type="text" id="geocode-search-input" placeholder="Cari kota, bandara, atau hub transit..."
                     class="flex-1 p-2 rounded-lg border border-stone-200 bg-white text-stone-800 text-xs focus:outline-none focus:border-brand-600 shadow-2xs">
                 <button type="button" id="btn-geocode-search" class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg shrink-0 flex items-center gap-1 shadow-2xs cursor-pointer">
                     <i data-lucide="search" class="w-3.5 h-3.5"></i> Cari
@@ -490,13 +490,7 @@
                         <i data-lucide="plane-takeoff" class="w-3 h-3 text-brand-400"></i><span>AMS Amsterdam</span>
                     </button>
 
-                    <!-- Pelabuhan & Fasilitas Farmasi -->
-                    <button type="button" onclick="selectQuickLocation('Pelabuhan Tanjung Priok (Jakarta)', -6.1017, 106.8837)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="anchor" class="w-3 h-3 text-brand-400"></i><span>Tanjung Priok</span>
-                    </button>
-                    <button type="button" onclick="selectQuickLocation('Pelabuhan Port of Singapore', 1.2644, 103.8222)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="anchor" class="w-3 h-3 text-brand-400"></i><span>Port of Singapore</span>
-                    </button>
+                    <!-- Fasilitas Farmasi -->
                     <button type="button" onclick="selectQuickLocation('Pabrik Utama Bio Farma (Bandung)', -6.8996, 107.5997)" class="px-2 py-1 rounded-md bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-brand-200/90 shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
                         <i data-lucide="factory" class="w-3 h-3 text-amber-400"></i><span>Bio Farma Pasteur</span>
                     </button>
@@ -569,7 +563,7 @@
                 <label class="block font-medium text-stone-700 mb-1">Tipe Peristiwa *</label>
                 <select name="event_type" id="checkpoint-event-type" required class="w-full p-2 rounded-lg border border-stone-200 text-stone-800">
                     <option value="IN_TRANSIT">IN_TRANSIT (Dalam Perjalanan / Sedang Mengudara)</option>
-                    <option value="TRANSIT_HUB">TRANSIT_HUB (Tiba di Bandara / Pelabuhan Transit)</option>
+                    <option value="TRANSIT_HUB">TRANSIT_HUB (Tiba di Bandara / Hub Transit)</option>
                     <option value="CUSTOMS_INSPECTION">CUSTOMS_INSPECTION (Pemeriksaan Bea Cukai &amp; Kesehatan)</option>
                     <option value="DELIVERED">DELIVERED (Tiba di Gudang Pendingin Tujuan)</option>
                 </select>
@@ -754,12 +748,12 @@
             const svgAnchor = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>';
             const svgPin = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
             const svgAlert = '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
-            const modeIcon = mode === 'air' ? svgPlane : (mode === 'sea' ? svgShip : svgTruck);
-            const originEmoji = mode === 'sea' ? svgAnchor : (mode === 'land' ? svgTruck : svgPlane);
-            const destEmoji = mode === 'sea' ? svgAnchor : svgPin;
-            const originTitle = mode === 'sea' ? 'Pelabuhan Muat Asal' : (mode === 'land' ? 'Gudang / Titik Asal' : 'Bandara / Titik Asal');
-            const destTitle = mode === 'sea' ? 'Pelabuhan Bongkar Tujuan' : (mode === 'land' ? 'Fasilitas / Titik Tujuan' : 'Bandara / Titik Tujuan');
-            const routeColor = s.is_delayed ? '#F59E0B' : (mode === 'sea' ? '#38BDF8' : (mode === 'land' ? '#64748B' : '#0284C7'));
+            const modeIcon = mode === 'air' ? svgPlane : svgTruck;
+            const originEmoji = mode === 'land' ? svgTruck : svgPlane;
+            const destEmoji = svgPin;
+            const originTitle = mode === 'land' ? 'Gudang / Titik Asal' : 'Bandara / Titik Asal';
+            const destTitle = mode === 'land' ? 'Fasilitas / Titik Tujuan' : 'Bandara / Titik Tujuan';
+            const routeColor = s.is_delayed ? '#F59E0B' : (mode === 'land' ? '#64748B' : '#0284C7');
 
             function createPointPopup(nodeType, title, locationName, cityCountry, temp, timestamp) {
                 let tempHtml = '';
@@ -1179,7 +1173,7 @@
             ],
             'DOCUMENTATION_ISSUE': [
                 'Surat pengiriman (AWB) perlu diperbaiki karena ada perubahan data penerima.',
-                'Surat izin edar khusus belum terverifikasi di sistem pelabuhan/bandara.',
+                'Surat izin edar khusus belum terverifikasi di sistem bandara/hub transit.',
                 'Surat bukti kelayakan alat pengukur suhu belum terlampir di amplop dokumen.'
             ],
             'DAMAGED': [

@@ -25,7 +25,7 @@ class DashboardController extends Controller
         $user = Auth::user();
         $isCustomer = $user->isCustomer();
 
-        $baseQuery = Shipment::query();
+        $baseQuery = Shipment::whereHas('carrier', fn ($q) => $q->whereIn('transport_type', ['air', 'land']));
         if ($isCustomer) {
             $baseQuery->where('customer_id', $user->id);
         }
@@ -116,7 +116,7 @@ class DashboardController extends Controller
             $carrierMetricLabel = 'Tertunda';
             $carrierBenchmark = '<span class="text-amber-600 font-semibold font-mono">'.($totalShipments - $delayedCount).' Pengiriman Tepat Waktu</span>';
 
-            $carriers = Carrier::withCount(['shipments', 'shipments as delayed_count' => function ($q) {
+            $carriers = Carrier::whereIn('transport_type', ['air', 'land'])->withCount(['shipments', 'shipments as delayed_count' => function ($q) {
                 $q->where('is_delayed', true);
             }])->get();
 
@@ -154,7 +154,7 @@ class DashboardController extends Controller
             $carrierMetricLabel = 'Rata-rata Delay';
             $carrierBenchmark = '<span class="text-brand-600 font-semibold font-mono">&lt; Ambang Batas Aman 15%</span>';
 
-            $carriers = Carrier::withCount(['shipments', 'shipments as delayed_count' => function ($q) {
+            $carriers = Carrier::whereIn('transport_type', ['air', 'land'])->withCount(['shipments', 'shipments as delayed_count' => function ($q) {
                 $q->where('is_delayed', true);
             }])->get();
 

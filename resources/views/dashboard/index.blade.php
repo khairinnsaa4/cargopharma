@@ -633,9 +633,9 @@
                     lngLatPts.push(originLngLat, destLngLat);
 
                     const mode = r.transport_type || 'air';
-                    const modeColor = mode === 'air' ? '#0284C7' : (mode === 'sea' ? '#38BDF8' : '#64748B');
+                    const modeColor = mode === 'air' ? '#0284C7' : '#64748B';
                     const lineColor = r.delayed ? '#FB7185' : modeColor;
-                    const modeLabel = mode === 'air' ? 'UDARA' : (mode === 'sea' ? 'LAUT' : 'DARAT');
+                    const modeLabel = mode === 'air' ? 'UDARA' : 'DARAT';
 
                     const makeDotEl = (color, labelHtml) => {
                         const dot = document.createElement('div');

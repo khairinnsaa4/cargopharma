@@ -76,7 +76,7 @@ class ShipmentController extends Controller
         }
 
         $shipments = $query->latest()->paginate(10)->withQueryString();
-        $carriers = Carrier::where('is_active', true)->get();
+        $carriers = Carrier::where('is_active', true)->whereIn('transport_type', ['air', 'land'])->get();
 
         return view('shipments.index', compact('shipments', 'carriers'));
     }
@@ -103,7 +103,7 @@ class ShipmentController extends Controller
         ]);
 
         $locations = Location::orderBy('name')->get();
-        $carriers = Carrier::where('is_active', true)->get();
+        $carriers = Carrier::where('is_active', true)->whereIn('transport_type', ['air', 'land'])->get();
 
         // Get live/latest weather for current coordinate
         $latestEvent = $shipment->trackingEvents->last();
@@ -184,7 +184,7 @@ class ShipmentController extends Controller
         }
 
         $customers = User::where('role', 'customer')->get();
-        $carriers = Carrier::where('is_active', true)->get();
+        $carriers = Carrier::where('is_active', true)->whereIn('transport_type', ['air', 'land'])->get();
         $locations = Location::all();
 
         return view('shipments.create', compact('customers', 'carriers', 'locations'));

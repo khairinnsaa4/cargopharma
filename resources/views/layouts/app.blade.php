@@ -621,7 +621,7 @@
                                 </span>
                                 <span class="min-w-0">
                                     <span class="block text-xs font-semibold leading-tight">Armada</span>
-                                    <span class="block text-[11px] text-stone-500 leading-snug mt-0.5">Mitra udara, darat &amp; laut</span>
+                                    <span class="block text-[11px] text-stone-500 leading-snug mt-0.5">Mitra udara &amp; darat</span>
                                 </span>
                             </a>
 

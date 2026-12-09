@@ -22,7 +22,7 @@ class TrackingPageController extends Controller
             'items',
             'latestTrackingEvent',
             'trackingEvents.location',
-        ]);
+        ])->whereHas('carrier', fn ($q) => $q->whereIn('transport_type', ['air', 'land']));
 
         if ($user->isCustomer()) {
             $query->where('customer_id', $user->id);
@@ -68,10 +68,9 @@ class TrackingPageController extends Controller
             $destLat = (float) $s->destination?->latitude;
             $destLng = (float) $s->destination?->longitude;
 
-            // Compute realistic geodesic curved flight path, highway road, or sea lane
+            // Compute realistic geodesic curved flight path or highway road
             $routeResult = match ($transportType) {
                 'air' => $routingService->getAirRoute($originLat, $originLng, $destLat, $destLng),
-                'sea' => $routingService->getSeaRoute($originLat, $originLng, $destLat, $destLng),
                 default => $routingService->getRoadRoute($originLat, $originLng, $destLat, $destLng),
             };
 

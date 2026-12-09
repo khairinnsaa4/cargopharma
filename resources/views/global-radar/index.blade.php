@@ -12,7 +12,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span> Live Telemetri
                 </span>
             </div>
-            <p class="text-xs text-stone-500 mt-0.5">Cuaca, kurs, pelabuhan, dan penerbangan global.</p>
+            <p class="text-xs text-stone-500 mt-0.5">Cuaca, kurs, penerbangan, dan rute darat global.</p>
         </div>
 
         <!-- Quick Section Jump Bar -->
@@ -29,9 +29,9 @@
                 <i data-lucide="clock" class="w-3.5 h-3.5 text-stone-500"></i>
                 <span>Jam Dunia</span>
             </button>
-            <button type="button" onclick="scrollToRadarSection('armada-pelabuhan-section')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 font-medium flex items-center gap-1.5 transition-colors cursor-pointer">
+            <button type="button" onclick="scrollToRadarSection('armada-penerbangan-section')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 font-medium flex items-center gap-1.5 transition-colors cursor-pointer">
                 <i data-lucide="plane-takeoff" class="w-3.5 h-3.5 text-stone-500"></i>
-                <span>Armada &amp; Pelabuhan</span>
+                <span>Armada Penerbangan</span>
             </button>
             <button type="button" onclick="scrollToRadarSection('routing-section')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 font-medium flex items-center gap-1.5 transition-colors cursor-pointer">
                 <i data-lucide="navigation" class="w-3.5 h-3.5 text-stone-500"></i>
@@ -407,29 +407,24 @@
         </div>
     </div>
 
-    <!-- 4. AIR CARGO RADAR & MARITIME SEAPORTS -->
-    <div class="rounded-xl bg-white border border-stone-200/90 shadow-xs overflow-hidden" id="armada-pelabuhan-section">
+    <!-- 4. AIR CARGO RADAR -->
+    <div class="rounded-xl bg-white border border-stone-200/90 shadow-xs overflow-hidden" id="armada-penerbangan-section">
         <div class="p-3.5 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-stone-50/50">
             <div class="flex items-center gap-2">
                 <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center border border-brand-100 shrink-0">
                     <i data-lucide="plane-takeoff" class="w-4 h-4"></i>
                 </div>
-                <h3 class="text-sm font-bold text-stone-900">Armada &amp; Pelabuhan</h3>
+                <h3 class="text-sm font-bold text-stone-900">Armada Penerbangan</h3>
             </div>
 
             <div class="flex items-center gap-2">
-                <button type="button" onclick="switchTelemetryTab('aviation')" id="tab-btn-aviation" 
-                    class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white shadow-2xs border border-brand-700 transition-all flex items-center gap-1.5 cursor-pointer">
+                <span class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white shadow-2xs border border-brand-700 flex items-center gap-1.5">
                     <i data-lucide="plane" class="w-3.5 h-3.5"></i><span>Penerbangan ({{ count($liveFlights) }})</span>
-                </button>
-                <button type="button" onclick="switchTelemetryTab('seaports')" id="tab-btn-seaports" 
-                    class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer">
-                    <i data-lucide="anchor" class="w-3.5 h-3.5"></i><span>Pelabuhan ({{ count($majorSeaports) }})</span>
-                </button>
+                </span>
             </div>
         </div>
 
-        <!-- AVIATION TAB CONTENT -->
+        <!-- AVIATION CONTENT -->
         <div id="tab-content-aviation" class="p-5 space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 @foreach($liveFlights as $flight)
@@ -471,55 +466,6 @@
                 @endforeach
             </div>
         </div>
-
-        <!-- SEAPORTS TAB CONTENT -->
-        <div id="tab-content-seaports" class="p-5 hidden space-y-4">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs">
-                    <thead class="bg-stone-50 border-b border-stone-200 text-stone-600 font-semibold">
-                        <tr>
-                            <th class="py-2.5 px-3">LOCODE</th>
-                            <th class="py-2.5 px-3">Pelabuhan</th>
-                            <th class="py-2.5 px-3">Negara</th>
-                            <th class="py-2.5 px-3 text-center">Reefer</th>
-                            <th class="py-2.5 px-3 text-center">Kedalaman</th>
-                            <th class="py-2.5 px-3 text-center">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-stone-100 text-stone-700">
-                        @foreach($majorSeaports as $port)
-                        <tr class="hover:bg-stone-50/80 transition-colors">
-                            <td class="py-2.5 px-3 font-mono font-bold text-brand-800">
-                                <span class="inline-flex items-center gap-1.5"><i data-lucide="anchor" class="w-3.5 h-3.5 text-brand-400"></i>{{ $port['locode'] }}</span>
-                            </td>
-                            <td class="py-2.5 px-3 font-semibold text-stone-900">
-                                {{ $port['name'] }}
-                            </td>
-                            <td class="py-2.5 px-3">
-                                <span class="inline-flex items-center gap-1.5">
-                                    <span class="fi fi-{{ strtolower($port['country_code'] ?? 'un') }} fis rounded-xs" style="width: 16px; height: 12px;"></span>
-                                    <span>{{ $port['country'] }}</span>
-                                </span>
-                            </td>
-                            <td class="py-2.5 px-3 text-center font-mono font-bold text-brand-800">
-                                {{ number_format($port['reefer_plugs']) }} plugs
-                            </td>
-                            <td class="py-2.5 px-3 text-center font-mono text-stone-600">
-                                {{ $port['water_depth_m'] }} m
-                            </td>
-                            <td class="py-2.5 px-3 text-center">
-                                @if($port['status'] === 'OPERATIONAL')
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-100 text-brand-800">OPERASIONAL</span>
-                                @else
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">PADAT</span>
-                                @endif
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
     </div>
 
     <!-- 5. ROUTING CALCULATOR -->
@@ -540,7 +486,7 @@
                 <select id="route-calc-origin" class="w-full px-3 py-2 rounded-lg border border-stone-200 bg-stone-50 font-mono text-xs text-stone-900 focus:outline-none focus:border-brand-600">
                     <option value="-6.9006,107.5761" selected>[ID] Bio Farma Bandung</option>
                     <option value="-6.1256,106.6558">[ID] Bandara Soetta Jakarta</option>
-                    <option value="-6.1017,106.8833">[ID] Pelabuhan Tanjung Priok</option>
+                    <option value="-7.0350,110.4200">[ID] Hub Transit Tol Semarang</option>
                     <option value="25.2532,55.3657">[AE] Bandara Dubai DXB</option>
                 </select>
             </div>
@@ -551,7 +497,7 @@
                     <option value="-6.1783,106.6319">[ID] RSUD Tangerang</option>
                     <option value="25.2532,55.3657" selected>[AE] Bandara Dubai DXB</option>
                     <option value="9.0068,7.2632">[NG] NPHCDA Abuja</option>
-                    <option value="51.9547,4.1378">[NL] Pelabuhan Rotterdam</option>
+                    <option value="50.0379,8.5622">[DE] Bandara Frankfurt FRA</option>
                 </select>
             </div>
 
@@ -1102,27 +1048,7 @@
         });
     }
 
-    // 5. TELEMETRY TAB SWITCHER (AVIATION / SEAPORTS)
-    function switchTelemetryTab(tab) {
-        const btnAv = document.getElementById('tab-btn-aviation');
-        const btnSea = document.getElementById('tab-btn-seaports');
-        const contentAv = document.getElementById('tab-content-aviation');
-        const contentSea = document.getElementById('tab-content-seaports');
-
-        if (tab === 'aviation') {
-            btnAv.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white shadow-2xs border border-brand-700 transition-all flex items-center gap-1.5 cursor-pointer';
-            btnSea.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer';
-            contentAv.classList.remove('hidden');
-            contentSea.classList.add('hidden');
-        } else {
-            btnSea.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white shadow-2xs border border-brand-700 transition-all flex items-center gap-1.5 cursor-pointer';
-            btnAv.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer';
-            contentSea.classList.remove('hidden');
-            contentAv.classList.add('hidden');
-        }
-    }
-
-    // 6. INTERACTIVE ROUTE CALCULATOR
+    // 5. INTERACTIVE ROUTE CALCULATOR
     async function calculateInteractiveRoute() {
         const originVal = document.getElementById('route-calc-origin').value.split(',');
         const destVal = document.getElementById('route-calc-dest').value.split(',');
@@ -1156,9 +1082,6 @@
                 if (mode === 'air') {
                     modeLabel = `Koridor Udara Global (Navigasi Jalur Pesawat)`;
                     durationText = `~${r.flight_duration_hours || '--'} Jam`;
-                } else if (mode === 'sea') {
-                    modeLabel = `Koridor Pelayaran Maritim (Jalur Kapal Laut)`;
-                    durationText = `~${r.transit_days || '--'} Hari`;
                 } else {
                     modeLabel = `Rute Jalan Tol & Arteri (OSRM Routing)`;
                     const hours = Math.floor((r.duration_minutes || 0) / 60);

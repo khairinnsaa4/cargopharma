@@ -158,7 +158,7 @@ class ApiExternalServiceController extends Controller
             'lng1' => 'required|numeric|between:-180,180',
             'lat2' => 'required|numeric|between:-90,90',
             'lng2' => 'required|numeric|between:-180,180',
-            'mode' => 'nullable|string|in:land,air,sea',
+            'mode' => 'nullable|string|in:land,air',
         ]);
 
         $lat1 = (float) $request->input('lat1');
@@ -169,7 +169,6 @@ class ApiExternalServiceController extends Controller
 
         $route = match ($mode) {
             'air' => $routingService->getAirRoute($lat1, $lng1, $lat2, $lng2),
-            'sea' => $routingService->getSeaRoute($lat1, $lng1, $lat2, $lng2),
             default => $routingService->getRoadRoute($lat1, $lng1, $lat2, $lng2),
         };
 

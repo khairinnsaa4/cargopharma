@@ -24,7 +24,7 @@
         </form>
     </div>
 
-    <!-- INTERACTIVE TRACKING MAP (MULTIMODAL: UDARA, DARAT & LAUT) -->
+    <!-- INTERACTIVE TRACKING MAP (MULTIMODAL: UDARA & DARAT) -->
     <div class="rounded-xl bg-white border border-stone-200/90 shadow-xs overflow-hidden">
         <!-- MAP TOOLBAR & MODA SELECTOR -->
         <div class="p-3.5 border-b border-stone-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-stone-50/50">
@@ -38,7 +38,6 @@
                 @php
                     $airCount = collect($mapShipmentsData)->where('carrier.transport_type', 'air')->count();
                     $landCount = collect($mapShipmentsData)->where('carrier.transport_type', 'land')->count();
-                    $seaCount = collect($mapShipmentsData)->where('carrier.transport_type', 'sea')->count();
                 @endphp
 
                 <!-- Transport Mode Buttons: ALL, AIR, LAND -->
@@ -95,8 +94,8 @@
             @foreach($mapShipmentsData as $idx => $s)
                 @php
                     $sMode = $s['carrier']['transport_type'] ?? 'air';
-                    $modeColor = $sMode === 'air' ? '#0284C7' : ($sMode === 'sea' ? '#38BDF8' : '#64748B');
-                    $modeLucide = $sMode === 'air' ? 'plane' : ($sMode === 'sea' ? 'ship' : 'truck');
+                    $modeColor = $sMode === 'air' ? '#0284C7' : '#64748B';
+                    $modeLucide = $sMode === 'air' ? 'plane' : 'truck';
                 @endphp
                 <button type="button" onclick="focusRoute({{ $s['id'] }})" id="chip-{{ $s['id'] }}" data-mode="{{ $sMode }}"
                     class="route-chip px-2.5 py-1 rounded-lg font-medium text-xs bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 shadow-2xs flex items-center gap-1.5 shrink-0 transition-all cursor-pointer">
@@ -475,7 +474,7 @@
         if (filteredBounds.length > 0 && map) {
             window.CargoEarthMap.fitSmartBounds('full-tracking-map', filteredBounds, {
                 padding: 55,
-                maxZoom: (mode === 'land' ? 8.5 : (mode === 'sea' ? 5.5 : 4.8)),
+                maxZoom: (mode === 'land' ? 8.5 : 4.8),
                 globeZoom: 1.65
             });
         }
@@ -603,7 +602,7 @@
 
         mapShipmentsData.forEach((shipment) => {
             const mode = shipment.carrier.transport_type;
-            let routeColor = mode === 'air' ? '#0284C7' : (mode === 'sea' ? '#38BDF8' : '#64748B');
+            let routeColor = mode === 'air' ? '#0284C7' : '#64748B';
             if (shipment.is_delayed) {
                 routeColor = '#E11D48';
             }
@@ -640,9 +639,7 @@
 
                 const originSvg = mode === 'air'
                     ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg>'
-                    : (mode === 'sea'
-                        ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>'
-                        : '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>');
+                    : '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>';
 
                 const originEl = makeMarkerEl(`
                     <div class="relative group cursor-pointer flex items-center justify-center w-7 h-7 rounded-full bg-stone-900 border-2 shadow-md text-white font-bold text-xs hover:scale-110 transition-transform" style="border-color: ${routeColor};">
@@ -665,9 +662,7 @@
                 thisShipmentBounds.push(cpLngLat);
                 allMapBounds.push(cpLngLat);
 
-                const cpSvg = mode === 'sea'
-                    ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>'
-                    : '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg>';
+                const cpSvg = '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg>';
 
                 const cpEl = makeMarkerEl(`
                     <div class="relative group cursor-pointer flex items-center justify-center w-6 h-6 rounded-full bg-stone-900 border-2 shadow-sm text-white text-[9px] hover:scale-110 transition-transform" style="border-color: ${routeColor};">
@@ -689,9 +684,7 @@
                 thisShipmentBounds.push(destLngLat);
                 allMapBounds.push(destLngLat);
 
-                const destSvg = mode === 'sea'
-                    ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>'
-                    : '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+                const destSvg = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 
                 const destEl = makeMarkerEl(`
                     <div class="relative group cursor-pointer flex items-center justify-center w-7 h-7 rounded-full bg-stone-900 border-2 shadow-md text-white font-bold text-xs hover:scale-110 transition-transform" style="border-color: ${routeColor};">
@@ -714,7 +707,7 @@
             if (rawLatLngs.length >= 2) {
                 const sphericalLngLats = window.CargoEarthMap.interpolateGreatCircle(rawLatLngs);
                 vehicleRouteCoordinates = sphericalLngLats;
-                const modeLabel = mode === 'air' ? 'Kargo Udara (Jalur Pesawat)' : (mode === 'sea' ? 'Kargo Laut (Jalur Kapal)' : 'Kargo Darat (Jalur Tol)');
+                const modeLabel = mode === 'air' ? 'Kargo Udara (Jalur Pesawat)' : 'Kargo Darat (Jalur Tol)';
                 const tooltipHtml = `
                     <div class="text-xs font-semibold">
                         <span class="font-mono text-brand-300 font-bold">${shipment.shipment_number}</span><br>
@@ -832,7 +825,7 @@
             shipmentBounds[shipment.id] = thisShipmentBounds;
         });
 
-        // Add GeoJSON layers for solid (sea/land) & dashed (air) spherical corridors
+        // Add GeoJSON layers for solid (land) & dashed (air) spherical corridors
         map.addSource('tracking-routes-solid', {
             type: 'geojson',
             data: { type: 'FeatureCollection', features: routeFeaturesSolid }

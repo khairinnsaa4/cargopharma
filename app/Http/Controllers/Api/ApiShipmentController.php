@@ -291,7 +291,7 @@ class ApiShipmentController extends Controller
     // Carriers & Locations
     public function getCarriers()
     {
-        return response()->json(['status' => 'success', 'data' => Carrier::all()]);
+        return response()->json(['status' => 'success', 'data' => Carrier::whereIn('transport_type', ['air', 'land'])->get()]);
     }
 
     public function postCarrier(Request $request)
@@ -304,7 +304,7 @@ class ApiShipmentController extends Controller
         $validated = $request->validate([
             'code' => 'required|string|unique:carriers,code',
             'name' => 'required|string',
-            'transport_type' => 'required|string|in:air,land,sea',
+            'transport_type' => 'required|string|in:air,land',
             'contact_email' => 'nullable|email',
             'contact_phone' => 'nullable|string',
         ]);

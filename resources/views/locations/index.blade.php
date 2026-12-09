@@ -7,7 +7,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
             <h1 class="text-xl font-bold text-stone-900 tracking-tight">Simpul & Lokasi Jaringan</h1>
-            <p class="text-xs text-stone-500">Pabrik, bandara, pelabuhan, dan gudang.</p>
+            <p class="text-xs text-stone-500">Pabrik, bandara, hub transit, dan gudang.</p>
         </div>
 
         <div class="flex items-center gap-2">
@@ -23,7 +23,7 @@
                     <i data-lucide="plane" class="w-3.5 h-3.5"></i> Bandara ({{ $locations->where('location_type', 'airport')->count() }})
                 </button>
                 <button type="button" onclick="filterLocations('transit_hub')" id="loc-tab-transit_hub" class="loc-tab-btn px-2.5 py-1 rounded-md text-stone-700 hover:text-stone-900 transition-all cursor-pointer inline-flex items-center gap-1">
-                    <i data-lucide="anchor" class="w-3.5 h-3.5"></i> Pelabuhan/Transit ({{ $locations->where('location_type', 'transit_hub')->count() }})
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Hub Transit ({{ $locations->where('location_type', 'transit_hub')->count() }})
                 </button>
                 <button type="button" onclick="filterLocations('cold_storage')" id="loc-tab-cold_storage" class="loc-tab-btn px-2.5 py-1 rounded-md text-stone-700 hover:text-stone-900 transition-all cursor-pointer inline-flex items-center gap-1">
                     <i data-lucide="snowflake" class="w-3.5 h-3.5"></i> Gudang Dingin ({{ $locations->where('location_type', 'cold_storage')->count() }})
