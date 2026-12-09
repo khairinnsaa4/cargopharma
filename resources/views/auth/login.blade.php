@@ -206,7 +206,6 @@
                 </button>
             </form>
 
-            @if(app()->environment('local'))
             <div class="mt-5 pt-4 border-t border-stone-200 text-center space-y-2.5">
                 <span class="text-[10px] text-stone-500 block font-bold uppercase tracking-wider font-mono">Akses Cepat (Demo):</span>
                 <div class="grid grid-cols-3 gap-2">
@@ -224,7 +223,6 @@
                     </a>
                 </div>
             </div>
-            @endif
         </div>
     </main>
 

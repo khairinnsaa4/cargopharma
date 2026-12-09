@@ -73,15 +73,10 @@ class AuthController extends Controller
     }
 
     /**
-     * Fast Login for Local Development / Evaluation Only.
-     * Strictly disabled in production or staging environments.
+     * Fast 1-click demo login for evaluation across Admin, Operator, and Customer roles.
      */
     public function quickLogin(string $role)
     {
-        if (! app()->environment('local')) {
-            abort(403, 'Quick login is strictly disabled in non-local environments.');
-        }
-
         if (! in_array($role, ['admin', 'operator', 'customer'], true)) {
             abort(400, 'Invalid demonstration role requested.');
         }
