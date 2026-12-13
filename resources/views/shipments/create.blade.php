@@ -154,8 +154,16 @@
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
                     <div class="sm:col-span-2">
                         <label class="block font-medium text-stone-700 mb-1">Jenis Barang Medis *</label>
-                        <input type="text" name="cargo_type" value="Vaksin Polio Anak (Simpan Beku)" required 
+                        <input type="text" name="cargo_type" id="cargo_type_input" value="Vaksin Polio Anak (Simpan Beku)" required 
                             class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800">
+                        <div class="flex items-center gap-1 flex-wrap mt-1.5">
+                            <span class="text-[9px] text-stone-500 font-semibold">Pilih Cepat:</span>
+                            <button type="button" onclick="setFieldValue('cargo_type_input', 'Vaksin Polio Anak (Simpan Beku)')" class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[9px] text-stone-700 border border-stone-200 cursor-pointer">Vaksin Polio Beku</button>
+                            <button type="button" onclick="setFieldValue('cargo_type_input', 'Vaksin Hepatitis B (Dingin 2°-8°C)')" class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[9px] text-stone-700 border border-stone-200 cursor-pointer">Vaksin Hepatitis B</button>
+                            <button type="button" onclick="setFieldValue('cargo_type_input', 'Obat Suntik Insulin (Dingin 2°-8°C)')" class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[9px] text-stone-700 border border-stone-200 cursor-pointer">Obat Insulin</button>
+                            <button type="button" onclick="setFieldValue('cargo_type_input', 'Vaksin mRNA Ekstra Dingin (-70°C)')" class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[9px] text-stone-700 border border-stone-200 cursor-pointer">Vaksin mRNA (-70°C)</button>
+                            <button type="button" onclick="setFieldValue('cargo_type_input', 'Serum & Plasma Darah Medis')" class="px-1.5 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[9px] text-stone-700 border border-stone-200 cursor-pointer">Serum &amp; Plasma</button>
+                        </div>
                     </div>
                     <div>
                         <label class="block font-medium text-stone-700 mb-1">Batas Suhu Terdingin (°C) *</label>
@@ -191,14 +199,22 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block font-medium text-stone-700 mb-1">Total Berat Barang (kg) *</label>
-                        <input type="number" step="0.1" name="total_weight_kg" value="850.0" required 
+                        <input type="number" step="0.1" name="total_weight_kg" id="total_weight_kg" value="850.0" required 
                             class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                     </div>
                     <div>
                         <label class="block font-medium text-stone-700 mb-1">Volume Ruang / Ukuran (m³)</label>
-                        <input type="number" step="0.01" name="total_volume_cbm" value="4.25" 
+                        <input type="number" step="0.01" name="total_volume_cbm" id="total_volume_cbm" value="4.25" 
                             class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800 font-mono">
                     </div>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap p-2 rounded-lg bg-stone-50 border border-stone-200/80">
+                    <span class="text-[10px] text-stone-600 font-bold uppercase flex items-center gap-1">
+                        <i data-lucide="box" class="w-3.5 h-3.5 text-brand-600"></i> Pilih Ukuran Muatan:
+                    </span>
+                    <button type="button" onclick="setWeightVolume(250, 1.5)" class="px-2 py-0.5 rounded bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-stone-200 shadow-2xs transition-colors cursor-pointer">Kecil (250 kg / 1.5 m³)</button>
+                    <button type="button" onclick="setWeightVolume(850, 4.25)" class="px-2 py-0.5 rounded bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-stone-200 shadow-2xs transition-colors cursor-pointer">Sedang (850 kg / 4.25 m³)</button>
+                    <button type="button" onclick="setWeightVolume(2000, 10.0)" class="px-2 py-0.5 rounded bg-white hover:bg-brand-600 hover:text-white text-stone-700 text-[10px] font-semibold border border-stone-200 shadow-2xs transition-colors cursor-pointer">Besar (2.000 kg / 10 m³)</button>
                 </div>
 
                 <!-- DYNAMIC PHARMACEUTICAL ITEMS REPOSITORY -->
@@ -300,8 +316,14 @@
 
                 <div>
                     <label class="block font-medium text-stone-700 mb-1">Catatan</label>
-                    <textarea name="notes" rows="2" placeholder="Panduan penanganan khusus..." 
+                    <textarea name="notes" id="shipment_notes" rows="2" placeholder="Panduan penanganan khusus..." 
                         class="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-stone-800"></textarea>
+                    <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
+                        <span class="text-[9px] text-stone-500 font-semibold">Pilih Cepat Catatan:</span>
+                        <button type="button" onclick="setFieldValue('shipment_notes', 'Wajib pantau suhu tiap 2 jam. Jangan buka segel pendingin.')" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[10px] text-stone-700 border border-stone-200 cursor-pointer">Pantau Suhu Tiap 2 Jam</button>
+                        <button type="button" onclick="setFieldValue('shipment_notes', 'Barang medis rapuh (Fragile). Tangani dengan hati-hati, jangan dibanting.')" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[10px] text-stone-700 border border-stone-200 cursor-pointer">Fragile / Jangan Dibanting</button>
+                        <button type="button" onclick="setFieldValue('shipment_notes', 'Prioritas Bea Cukai Medis. Segera masukkan ke ruang pendingin setibanya di tujuan.')" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-brand-600 hover:text-white text-[10px] text-stone-700 border border-stone-200 cursor-pointer">Prioritas Bea Cukai</button>
+                    </div>
                 </div>
             </div>
 
@@ -318,6 +340,15 @@
 </div>
 
 <script>
+function setFieldValue(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.value = value;
+}
+
+function setWeightVolume(weight, volume) {
+    setFieldValue('total_weight_kg', weight);
+    setFieldValue('total_volume_cbm', volume);
+}
 let itemCount = 1;
 
 const presets = {
