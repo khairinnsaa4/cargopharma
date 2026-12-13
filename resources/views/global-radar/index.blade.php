@@ -809,7 +809,7 @@
             center: [20.0, 15.0],
             zoom: 1.65,
             minZoom: 0.6,
-            initialShape: 'horizon',
+            initialShape: 'flat',
             initialBasemap: 'satellite-hybrid',
             attributionControl: false
         });
